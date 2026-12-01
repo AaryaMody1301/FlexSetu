@@ -1,0 +1,25 @@
+{
+  "dataset_id": "shortage_001",
+  "synthetic": true,
+  "warehouses": [{"id": "WH-DEMO", "name": "Synthetic demonstration warehouse"}],
+  "skus": [{"id": "DEMO-BEARING-001", "name": "Synthetic industrial bearing"}],
+  "customers": [
+    {"id": "CUSTOMER-A", "name": "Synthetic Customer A"},
+    {"id": "CUSTOMER-B", "name": "Synthetic Customer B"},
+    {"id": "CUSTOMER-C", "name": "Synthetic Customer C"}
+  ],
+  "inventory": [
+    {"sku_id": "DEMO-BEARING-001", "warehouse_id": "WH-DEMO", "on_hand": 60, "observed_at": "2026-12-01T08:00:00Z"}
+  ],
+  "orders": [
+    {"id": "A", "customer_id": "CUSTOMER-A", "sku_id": "DEMO-BEARING-001", "warehouse_id": "WH-DEMO", "quantity": 40, "original_due_at": "2026-12-01T18:00:00Z", "original_terms": {"delivery": "All units requested today", "synthetic": true}},
+    {"id": "B", "customer_id": "CUSTOMER-B", "sku_id": "DEMO-BEARING-001", "warehouse_id": "WH-DEMO", "quantity": 30, "original_due_at": "2026-12-01T18:00:00Z", "original_terms": {"delivery": "All units requested today", "synthetic": true}},
+    {"id": "C", "customer_id": "CUSTOMER-C", "sku_id": "DEMO-BEARING-001", "warehouse_id": "WH-DEMO", "quantity": 30, "original_due_at": "2026-12-01T18:00:00Z", "original_terms": {"delivery": "All units requested today", "synthetic": true}}
+  ],
+  "supply_events": [
+    {"id": "SUPPLY-001", "sku_id": "DEMO-BEARING-001", "warehouse_id": "WH-DEMO", "quantity": 40, "arrival_at": "2026-12-02T08:00:00Z", "status": "CONFIRMED", "source": "demo-erp", "source_event_id": "TRUCK-001"}
+  ],
+  "incidents": [
+    {"id": "INC-SHORTAGE-001", "kind": "SHORTAGE", "source_event_id": "SUPPLY-001", "detected_at": "2026-12-01T08:00:00Z", "order_ids": ["A", "B", "C"]}
+  ]
+}

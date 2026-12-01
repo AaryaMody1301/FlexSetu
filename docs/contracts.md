@@ -24,7 +24,15 @@
 | `commit_approved_plan` | Only backend authorized execution; verifies actor, consent, approved hash, expiry, inventory versions and capacity under transaction lock; idempotent. |
 | `reconcile` | Reports verified external/local status; uncertain outcomes remain unresolved. |
 
-Actual Phase 0 APIs: `GET /healthz`, `GET /v1/capabilities`. No planned mutation tools exist yet.
+Actual Phase 1 HTTP APIs: liveness/readiness/capabilities plus read-only incidents,
+affected orders, orders, current inventory, inventory snapshots and supply events.
+Internal `import_dataset` and `reserve_stock` are trusted local operations; they do
+not capture customer consent, approve plans or revise commitments. See README for
+paths. Future agent mutation tools are not implemented.
+
+The original order row remains version 1 and is immutable. Future negotiated
+versions use separate revision records. Each Phase 1 reservation batch increments
+each touched inventory version once; holds do not modify an order's terms/version.
 
 ## State and invariants
 

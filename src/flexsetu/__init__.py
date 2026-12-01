@@ -1,3 +1,3 @@
-"""FlexSetu Phase 0: local-only service foundation."""
+"""FlexSetu: local PostgreSQL data foundation."""
 
-__version__ = "0.0.1"
+__version__ = "0.1.0"

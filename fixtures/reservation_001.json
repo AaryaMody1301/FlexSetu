@@ -1,0 +1,9 @@
+{
+  "idempotency_key": "demo-hold-001",
+  "actor": "local-operator",
+  "items": [
+    {"order_id": "A", "quantity": 20, "expected_order_version": 1, "expected_inventory_version": 1},
+    {"order_id": "B", "quantity": 10, "expected_order_version": 1, "expected_inventory_version": 1},
+    {"order_id": "C", "quantity": 30, "expected_order_version": 1, "expected_inventory_version": 1}
+  ]
+}

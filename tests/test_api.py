@@ -6,15 +6,23 @@ from flexsetu.main import create_app
 
 def test_health_and_capabilities(monkeypatch):
     monkeypatch.setenv("FLEXSETU_MODE", "offline")
+    monkeypatch.delenv("FLEXSETU_DATABASE_URL", raising=False)
     with TestClient(create_app()) as client:
         response = client.get("/healthz")
         assert response.status_code == 200
-        assert response.json() == {"status": "ok", "service": "flexsetu", "phase": "0", "mode": "offline"}
+        assert response.json() == {"status": "ok", "service": "flexsetu", "phase": "1", "mode": "offline"}
         data = client.get("/v1/capabilities").json()
-        assert data["phase"] == 0
-        assert all(value is False for key, value in data.items() if key not in {"phase", "mode"})
-        assert client.post("/v1/orders").status_code == 404
+        assert data["phase"] == 1
+        assert data["data_foundation_implemented"] is True
+        assert data["database_configured"] is False
+        assert data["external_provider_calls_enabled"] is False
+        assert data["business_mutations_enabled"] is False
+        assert data["gemini_enterprise_connected"] is False
+        assert client.post("/v1/orders").status_code == 405
         assert client.post("/v1/commitments").status_code == 404
+        assert client.post("/v1/reservations").status_code == 404
+        assert client.get("/readyz").status_code == 503
+        assert client.get("/v1/inventory").status_code == 503
 
 
 def test_external_mode_prevents_startup(monkeypatch):
