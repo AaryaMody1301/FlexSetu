@@ -1,4 +1,7 @@
-# Next implementation: Phase 1
+# Phase 1: data foundation
+
+Implemented on `phase-1-data-foundation`. See `phase-1-verification.md` for measured
+results and `../README.md` for local setup. The checklist below is the accepted scope.
 
 Use the Phase 0 repo and create a focused branch `phase-1-data-foundation`. Read AGENTS.md and contracts first.
 

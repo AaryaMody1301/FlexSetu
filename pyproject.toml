@@ -4,11 +4,16 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "flexsetu"
-version = "0.0.1"
+version = "0.1.0"
 description = "Consent-aware voice-driven supply chain recovery"
 readme = "README.md"
 requires-python = ">=3.11,<3.14"
-dependencies = ["fastapi==0.128.2", "uvicorn==0.48.0"]
+dependencies = [
+    "fastapi==0.128.2",
+    "uvicorn==0.48.0",
+    "pydantic==2.14.4",
+    "psycopg[binary]==3.3.0",
+]
 
 [project.optional-dependencies]
 dev = ["pytest==9.0.2", "httpx==0.28.1"]
@@ -16,7 +21,11 @@ dev = ["pytest==9.0.2", "httpx==0.28.1"]
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+flexsetu = ["migrations/*.sql"]
+
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
 addopts = "-q"
+markers = ["postgres: requires an explicitly configured local PostgreSQL test database"]

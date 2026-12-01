@@ -20,7 +20,12 @@ flowchart TD
   O --> B
 ```
 
-The diagram is planned architecture, not implemented beyond Phase 0 service shell. Browser voice and Enterprise manager interaction use separate authenticated sessions. Enterprise registration depends on a hosted ADK agent and an eligible Enterprise app; it is not equivalent to calling Gemini Developer API.
+The full diagram is planned architecture. Phase 1 implements FastAPI read APIs,
+PostgreSQL records, strict synthetic import, internal inventory holds and audit/
+snapshot transactions using Psycopg 3. ADK, voice, approval, optimization, simulation,
+outbox, analytics and Enterprise integration remain later-phase work. Browser voice
+and Enterprise manager interaction will require separate authenticated sessions.
+Enterprise registration is distinct from calling the Gemini Developer API.
 
 ## Decisions
 
