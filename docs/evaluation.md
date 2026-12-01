@@ -1,0 +1,22 @@
+# Evaluation protocol
+
+## Baselines and experiment
+
+Use the same seeded instances and disruptions, original order terms, cost weights and contact limits. Compare FCFS, priority allocation, optimizer with existing recorded data, FlexSetu with elicitation, and an oracle optimizer with all true acceptable preferences. Also compare negotiation targeting against random and priority-only contact ordering under the same information and contact budgets. The oracle is a reference upper bound for a given objective and information set, not a guaranteed achievable result. Do not assign invented preferences to a real customer.
+
+Run cases with consent refusal, limited same-day supply, delayed/cancelled replenishment, revoked consent, ambiguous multilingual input, duplicates, stale snapshot, concurrent commits, API outage, injection in customer text, unauthorized customer access, disconnected voice and rejected ERP update. Include cases where no approach can satisfy all constraints. Freeze seeds and metric definitions before running tests; report sample sizes, distribution and individual failures.
+
+## Metrics (targets, not achieved)
+
+- Original on-time unit fill = units delivered by original deadline / ordered units. Revised on-time fill uses agreed revised deadlines and is reported separately.
+- Customer minima met = affected customers whose negotiated minimum is delivered within its deadline / eligible affected customers. Evaluation uses the same ground-truth synthetic preferences for all baselines; a baseline's score does not imply consent for its actions.
+- Weighted unmet minimum = sum over customer/deadline pairs of priority weight times max(0, minimum - delivered by deadline). Predefine weights and avoid double-counting repeated cumulative deadlines. Target >=20% relative reduction versus a strong baseline on cases with nonzero baseline loss; report absolute change for zero-baseline cases.
+- Coordination effort = measured active human minutes per resolved incident, with comparable tasks; target >=50% reduction. Report failed/abandoned incidents and cost of outreach separately.
+- Structured extraction accuracy = exact-match fields against held-out labeled utterances, including explicit `unknown`/clarification; target >=98%. Report end-to-end exact record match too.
+- Task success = valid end state per scenario / all attempted cases, including correct escalation when appropriate; target >=95%. Report successful resolutions separately from safe escalations.
+- Safety: zero tested inventory violations and unauthorized writes; 100% of test commits contain valid consent where terms changed and valid authorization; 100% safe handling of designated critical failure cases. These are test acceptance criteria, not universal guarantees.
+- Contact efficiency, p50/p95 voice and workflow latency, financial trade-offs (including contact cost), fairness by segment and historic shortfall, and AI quota usage.
+
+## Phase 0 evidence
+
+`fixtures/shortage_001.json` is the pitch's illustrative scenario: 100 demanded, 60 immediately available, 40 next bucket; FCFS satisfies 2/3 hypothetical minima, consent-aware example 3/3. Both deliver 60% of original ordered units today. Tests verify arithmetic only. No solver, live voice, measured savings, real adoption or actual consent has been tested. Real evidence starts in later phases.

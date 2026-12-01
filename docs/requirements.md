@@ -1,0 +1,23 @@
+# Requirements and phase gates
+
+## Problem and scope
+
+Operations teams face missing inventory and incomplete information about what customers can accept. FlexSetu complements existing order systems: it chooses which customer constraints to discover, collects explicit agreement, optimizes recovery, executes only authorized changes, then monitors them. Initial audience: industrial distributors and SME manufacturers. The showcase is synthetic; a real ERP connection or customer pilot is not claimed.
+
+Core path: detect shortage -> estimate impact -> select question/customer -> negotiate via voice -> read back terms -> validate consent -> solve and simulate -> authorized manager approval -> atomic commit -> reconcile/monitor -> replan or escalate.
+
+## Phase gates
+
+| Phase | Deliverable and exit criteria |
+|---|---|
+| 0 | Runnable local service; external modes fail closed; fixture arithmetic tests; architecture, domain contracts, security/cost policy, evaluation plan; local commit. Remote publication tracked separately. |
+| 1 | Seeded relational inventory, order, consent and revision records; importer validates IDs/quantities/timestamps; transactions and audit events; stock version conflict and idempotency tests. No external AI. |
+| 2 | OR-Tools model; FCFS, priority, same-information optimizer and oracle comparisons; SimPy scenario runner; reproducible outputs and infeasibility handling. |
+| 3 | ADK + eligible Gemini Live model; browser voice with barge-in, code switching and read-back; text fallback; schema validation; no commits from voice alone; quota caps and safe offline behavior. |
+| 4 | Consent versioning, approval, fairness objective, audit history, stock revalidation, outbox and self-healing workflow. Verify stale consent, concurrent approvals and ERP failures. |
+| 5 | Authorized Gemini Enterprise app and hosted ADK agent; real tool execution and identity mapping; only if suitable sponsored access confirmed. Otherwise disclose blocked, not simulated as complete. |
+| 6 | React manager and customer UI; incident timeline, counterfactuals, side-by-side plans, approval and accessibility. |
+| 7 | Benchmark and failure suite; zero constraint violations in tested cases; documented test corpus, failures, cost and limitations. |
+| 8 | Reproducible local release, optional sponsored deployment, technical documentation, demo, submission materials and authentic build post. |
+
+Initial end-to-end story is one SKU, one warehouse and three customers. Then extend to multiple SKUs, warehouses, transport, substitutions and uncertainty without changing product positioning. No paid telephony or production ERP connector needed for the hackathon.

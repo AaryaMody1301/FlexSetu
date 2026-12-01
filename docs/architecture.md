@@ -1,0 +1,33 @@
+# Architecture decisions
+
+## Local-first design
+
+```mermaid
+flowchart TD
+  ERP[Simulated ERP and inventory events] --> B[FastAPI application]
+  UI[React manager interface] --> B
+  V[Customer browser voice interface] --> A[ADK voice and workflow agent]
+  G[Gemini Enterprise manager agent - sponsored only] --> A
+  A <--> L[Gemini Live API - eligible free tier]
+  A --> B
+  B --> P[Policy, consent and approval service]
+  B --> S[OR-Tools optimizer and SimPy simulator]
+  P --> DB[(PostgreSQL transactional records)]
+  B --> DB
+  DB --> O[Transactional outbox and reconciliation]
+  DB --> D[DuckDB benchmark and analytics]
+  O --> ERP
+  O --> B
+```
+
+The diagram is planned architecture, not implemented beyond Phase 0 service shell. Browser voice and Enterprise manager interaction use separate authenticated sessions. Enterprise registration depends on a hosted ADK agent and an eligible Enterprise app; it is not equivalent to calling Gemini Developer API.
+
+## Decisions
+
+- Python backend, React/TypeScript web client, single application with modules instead of distributed microservices. ADK orchestrates explicit tools; the model cannot directly execute SQL. Keep service and solver logic independent of the AI transport.
+- PostgreSQL is the intended transaction store. Run locally with open-source tooling; use SQLite for early developer-only fixtures only if its concurrency limitations are clearly marked. DuckDB consumes read-only analytical snapshots, never authorizes stock changes.
+- OR-Tools CP-SAT uses integer units, time buckets and integer-scaled costs; future transfer and substitution options carry explicit costs and lead times. Distinguish OPTIMAL/FEASIBLE/INFEASIBLE/UNKNOWN/MODEL_INVALID. Only a validated feasible plan may reach approval. UNKNOWN is not infeasibility.
+- Optimizer-directed questioning: evaluate plausible constraint relaxations from synthetic or validated preference ranges, estimate marginal reduction in weighted unmet demand, subtract contact cost, and ask the highest-value permitted question. Before confirmation the relaxation is hypothetical, never a commitment. Bound the number of contacts and compare against random and urgency-based selection. When no further question can improve a feasible plan, stop; otherwise escalate as needed.
+- Digital twin uses seeded disruption scenarios; compare risk-adjusted cost and service levels rather than claiming an exact prediction. Preserve fixed original commitments in reporting.
+- Queue work via a transactional outbox, bounded retries, idempotency keys, and explicit reconcile states. Do not pretend an external ERP update and a local DB transaction are globally atomic. For the simulator, implement an atomic local commit; for future connectors, confirm external state before reporting success.
+- No real supplier/caller outreach, no cloud billing, no production data during development. Browser voice is enough for the showcase. Record real integrations separately from fixture replay.
