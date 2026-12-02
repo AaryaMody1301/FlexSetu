@@ -22,10 +22,40 @@ flowchart TD
 
 The full diagram is planned architecture. Phase 1 implements FastAPI read APIs,
 PostgreSQL records, strict synthetic import, internal inventory holds and audit/
-snapshot transactions using Psycopg 3. ADK, voice, approval, optimization, simulation,
-outbox, analytics and Enterprise integration remain later-phase work. Browser voice
+snapshot transactions using Psycopg 3. ADK, voice, approval, outbox, analytics and
+Enterprise integration remain later-phase work. Optimization/simulation are now
+implemented in Phase 2 below. Browser voice
 and Enterprise manager interaction will require separate authenticated sessions.
 Enterprise registration is distinct from calling the Gemini Developer API.
+
+## Implemented Phase 2 flow
+
+```mermaid
+flowchart LR
+  DB[(Local PostgreSQL)] -->|READ ONLY REPEATABLE READ| Snapshot[snapshot.py]
+  Snapshot --> Contracts[planning.py Scenario]
+  Fixtures[Synthetic fixtures] --> Contracts
+  Contracts --> Solver[optimizer.py CP-SAT]
+  Contracts --> Baselines[strategies.py]
+  Contracts --> Questions[negotiation.py what-if solves]
+  Solver --> Validator[validation.py independent checks]
+  Baselines --> Validator
+  Validator --> Twin[simulation.py SimPy]
+  Twin --> Reports[benchmark.py JSON and CSV]
+  API[FastAPI and CLI] --> Contracts
+```
+
+Phase 2 implements the optimization/simulation node of the full planned diagram
+above. No Phase 2 calculation writes back to PostgreSQL. Consent, authorization,
+approval, inventory receipt, outbox, ERP execution and voice remain unimplemented.
+Supporting calculations use standard Python; NumPy/pandas are OR-Tools transitive
+requirements, not an additional analytics architecture.
+
+Snapshots divide on-hand into free and order-owned supply lots, retaining all
+undelivered demand. Future confirmed supply is separately dated; uncertainty
+cannot back guaranteed allocations. Sequential objective proofs, independent
+validation and input hashes constrain planning; SimPy checks conservation against
+events realized after planning. See optimization-model.md and digital-twin.md.
 
 ## Decisions
 

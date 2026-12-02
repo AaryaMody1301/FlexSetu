@@ -1,8 +1,8 @@
-name: Phase 1 PostgreSQL tests
+name: FlexSetu PostgreSQL and planning tests
 
 on:
   push:
-    branches: [main, phase-1-data-foundation]
+    branches: [main, phase-1-data-foundation, phase-2-optimization-digital-twin]
   pull_request:
   workflow_dispatch:
 
@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: phase1-${{ github.workflow }}-${{ github.ref }}
+  group: flexsetu-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -49,3 +49,8 @@ jobs:
           uv sync --frozen --extra dev
       - name: Test with real PostgreSQL (no skips allowed for missing DB)
         run: uv run --frozen --extra dev python -m pytest --require-postgres
+      - name: Check lock, packaging and whitespace
+        run: |
+          uv lock --check
+          uv build
+          git diff --check
