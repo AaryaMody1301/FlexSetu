@@ -1,0 +1,1443 @@
+{
+  "contact_budget": 3,
+  "evaluation_truth": {
+    "A": {
+      "alternative_warehouses": [],
+      "max_delay": 1,
+      "min_bucket": 0,
+      "minimum": 20,
+      "split_allowed": true,
+      "substitute_skus": []
+    },
+    "B": {
+      "alternative_warehouses": [],
+      "max_delay": 1,
+      "min_bucket": 0,
+      "minimum": 10,
+      "split_allowed": true,
+      "substitute_skus": []
+    },
+    "C": {
+      "alternative_warehouses": [],
+      "max_delay": 1,
+      "min_bucket": 0,
+      "minimum": 30,
+      "split_allowed": true,
+      "substitute_skus": []
+    }
+  },
+  "oracle_label": "Idealized complete synthetic preference information; no general objective bound claimed.",
+  "rows": [
+    {
+      "allocations": [
+        {
+          "arrival_bucket": 0,
+          "dispatch_bucket": 0,
+          "order_id": "A",
+          "quantity": 40,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "inventory-0"
+        },
+        {
+          "arrival_bucket": 0,
+          "dispatch_bucket": 0,
+          "order_id": "B",
+          "quantity": 20,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "inventory-0"
+        },
+        {
+          "arrival_bucket": 1,
+          "dispatch_bucket": 1,
+          "order_id": "B",
+          "quantity": 10,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "SUPPLY-001"
+        },
+        {
+          "arrival_bucket": 1,
+          "dispatch_bucket": 1,
+          "order_id": "C",
+          "quantity": 30,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "SUPPLY-001"
+        }
+      ],
+      "authorized_for_execution": false,
+      "benefit_per_contact": null,
+      "commitments_hash": "e3da04abe1b7c90dd64d65c334f360f8e34e9421214dce0fcf4d2a235ed35d4f",
+      "constraint_violations": 0,
+      "contact_cost": 0,
+      "contacts": 0,
+      "contacts_detail": [],
+      "evaluation": {
+        "average_delivery_delay_minutes": 576.0,
+        "customer_count": 3,
+        "customer_minima_satisfied": 2,
+        "historical_on_time_unknown_units": 0,
+        "hypothetical_revised_on_time_unit_fill": 0.7,
+        "hypothetical_revised_on_time_units": 70,
+        "ordered_units": 100,
+        "original_on_time_unit_fill": 0.6,
+        "original_on_time_units": 60,
+        "recovery_cost": 0,
+        "remaining_unfulfilled_demand": 0,
+        "split_shipments": 1,
+        "weighted_unmet_minimum": 30
+      },
+      "final_hypothetical": {},
+      "forecast_hash": "01053cadf70c70ca7a8a6bb6e4e5c8ee4a62ea6d36e686c88e1fcfe7425fd883",
+      "outcome": "ESCALATED",
+      "plan_input_hash": "01053cadf70c70ca7a8a6bb6e4e5c8ee4a62ea6d36e686c88e1fcfe7425fd883",
+      "plan_objectives": {
+        "cost": 0,
+        "delay": 3456000,
+        "original_deadline_shortfall": 40,
+        "split_shipments": 1,
+        "tie_break": 430,
+        "unfulfilled": 0,
+        "weighted_minimum_shortfall": 40
+      },
+      "plan_valid": true,
+      "plan_violations": [],
+      "policy_seconds": 0.0006494350000139093,
+      "realizations_hash": "39a0c0fa46219f98e2b2f60434a43fa707dff40f4c78f126ab49d4a221233818",
+      "realized_deliveries": [
+        {
+          "arrival_bucket": 0,
+          "dispatch_bucket": 0,
+          "order_id": "A",
+          "quantity": 40,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "inventory-0"
+        },
+        {
+          "arrival_bucket": 0,
+          "dispatch_bucket": 0,
+          "order_id": "B",
+          "quantity": 20,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "inventory-0"
+        },
+        {
+          "arrival_bucket": 1,
+          "dispatch_bucket": 1,
+          "order_id": "B",
+          "quantity": 10,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "SUPPLY-001"
+        },
+        {
+          "arrival_bucket": 1,
+          "dispatch_bucket": 1,
+          "order_id": "C",
+          "quantity": 30,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "SUPPLY-001"
+        }
+      ],
+      "relative_reduction_vs_fcfs": 0.0,
+      "relative_reduction_vs_recorded": -0.5,
+      "scenario_id": "shortage_001",
+      "seed": 0,
+      "simulation_executed": true,
+      "simulation_seconds": 0.0006697340000982877,
+      "solver_seconds": 0.000251517000037893,
+      "solver_stages": [],
+      "solver_status": "FEASIBLE",
+      "solver_version": "deterministic-greedy-v1",
+      "stop_reason": "no_elicitation",
+      "strategy": "fcfs",
+      "weighted_unmet_reduction_vs_fcfs": 0,
+      "weighted_unmet_reduction_vs_recorded": -10
+    },
+    {
+      "allocations": [
+        {
+          "arrival_bucket": 0,
+          "dispatch_bucket": 0,
+          "order_id": "A",
+          "quantity": 40,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "inventory-0"
+        },
+        {
+          "arrival_bucket": 0,
+          "dispatch_bucket": 0,
+          "order_id": "B",
+          "quantity": 20,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "inventory-0"
+        },
+        {
+          "arrival_bucket": 1,
+          "dispatch_bucket": 1,
+          "order_id": "B",
+          "quantity": 10,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "SUPPLY-001"
+        },
+        {
+          "arrival_bucket": 1,
+          "dispatch_bucket": 1,
+          "order_id": "C",
+          "quantity": 30,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "SUPPLY-001"
+        }
+      ],
+      "authorized_for_execution": false,
+      "benefit_per_contact": null,
+      "commitments_hash": "e3da04abe1b7c90dd64d65c334f360f8e34e9421214dce0fcf4d2a235ed35d4f",
+      "constraint_violations": 0,
+      "contact_cost": 0,
+      "contacts": 0,
+      "contacts_detail": [],
+      "evaluation": {
+        "average_delivery_delay_minutes": 576.0,
+        "customer_count": 3,
+        "customer_minima_satisfied": 2,
+        "historical_on_time_unknown_units": 0,
+        "hypothetical_revised_on_time_unit_fill": 0.7,
+        "hypothetical_revised_on_time_units": 70,
+        "ordered_units": 100,
+        "original_on_time_unit_fill": 0.6,
+        "original_on_time_units": 60,
+        "recovery_cost": 0,
+        "remaining_unfulfilled_demand": 0,
+        "split_shipments": 1,
+        "weighted_unmet_minimum": 30
+      },
+      "final_hypothetical": {},
+      "forecast_hash": "01053cadf70c70ca7a8a6bb6e4e5c8ee4a62ea6d36e686c88e1fcfe7425fd883",
+      "outcome": "ESCALATED",
+      "plan_input_hash": "01053cadf70c70ca7a8a6bb6e4e5c8ee4a62ea6d36e686c88e1fcfe7425fd883",
+      "plan_objectives": {
+        "cost": 0,
+        "delay": 3456000,
+        "original_deadline_shortfall": 40,
+        "split_shipments": 1,
+        "tie_break": 430,
+        "unfulfilled": 0,
+        "weighted_minimum_shortfall": 40
+      },
+      "plan_valid": true,
+      "plan_violations": [],
+      "policy_seconds": 0.00041903900000761496,
+      "realizations_hash": "39a0c0fa46219f98e2b2f60434a43fa707dff40f4c78f126ab49d4a221233818",
+      "realized_deliveries": [
+        {
+          "arrival_bucket": 0,
+          "dispatch_bucket": 0,
+          "order_id": "A",
+          "quantity": 40,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "inventory-0"
+        },
+        {
+          "arrival_bucket": 0,
+          "dispatch_bucket": 0,
+          "order_id": "B",
+          "quantity": 20,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "inventory-0"
+        },
+        {
+          "arrival_bucket": 1,
+          "dispatch_bucket": 1,
+          "order_id": "B",
+          "quantity": 10,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "SUPPLY-001"
+        },
+        {
+          "arrival_bucket": 1,
+          "dispatch_bucket": 1,
+          "order_id": "C",
+          "quantity": 30,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "SUPPLY-001"
+        }
+      ],
+      "relative_reduction_vs_fcfs": 0.0,
+      "relative_reduction_vs_recorded": -0.5,
+      "scenario_id": "shortage_001",
+      "seed": 0,
+      "simulation_executed": true,
+      "simulation_seconds": 0.00042765099999542144,
+      "solver_seconds": 0.00015992999999525637,
+      "solver_stages": [],
+      "solver_status": "FEASIBLE",
+      "solver_version": "deterministic-greedy-v1",
+      "stop_reason": "no_elicitation",
+      "strategy": "priority",
+      "weighted_unmet_reduction_vs_fcfs": 0,
+      "weighted_unmet_reduction_vs_recorded": -10
+    },
+    {
+      "allocations": [
+        {
+          "arrival_bucket": 1,
+          "dispatch_bucket": 1,
+          "order_id": "A",
+          "quantity": 40,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "SUPPLY-001"
+        },
+        {
+          "arrival_bucket": 0,
+          "dispatch_bucket": 0,
+          "order_id": "B",
+          "quantity": 30,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "inventory-0"
+        },
+        {
+          "arrival_bucket": 0,
+          "dispatch_bucket": 0,
+          "order_id": "C",
+          "quantity": 30,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "inventory-0"
+        }
+      ],
+      "authorized_for_execution": false,
+      "benefit_per_contact": null,
+      "commitments_hash": "e3da04abe1b7c90dd64d65c334f360f8e34e9421214dce0fcf4d2a235ed35d4f",
+      "constraint_violations": 0,
+      "contact_cost": 0,
+      "contacts": 0,
+      "contacts_detail": [],
+      "evaluation": {
+        "average_delivery_delay_minutes": 576.0,
+        "customer_count": 3,
+        "customer_minima_satisfied": 2,
+        "historical_on_time_unknown_units": 0,
+        "hypothetical_revised_on_time_unit_fill": 0.8,
+        "hypothetical_revised_on_time_units": 80,
+        "ordered_units": 100,
+        "original_on_time_unit_fill": 0.6,
+        "original_on_time_units": 60,
+        "recovery_cost": 0,
+        "remaining_unfulfilled_demand": 0,
+        "split_shipments": 0,
+        "weighted_unmet_minimum": 20
+      },
+      "final_hypothetical": {},
+      "forecast_hash": "01053cadf70c70ca7a8a6bb6e4e5c8ee4a62ea6d36e686c88e1fcfe7425fd883",
+      "outcome": "ESCALATED",
+      "plan_input_hash": "01053cadf70c70ca7a8a6bb6e4e5c8ee4a62ea6d36e686c88e1fcfe7425fd883",
+      "plan_objectives": {
+        "cost": 0,
+        "delay": 3456000,
+        "original_deadline_shortfall": 40,
+        "split_shipments": 0,
+        "tie_break": 430,
+        "unfulfilled": 0,
+        "weighted_minimum_shortfall": 40
+      },
+      "plan_valid": true,
+      "plan_violations": [],
+      "policy_seconds": 0.010457689000077153,
+      "realizations_hash": "39a0c0fa46219f98e2b2f60434a43fa707dff40f4c78f126ab49d4a221233818",
+      "realized_deliveries": [
+        {
+          "arrival_bucket": 0,
+          "dispatch_bucket": 0,
+          "order_id": "B",
+          "quantity": 30,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "inventory-0"
+        },
+        {
+          "arrival_bucket": 0,
+          "dispatch_bucket": 0,
+          "order_id": "C",
+          "quantity": 30,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "inventory-0"
+        },
+        {
+          "arrival_bucket": 1,
+          "dispatch_bucket": 1,
+          "order_id": "A",
+          "quantity": 40,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "SUPPLY-001"
+        }
+      ],
+      "relative_reduction_vs_fcfs": 0.3333333333333333,
+      "relative_reduction_vs_recorded": 0.0,
+      "scenario_id": "shortage_001",
+      "seed": 0,
+      "simulation_executed": true,
+      "simulation_seconds": 0.00041412099994886375,
+      "solver_seconds": 0.009923636999928931,
+      "solver_stages": [
+        {
+          "best_bound": 40.0,
+          "name": "weighted_minimum_shortfall",
+          "status": "OPTIMAL",
+          "value": 40
+        },
+        {
+          "best_bound": 40.0,
+          "name": "original_deadline_shortfall",
+          "status": "OPTIMAL",
+          "value": 40
+        },
+        {
+          "best_bound": 0.0,
+          "name": "unfulfilled",
+          "status": "OPTIMAL",
+          "value": 0
+        },
+        {
+          "best_bound": 3456000.0,
+          "name": "delay",
+          "status": "OPTIMAL",
+          "value": 3456000
+        },
+        {
+          "best_bound": 0.0,
+          "name": "cost",
+          "status": "OPTIMAL",
+          "value": 0
+        },
+        {
+          "best_bound": 0.0,
+          "name": "split_shipments",
+          "status": "OPTIMAL",
+          "value": 0
+        },
+        {
+          "best_bound": 430.0,
+          "name": "tie_break",
+          "status": "OPTIMAL",
+          "value": 430
+        }
+      ],
+      "solver_status": "OPTIMAL",
+      "solver_version": "9.15.6755",
+      "stop_reason": "no_elicitation",
+      "strategy": "recorded_optimizer",
+      "weighted_unmet_reduction_vs_fcfs": 10,
+      "weighted_unmet_reduction_vs_recorded": 0
+    },
+    {
+      "allocations": [
+        {
+          "arrival_bucket": 1,
+          "dispatch_bucket": 1,
+          "order_id": "A",
+          "quantity": 20,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "SUPPLY-001"
+        },
+        {
+          "arrival_bucket": 0,
+          "dispatch_bucket": 0,
+          "order_id": "A",
+          "quantity": 20,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "inventory-0"
+        },
+        {
+          "arrival_bucket": 1,
+          "dispatch_bucket": 1,
+          "order_id": "B",
+          "quantity": 20,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "SUPPLY-001"
+        },
+        {
+          "arrival_bucket": 0,
+          "dispatch_bucket": 0,
+          "order_id": "B",
+          "quantity": 10,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "inventory-0"
+        },
+        {
+          "arrival_bucket": 0,
+          "dispatch_bucket": 0,
+          "order_id": "C",
+          "quantity": 30,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "inventory-0"
+        }
+      ],
+      "authorized_for_execution": false,
+      "benefit_per_contact": 10.0,
+      "commitments_hash": "e3da04abe1b7c90dd64d65c334f360f8e34e9421214dce0fcf4d2a235ed35d4f",
+      "constraint_violations": 0,
+      "contact_cost": 0,
+      "contacts": 2,
+      "contacts_detail": [
+        {
+          "contact_cost": 0,
+          "customer_id": "CUSTOMER-A",
+          "kind": "minimum",
+          "order_id": "A",
+          "question_id": "minimum-A",
+          "refused": false,
+          "simulated_response": 20
+        },
+        {
+          "contact_cost": 0,
+          "customer_id": "CUSTOMER-B",
+          "kind": "minimum",
+          "order_id": "B",
+          "question_id": "minimum-B",
+          "refused": false,
+          "simulated_response": 10
+        }
+      ],
+      "evaluation": {
+        "average_delivery_delay_minutes": 576.0,
+        "customer_count": 3,
+        "customer_minima_satisfied": 3,
+        "historical_on_time_unknown_units": 0,
+        "hypothetical_revised_on_time_unit_fill": 1.0,
+        "hypothetical_revised_on_time_units": 100,
+        "ordered_units": 100,
+        "original_on_time_unit_fill": 0.6,
+        "original_on_time_units": 60,
+        "recovery_cost": 0,
+        "remaining_unfulfilled_demand": 0,
+        "split_shipments": 2,
+        "weighted_unmet_minimum": 0
+      },
+      "final_hypothetical": {
+        "A": {
+          "alternative_warehouses": [],
+          "max_delay": 23,
+          "min_bucket": 0,
+          "minimum": 20,
+          "split_allowed": true,
+          "substitute_skus": []
+        },
+        "B": {
+          "alternative_warehouses": [],
+          "max_delay": 23,
+          "min_bucket": 0,
+          "minimum": 10,
+          "split_allowed": true,
+          "substitute_skus": []
+        }
+      },
+      "forecast_hash": "01053cadf70c70ca7a8a6bb6e4e5c8ee4a62ea6d36e686c88e1fcfe7425fd883",
+      "outcome": "RECOVERED",
+      "plan_input_hash": "7cdb613b0ad235d553f7d987896c49f65f887a4a712a95e3e51d8ae45f1540e1",
+      "plan_objectives": {
+        "cost": 0,
+        "delay": 3456000,
+        "original_deadline_shortfall": 40,
+        "split_shipments": 2,
+        "tie_break": 430,
+        "unfulfilled": 0,
+        "weighted_minimum_shortfall": 0
+      },
+      "plan_valid": true,
+      "plan_violations": [],
+      "policy_seconds": 0.17883907800000998,
+      "realizations_hash": "39a0c0fa46219f98e2b2f60434a43fa707dff40f4c78f126ab49d4a221233818",
+      "realized_deliveries": [
+        {
+          "arrival_bucket": 0,
+          "dispatch_bucket": 0,
+          "order_id": "A",
+          "quantity": 20,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "inventory-0"
+        },
+        {
+          "arrival_bucket": 0,
+          "dispatch_bucket": 0,
+          "order_id": "B",
+          "quantity": 10,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "inventory-0"
+        },
+        {
+          "arrival_bucket": 0,
+          "dispatch_bucket": 0,
+          "order_id": "C",
+          "quantity": 30,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "inventory-0"
+        },
+        {
+          "arrival_bucket": 1,
+          "dispatch_bucket": 1,
+          "order_id": "A",
+          "quantity": 20,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "SUPPLY-001"
+        },
+        {
+          "arrival_bucket": 1,
+          "dispatch_bucket": 1,
+          "order_id": "B",
+          "quantity": 20,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "SUPPLY-001"
+        }
+      ],
+      "relative_reduction_vs_fcfs": 1.0,
+      "relative_reduction_vs_recorded": 1.0,
+      "scenario_id": "shortage_001",
+      "seed": 0,
+      "simulation_executed": true,
+      "simulation_seconds": 0.000557746000026782,
+      "solver_seconds": 0.004799402999992708,
+      "solver_stages": [
+        {
+          "best_bound": 0.0,
+          "name": "weighted_minimum_shortfall",
+          "status": "OPTIMAL",
+          "value": 0
+        },
+        {
+          "best_bound": 40.0,
+          "name": "original_deadline_shortfall",
+          "status": "OPTIMAL",
+          "value": 40
+        },
+        {
+          "best_bound": 0.0,
+          "name": "unfulfilled",
+          "status": "OPTIMAL",
+          "value": 0
+        },
+        {
+          "best_bound": 3456000.0,
+          "name": "delay",
+          "status": "OPTIMAL",
+          "value": 3456000
+        },
+        {
+          "best_bound": 0.0,
+          "name": "cost",
+          "status": "OPTIMAL",
+          "value": 0
+        },
+        {
+          "best_bound": 2.0,
+          "name": "split_shipments",
+          "status": "OPTIMAL",
+          "value": 2
+        },
+        {
+          "best_bound": 430.0,
+          "name": "tie_break",
+          "status": "OPTIMAL",
+          "value": 430
+        }
+      ],
+      "solver_status": "OPTIMAL",
+      "solver_version": "9.15.6755",
+      "stop_reason": "no_useful_question",
+      "strategy": "flexsetu",
+      "weighted_unmet_reduction_vs_fcfs": 30,
+      "weighted_unmet_reduction_vs_recorded": 20
+    },
+    {
+      "allocations": [
+        {
+          "arrival_bucket": 1,
+          "dispatch_bucket": 1,
+          "order_id": "A",
+          "quantity": 20,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "SUPPLY-001"
+        },
+        {
+          "arrival_bucket": 0,
+          "dispatch_bucket": 0,
+          "order_id": "A",
+          "quantity": 20,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "inventory-0"
+        },
+        {
+          "arrival_bucket": 1,
+          "dispatch_bucket": 1,
+          "order_id": "B",
+          "quantity": 20,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "SUPPLY-001"
+        },
+        {
+          "arrival_bucket": 0,
+          "dispatch_bucket": 0,
+          "order_id": "B",
+          "quantity": 10,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "inventory-0"
+        },
+        {
+          "arrival_bucket": 0,
+          "dispatch_bucket": 0,
+          "order_id": "C",
+          "quantity": 30,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "inventory-0"
+        }
+      ],
+      "authorized_for_execution": false,
+      "benefit_per_contact": 6.666666666666667,
+      "commitments_hash": "e3da04abe1b7c90dd64d65c334f360f8e34e9421214dce0fcf4d2a235ed35d4f",
+      "constraint_violations": 0,
+      "contact_cost": 0,
+      "contacts": 3,
+      "contacts_detail": [
+        {
+          "contact_cost": 0,
+          "customer_id": "CUSTOMER-B",
+          "kind": "minimum",
+          "order_id": "B",
+          "question_id": "minimum-B",
+          "refused": false,
+          "simulated_response": 10
+        },
+        {
+          "contact_cost": 0,
+          "customer_id": "CUSTOMER-C",
+          "kind": "minimum",
+          "order_id": "C",
+          "question_id": "minimum-C",
+          "refused": false,
+          "simulated_response": 30
+        },
+        {
+          "contact_cost": 0,
+          "customer_id": "CUSTOMER-A",
+          "kind": "minimum",
+          "order_id": "A",
+          "question_id": "minimum-A",
+          "refused": false,
+          "simulated_response": 20
+        }
+      ],
+      "evaluation": {
+        "average_delivery_delay_minutes": 576.0,
+        "customer_count": 3,
+        "customer_minima_satisfied": 3,
+        "historical_on_time_unknown_units": 0,
+        "hypothetical_revised_on_time_unit_fill": 1.0,
+        "hypothetical_revised_on_time_units": 100,
+        "ordered_units": 100,
+        "original_on_time_unit_fill": 0.6,
+        "original_on_time_units": 60,
+        "recovery_cost": 0,
+        "remaining_unfulfilled_demand": 0,
+        "split_shipments": 2,
+        "weighted_unmet_minimum": 0
+      },
+      "final_hypothetical": {
+        "A": {
+          "alternative_warehouses": [],
+          "max_delay": 23,
+          "min_bucket": 0,
+          "minimum": 20,
+          "split_allowed": true,
+          "substitute_skus": []
+        },
+        "B": {
+          "alternative_warehouses": [],
+          "max_delay": 23,
+          "min_bucket": 0,
+          "minimum": 10,
+          "split_allowed": true,
+          "substitute_skus": []
+        },
+        "C": {
+          "alternative_warehouses": [],
+          "max_delay": 23,
+          "min_bucket": 0,
+          "minimum": 30,
+          "split_allowed": true,
+          "substitute_skus": []
+        }
+      },
+      "forecast_hash": "01053cadf70c70ca7a8a6bb6e4e5c8ee4a62ea6d36e686c88e1fcfe7425fd883",
+      "outcome": "RECOVERED",
+      "plan_input_hash": "b86426326ae55429d2f186e0d3a95d9fe55fd0b2eee3573772fc06e2369fa859",
+      "plan_objectives": {
+        "cost": 0,
+        "delay": 3456000,
+        "original_deadline_shortfall": 40,
+        "split_shipments": 2,
+        "tie_break": 430,
+        "unfulfilled": 0,
+        "weighted_minimum_shortfall": 0
+      },
+      "plan_valid": true,
+      "plan_violations": [],
+      "policy_seconds": 0.005814244000021063,
+      "realizations_hash": "39a0c0fa46219f98e2b2f60434a43fa707dff40f4c78f126ab49d4a221233818",
+      "realized_deliveries": [
+        {
+          "arrival_bucket": 0,
+          "dispatch_bucket": 0,
+          "order_id": "A",
+          "quantity": 20,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "inventory-0"
+        },
+        {
+          "arrival_bucket": 0,
+          "dispatch_bucket": 0,
+          "order_id": "B",
+          "quantity": 10,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "inventory-0"
+        },
+        {
+          "arrival_bucket": 0,
+          "dispatch_bucket": 0,
+          "order_id": "C",
+          "quantity": 30,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "inventory-0"
+        },
+        {
+          "arrival_bucket": 1,
+          "dispatch_bucket": 1,
+          "order_id": "A",
+          "quantity": 20,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "SUPPLY-001"
+        },
+        {
+          "arrival_bucket": 1,
+          "dispatch_bucket": 1,
+          "order_id": "B",
+          "quantity": 20,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "SUPPLY-001"
+        }
+      ],
+      "relative_reduction_vs_fcfs": 1.0,
+      "relative_reduction_vs_recorded": 1.0,
+      "scenario_id": "shortage_001",
+      "seed": 0,
+      "simulation_executed": true,
+      "simulation_seconds": 0.00044766100006654597,
+      "solver_seconds": 0.004717851000009432,
+      "solver_stages": [
+        {
+          "best_bound": 0.0,
+          "name": "weighted_minimum_shortfall",
+          "status": "OPTIMAL",
+          "value": 0
+        },
+        {
+          "best_bound": 40.0,
+          "name": "original_deadline_shortfall",
+          "status": "OPTIMAL",
+          "value": 40
+        },
+        {
+          "best_bound": 0.0,
+          "name": "unfulfilled",
+          "status": "OPTIMAL",
+          "value": 0
+        },
+        {
+          "best_bound": 3456000.0,
+          "name": "delay",
+          "status": "OPTIMAL",
+          "value": 3456000
+        },
+        {
+          "best_bound": 0.0,
+          "name": "cost",
+          "status": "OPTIMAL",
+          "value": 0
+        },
+        {
+          "best_bound": 2.0,
+          "name": "split_shipments",
+          "status": "OPTIMAL",
+          "value": 2
+        },
+        {
+          "best_bound": 430.0,
+          "name": "tie_break",
+          "status": "OPTIMAL",
+          "value": 430
+        }
+      ],
+      "solver_status": "OPTIMAL",
+      "solver_version": "9.15.6755",
+      "stop_reason": "budget_exhausted",
+      "strategy": "random_targeting",
+      "weighted_unmet_reduction_vs_fcfs": 30,
+      "weighted_unmet_reduction_vs_recorded": 20
+    },
+    {
+      "allocations": [
+        {
+          "arrival_bucket": 1,
+          "dispatch_bucket": 1,
+          "order_id": "A",
+          "quantity": 20,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "SUPPLY-001"
+        },
+        {
+          "arrival_bucket": 0,
+          "dispatch_bucket": 0,
+          "order_id": "A",
+          "quantity": 20,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "inventory-0"
+        },
+        {
+          "arrival_bucket": 1,
+          "dispatch_bucket": 1,
+          "order_id": "B",
+          "quantity": 20,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "SUPPLY-001"
+        },
+        {
+          "arrival_bucket": 0,
+          "dispatch_bucket": 0,
+          "order_id": "B",
+          "quantity": 10,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "inventory-0"
+        },
+        {
+          "arrival_bucket": 0,
+          "dispatch_bucket": 0,
+          "order_id": "C",
+          "quantity": 30,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "inventory-0"
+        }
+      ],
+      "authorized_for_execution": false,
+      "benefit_per_contact": 6.666666666666667,
+      "commitments_hash": "e3da04abe1b7c90dd64d65c334f360f8e34e9421214dce0fcf4d2a235ed35d4f",
+      "constraint_violations": 0,
+      "contact_cost": 0,
+      "contacts": 3,
+      "contacts_detail": [
+        {
+          "contact_cost": 0,
+          "customer_id": "CUSTOMER-A",
+          "kind": "minimum",
+          "order_id": "A",
+          "question_id": "minimum-A",
+          "refused": false,
+          "simulated_response": 20
+        },
+        {
+          "contact_cost": 0,
+          "customer_id": "CUSTOMER-B",
+          "kind": "minimum",
+          "order_id": "B",
+          "question_id": "minimum-B",
+          "refused": false,
+          "simulated_response": 10
+        },
+        {
+          "contact_cost": 0,
+          "customer_id": "CUSTOMER-C",
+          "kind": "minimum",
+          "order_id": "C",
+          "question_id": "minimum-C",
+          "refused": false,
+          "simulated_response": 30
+        }
+      ],
+      "evaluation": {
+        "average_delivery_delay_minutes": 576.0,
+        "customer_count": 3,
+        "customer_minima_satisfied": 3,
+        "historical_on_time_unknown_units": 0,
+        "hypothetical_revised_on_time_unit_fill": 1.0,
+        "hypothetical_revised_on_time_units": 100,
+        "ordered_units": 100,
+        "original_on_time_unit_fill": 0.6,
+        "original_on_time_units": 60,
+        "recovery_cost": 0,
+        "remaining_unfulfilled_demand": 0,
+        "split_shipments": 2,
+        "weighted_unmet_minimum": 0
+      },
+      "final_hypothetical": {
+        "A": {
+          "alternative_warehouses": [],
+          "max_delay": 23,
+          "min_bucket": 0,
+          "minimum": 20,
+          "split_allowed": true,
+          "substitute_skus": []
+        },
+        "B": {
+          "alternative_warehouses": [],
+          "max_delay": 23,
+          "min_bucket": 0,
+          "minimum": 10,
+          "split_allowed": true,
+          "substitute_skus": []
+        },
+        "C": {
+          "alternative_warehouses": [],
+          "max_delay": 23,
+          "min_bucket": 0,
+          "minimum": 30,
+          "split_allowed": true,
+          "substitute_skus": []
+        }
+      },
+      "forecast_hash": "01053cadf70c70ca7a8a6bb6e4e5c8ee4a62ea6d36e686c88e1fcfe7425fd883",
+      "outcome": "RECOVERED",
+      "plan_input_hash": "b86426326ae55429d2f186e0d3a95d9fe55fd0b2eee3573772fc06e2369fa859",
+      "plan_objectives": {
+        "cost": 0,
+        "delay": 3456000,
+        "original_deadline_shortfall": 40,
+        "split_shipments": 2,
+        "tie_break": 430,
+        "unfulfilled": 0,
+        "weighted_minimum_shortfall": 0
+      },
+      "plan_valid": true,
+      "plan_violations": [],
+      "policy_seconds": 0.005314114000043446,
+      "realizations_hash": "39a0c0fa46219f98e2b2f60434a43fa707dff40f4c78f126ab49d4a221233818",
+      "realized_deliveries": [
+        {
+          "arrival_bucket": 0,
+          "dispatch_bucket": 0,
+          "order_id": "A",
+          "quantity": 20,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "inventory-0"
+        },
+        {
+          "arrival_bucket": 0,
+          "dispatch_bucket": 0,
+          "order_id": "B",
+          "quantity": 10,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "inventory-0"
+        },
+        {
+          "arrival_bucket": 0,
+          "dispatch_bucket": 0,
+          "order_id": "C",
+          "quantity": 30,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "inventory-0"
+        },
+        {
+          "arrival_bucket": 1,
+          "dispatch_bucket": 1,
+          "order_id": "A",
+          "quantity": 20,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "SUPPLY-001"
+        },
+        {
+          "arrival_bucket": 1,
+          "dispatch_bucket": 1,
+          "order_id": "B",
+          "quantity": 20,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "SUPPLY-001"
+        }
+      ],
+      "relative_reduction_vs_fcfs": 1.0,
+      "relative_reduction_vs_recorded": 1.0,
+      "scenario_id": "shortage_001",
+      "seed": 0,
+      "simulation_executed": true,
+      "simulation_seconds": 0.0004835340000681754,
+      "solver_seconds": 0.004452943999922354,
+      "solver_stages": [
+        {
+          "best_bound": 0.0,
+          "name": "weighted_minimum_shortfall",
+          "status": "OPTIMAL",
+          "value": 0
+        },
+        {
+          "best_bound": 40.0,
+          "name": "original_deadline_shortfall",
+          "status": "OPTIMAL",
+          "value": 40
+        },
+        {
+          "best_bound": 0.0,
+          "name": "unfulfilled",
+          "status": "OPTIMAL",
+          "value": 0
+        },
+        {
+          "best_bound": 3456000.0,
+          "name": "delay",
+          "status": "OPTIMAL",
+          "value": 3456000
+        },
+        {
+          "best_bound": 0.0,
+          "name": "cost",
+          "status": "OPTIMAL",
+          "value": 0
+        },
+        {
+          "best_bound": 2.0,
+          "name": "split_shipments",
+          "status": "OPTIMAL",
+          "value": 2
+        },
+        {
+          "best_bound": 430.0,
+          "name": "tie_break",
+          "status": "OPTIMAL",
+          "value": 430
+        }
+      ],
+      "solver_status": "OPTIMAL",
+      "solver_version": "9.15.6755",
+      "stop_reason": "budget_exhausted",
+      "strategy": "priority_targeting",
+      "weighted_unmet_reduction_vs_fcfs": 30,
+      "weighted_unmet_reduction_vs_recorded": 20
+    },
+    {
+      "allocations": [
+        {
+          "arrival_bucket": 1,
+          "dispatch_bucket": 1,
+          "order_id": "A",
+          "quantity": 20,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "SUPPLY-001"
+        },
+        {
+          "arrival_bucket": 0,
+          "dispatch_bucket": 0,
+          "order_id": "A",
+          "quantity": 20,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "inventory-0"
+        },
+        {
+          "arrival_bucket": 1,
+          "dispatch_bucket": 1,
+          "order_id": "B",
+          "quantity": 20,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "SUPPLY-001"
+        },
+        {
+          "arrival_bucket": 0,
+          "dispatch_bucket": 0,
+          "order_id": "B",
+          "quantity": 10,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "inventory-0"
+        },
+        {
+          "arrival_bucket": 0,
+          "dispatch_bucket": 0,
+          "order_id": "C",
+          "quantity": 30,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "inventory-0"
+        }
+      ],
+      "authorized_for_execution": false,
+      "benefit_per_contact": null,
+      "commitments_hash": "e3da04abe1b7c90dd64d65c334f360f8e34e9421214dce0fcf4d2a235ed35d4f",
+      "constraint_violations": 0,
+      "contact_cost": 0,
+      "contacts": 0,
+      "contacts_detail": [],
+      "evaluation": {
+        "average_delivery_delay_minutes": 576.0,
+        "customer_count": 3,
+        "customer_minima_satisfied": 3,
+        "historical_on_time_unknown_units": 0,
+        "hypothetical_revised_on_time_unit_fill": 1.0,
+        "hypothetical_revised_on_time_units": 100,
+        "ordered_units": 100,
+        "original_on_time_unit_fill": 0.6,
+        "original_on_time_units": 60,
+        "recovery_cost": 0,
+        "remaining_unfulfilled_demand": 0,
+        "split_shipments": 2,
+        "weighted_unmet_minimum": 0
+      },
+      "final_hypothetical": {
+        "A": {
+          "alternative_warehouses": [],
+          "max_delay": 1,
+          "min_bucket": 0,
+          "minimum": 20,
+          "split_allowed": true,
+          "substitute_skus": []
+        },
+        "B": {
+          "alternative_warehouses": [],
+          "max_delay": 1,
+          "min_bucket": 0,
+          "minimum": 10,
+          "split_allowed": true,
+          "substitute_skus": []
+        },
+        "C": {
+          "alternative_warehouses": [],
+          "max_delay": 1,
+          "min_bucket": 0,
+          "minimum": 30,
+          "split_allowed": true,
+          "substitute_skus": []
+        }
+      },
+      "forecast_hash": "01053cadf70c70ca7a8a6bb6e4e5c8ee4a62ea6d36e686c88e1fcfe7425fd883",
+      "outcome": "RECOVERED",
+      "plan_input_hash": "f4cc572c882df6364f390ab294bef05c156ab360761a3757206fbb1eb3122a17",
+      "plan_objectives": {
+        "cost": 0,
+        "delay": 3456000,
+        "original_deadline_shortfall": 40,
+        "split_shipments": 2,
+        "tie_break": 430,
+        "unfulfilled": 0,
+        "weighted_minimum_shortfall": 0
+      },
+      "plan_valid": true,
+      "plan_violations": [],
+      "policy_seconds": 0.00555408399998214,
+      "realizations_hash": "39a0c0fa46219f98e2b2f60434a43fa707dff40f4c78f126ab49d4a221233818",
+      "realized_deliveries": [
+        {
+          "arrival_bucket": 0,
+          "dispatch_bucket": 0,
+          "order_id": "A",
+          "quantity": 20,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "inventory-0"
+        },
+        {
+          "arrival_bucket": 0,
+          "dispatch_bucket": 0,
+          "order_id": "B",
+          "quantity": 10,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "inventory-0"
+        },
+        {
+          "arrival_bucket": 0,
+          "dispatch_bucket": 0,
+          "order_id": "C",
+          "quantity": 30,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "inventory-0"
+        },
+        {
+          "arrival_bucket": 1,
+          "dispatch_bucket": 1,
+          "order_id": "A",
+          "quantity": 20,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "SUPPLY-001"
+        },
+        {
+          "arrival_bucket": 1,
+          "dispatch_bucket": 1,
+          "order_id": "B",
+          "quantity": 20,
+          "route_id": "local-WH-DEMO",
+          "supply_id": "SUPPLY-001"
+        }
+      ],
+      "relative_reduction_vs_fcfs": 1.0,
+      "relative_reduction_vs_recorded": 1.0,
+      "scenario_id": "shortage_001",
+      "seed": 0,
+      "simulation_executed": true,
+      "simulation_seconds": 0.0004331989999855068,
+      "solver_seconds": 0.005023338999990301,
+      "solver_stages": [
+        {
+          "best_bound": 0.0,
+          "name": "weighted_minimum_shortfall",
+          "status": "OPTIMAL",
+          "value": 0
+        },
+        {
+          "best_bound": 40.0,
+          "name": "original_deadline_shortfall",
+          "status": "OPTIMAL",
+          "value": 40
+        },
+        {
+          "best_bound": 0.0,
+          "name": "unfulfilled",
+          "status": "OPTIMAL",
+          "value": 0
+        },
+        {
+          "best_bound": 3456000.0,
+          "name": "delay",
+          "status": "OPTIMAL",
+          "value": 3456000
+        },
+        {
+          "best_bound": 0.0,
+          "name": "cost",
+          "status": "OPTIMAL",
+          "value": 0
+        },
+        {
+          "best_bound": 2.0,
+          "name": "split_shipments",
+          "status": "OPTIMAL",
+          "value": 2
+        },
+        {
+          "best_bound": 430.0,
+          "name": "tie_break",
+          "status": "OPTIMAL",
+          "value": 430
+        }
+      ],
+      "solver_status": "OPTIMAL",
+      "solver_version": "9.15.6755",
+      "stop_reason": "no_elicitation",
+      "strategy": "oracle_idealized",
+      "weighted_unmet_reduction_vs_fcfs": 30,
+      "weighted_unmet_reduction_vs_recorded": 20
+    }
+  ],
+  "scenario": {
+    "assumptions": [
+      "Same warehouse and dispatch-to-delivery lead time fits both buckets; replenishment is available before tomorrow's deadline. No other reservations or transport bottlenecks.",
+      "List order establishes synthetic FCFS arrival order; zero lead local routes.",
+      "Partial deliveries and split shipments are planning conventions, never customer authorization.",
+      "The 40 tomorrow units are confirmed for this deterministic demonstration only.",
+      "Illustrative preferences are held-out synthetic evaluation truth, not consent."
+    ],
+    "buckets": [
+      "2026-12-01T18:00:00Z",
+      "2026-12-02T18:00:00Z"
+    ],
+    "config": {
+      "deterministic_time": 0.2,
+      "max_seconds": 2.0,
+      "model_version": "lexicographic-v1",
+      "seed": 0
+    },
+    "hypothetical": {},
+    "id": "shortage_001",
+    "orders": [
+      {
+        "candidate_substitutes": [],
+        "candidate_warehouses": [],
+        "created_at": "2026-12-01T08:00:00Z",
+        "customer_id": "CUSTOMER-A",
+        "delivered": 0,
+        "id": "A",
+        "mandatory_original_units": 0,
+        "original_due_at": "2026-12-01T18:00:00Z",
+        "priority": 1,
+        "quantity": 40,
+        "recorded": null,
+        "sku": "DEMO-BEARING-001",
+        "warehouse": "WH-DEMO"
+      },
+      {
+        "candidate_substitutes": [],
+        "candidate_warehouses": [],
+        "created_at": "2026-12-01T08:00:01Z",
+        "customer_id": "CUSTOMER-B",
+        "delivered": 0,
+        "id": "B",
+        "mandatory_original_units": 0,
+        "original_due_at": "2026-12-01T18:00:00Z",
+        "priority": 1,
+        "quantity": 30,
+        "recorded": null,
+        "sku": "DEMO-BEARING-001",
+        "warehouse": "WH-DEMO"
+      },
+      {
+        "candidate_substitutes": [],
+        "candidate_warehouses": [],
+        "created_at": "2026-12-01T08:00:02Z",
+        "customer_id": "CUSTOMER-C",
+        "delivered": 0,
+        "id": "C",
+        "mandatory_original_units": 0,
+        "original_due_at": "2026-12-01T18:00:00Z",
+        "priority": 1,
+        "quantity": 30,
+        "recorded": null,
+        "sku": "DEMO-BEARING-001",
+        "warehouse": "WH-DEMO"
+      }
+    ],
+    "routes": [
+      {
+        "capacity": [
+          100000,
+          100000
+        ],
+        "destination": "WH-DEMO",
+        "id": "local-WH-DEMO",
+        "lead_buckets": 0,
+        "origin": "WH-DEMO",
+        "shipment_cost": 0,
+        "unit_cost": 0
+      }
+    ],
+    "snapshot_id": "fixtures-bc3493414de5f2dda2d44476dbc9508f57c4224b827fac03f291b19ad3ef66a9",
+    "source_versions": {
+      "phase1_shortage_001.json": "a32aab60fc8f56cc7f8392d3e65f86d11b7240054788a4da32103ba32783d8f0",
+      "shortage_001.json": "87f029b45d1e115769da2db7a16cf7117b40db011a9cb31ce8072dd0feb697f3"
+    },
+    "supply": [
+      {
+        "available_bucket": 0,
+        "id": "inventory-0",
+        "quantity": 60,
+        "reserved_for": null,
+        "sku": "DEMO-BEARING-001",
+        "status": "ON_HAND",
+        "version": 1,
+        "warehouse": "WH-DEMO"
+      },
+      {
+        "available_bucket": 1,
+        "id": "SUPPLY-001",
+        "quantity": 40,
+        "reserved_for": null,
+        "sku": "DEMO-BEARING-001",
+        "status": "CONFIRMED",
+        "version": 1,
+        "warehouse": "WH-DEMO"
+      }
+    ],
+    "synthetic": true
+  },
+  "simulation_config": {
+    "cancel_probability_bps": 0,
+    "delay_probability_bps": 0,
+    "max_delay_buckets": 1,
+    "refusals": [],
+    "requirement_changes": [],
+    "seed": 0,
+    "supply_overrides": [],
+    "uncertain_arrival_probability_bps": 5000
+  }
+}
