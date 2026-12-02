@@ -77,8 +77,8 @@ class Route(Contract):
 
 
 class ModelConfig(Contract):
-    max_seconds: Annotated[float, Field(gt=0, le=5, allow_inf_nan=False)] = 2.0
-    deterministic_time: Annotated[float, Field(gt=0, le=2, allow_inf_nan=False)] = 0.2
+    max_seconds: Annotated[float, Field(strict=True, gt=0, le=5, allow_inf_nan=False)] = 2.0
+    deterministic_time: Annotated[float, Field(strict=True, gt=0, le=2, allow_inf_nan=False)] = 0.2
     seed: Annotated[int, Field(strict=True, ge=0, le=2147483647)] = 0
     model_version: Literal["lexicographic-v1"] = "lexicographic-v1"
 
@@ -137,7 +137,8 @@ class Scenario(Contract):
         return self
 
     def preference(self, order: PlanningOrder) -> Preference:
-        return self.hypothetical.get(order.id) or order.recorded or Preference(minimum=order.remaining)
+        due=next((i for i,t in enumerate(self.buckets) if t>=order.original_due_at),len(self.buckets)-1)
+        return self.hypothetical.get(order.id) or order.recorded or Preference(minimum=order.remaining,min_bucket=due)
 
     @property
     def fingerprint(self) -> str:
@@ -161,26 +162,26 @@ class Validation(Contract):
 class SolverStage(Contract):
     name: str
     status: Literal["OPTIMAL","FEASIBLE","INFEASIBLE","UNKNOWN","MODEL_INVALID"]
-    value: int | None = None
-    best_bound: float | None = None
+    value: Annotated[int,Field(strict=True,ge=0,le=10**15)] | None = None
+    best_bound: Annotated[float,Field(allow_inf_nan=False,ge=-(10**15),le=10**15)] | None = None
 
 
 class SolverOutcome(Contract):
     status: Literal["OPTIMAL","FEASIBLE","INFEASIBLE","UNKNOWN","MODEL_INVALID"]
     version: str
-    elapsed_seconds: float
-    stages: tuple[SolverStage, ...] = ()
+    elapsed_seconds: Annotated[float,Field(ge=0,le=1_000_000,allow_inf_nan=False)]
+    stages: tuple[SolverStage, ...] = Field(default=(),max_length=7)
 
 
 class RecoveryPlan(Contract):
     scenario: Scenario
     input_hash: str
     strategy: str
-    allocations: tuple[Allocation, ...] = ()
-    unfulfilled: dict[str,int]
+    allocations: tuple[Allocation, ...] = Field(default=(),max_length=10000)
+    unfulfilled: dict[str,Units] = Field(max_length=30)
     solver: SolverOutcome
     validation: Validation
-    objectives: dict[str,int] = Field(default_factory=dict)
+    objectives: dict[str,int] = Field(default_factory=dict,max_length=7)
     assumptions: tuple[str, ...] = ()
     risks: tuple[str, ...] = ()
     reasons: tuple[str, ...] = ()

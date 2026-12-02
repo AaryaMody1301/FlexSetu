@@ -4,7 +4,7 @@ from copy import deepcopy
 import pytest
 from pydantic import ValidationError
 
-from flexsetu.planning import Scenario, checked_scenario
+from flexsetu.planning import Scenario, SolverOutcome, SolverStage, checked_scenario
 from flexsetu.snapshot import SnapshotRequest
 
 
@@ -50,3 +50,12 @@ def test_mutated_model_is_revalidated():
 
 def test_snapshot_rejects_bad_horizon():
     with pytest.raises(ValidationError): SnapshotRequest(buckets=["2026-12-02T18:00:00Z","2026-12-01T18:00:00Z"])
+
+
+@pytest.mark.parametrize("value",[float("nan"),float("inf"),-1])
+def test_solver_metadata_is_finite_nonnegative(value):
+    with pytest.raises(ValidationError): SolverOutcome(status="OPTIMAL",version="test",elapsed_seconds=value)
+
+
+def test_solver_bound_is_finite():
+    with pytest.raises(ValidationError): SolverStage(name="test",status="OPTIMAL",best_bound=float("nan"))
