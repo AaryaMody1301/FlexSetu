@@ -282,7 +282,7 @@ def write_reports(report: dict, directory: str | Path) -> tuple[Path,Path]:
     directory = Path(directory)
     directory.mkdir(parents=True,exist_ok=True)
     json_path,csv_path = directory/"benchmark.json",directory/"benchmark.csv"
-    json_path.write_text(json.dumps(report,sort_keys=True,indent=2,allow_nan=False)+"\n",encoding="utf-8")
+    json_path.write_text(json.dumps(report,sort_keys=True,separators=(",",":"),allow_nan=False)+"\n",encoding="utf-8")
     flattened = []
     for instance in report["instances"]:
         for row in instance["rows"]:
