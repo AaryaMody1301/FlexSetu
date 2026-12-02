@@ -292,7 +292,7 @@ def write_reports(report: dict, directory: str | Path) -> tuple[Path,Path]:
                               **row["evaluation"]})
     fields = sorted({key for row in flattened for key in row})
     with csv_path.open("w",encoding="utf-8",newline="") as stream:
-        writer = csv.DictWriter(stream,fieldnames=fields)
+        writer = csv.DictWriter(stream,fieldnames=fields,lineterminator="\n")
         writer.writeheader()
         writer.writerows(flattened)
     return json_path,csv_path

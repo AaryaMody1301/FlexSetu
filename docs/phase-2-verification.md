@@ -116,6 +116,12 @@ documentation and machine-readable evidence; wheel includes only runtime resourc
    Updated pytest to 9.0.3 and FastAPI to compatible version 0.133.0 to
    permit patched Starlette 1.3.1. The final advisory audit covered 32 applicable
    locked packages and reported **no known vulnerabilities**. No suppression used.
+6. **CSV whitespace:** the final base-to-head review detected the CSV library's
+   default CRLF endings as trailing whitespace. The writer now emits LF on every
+   platform, and its report regression checks raw bytes. Committed evidence was
+   normalized without changing values. CI fetches two commits and checks the
+   actual HEAD-parent diff (the whole PR change on the merge ref); local review
+   also checked `git diff --check origin/main..HEAD`.
 
 Free advisory-audit command, after exporting the locked dependency graph:
 

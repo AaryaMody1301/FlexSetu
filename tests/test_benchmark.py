@@ -89,6 +89,7 @@ def test_json_csv_report_has_paired_seeds_variability_and_zero_baseline_rules(tm
     assert report["aggregate"]["fcfs"]["metrics"]["weighted_unmet_minimum"]["stdev"]>=0
     json_path,csv_path=write_reports(report,tmp_path)
     assert json.loads(json_path.read_text())==report
+    assert b"\r" not in csv_path.read_bytes()
     with csv_path.open(newline="") as stream:
         rows=list(csv.DictReader(stream))
     assert len(rows)==70
