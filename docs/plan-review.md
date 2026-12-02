@@ -58,3 +58,14 @@ no SQLite fallback that could hide PostgreSQL concurrency behavior.
 Publish `phase-1-data-foundation` with a reviewable pull request to `main`.
 Repository instructions require a PR and prohibit silently merging later phases;
 publication does not claim that the changes are already merged.
+
+## Phase 2 implementation review — 2 December 2026
+
+The earlier next-phase notes above describe the Phase 1 review point. Phase 2 now
+implements the solver and isolated twin in one application. It needs no analytics
+database, external inference, microservice or new hosted resource. Separate
+recorded/hypothetical preferences and proposal-only outputs retain the consent
+boundary. Independent review checked mathematics, supply/holds, fair information,
+event boundaries and API safety; discovered defects and regressions are recorded
+in phase-2-verification.md. The observed 16.96% reduction against recorded-only
+optimization is below the 20% research target; no result is forced.

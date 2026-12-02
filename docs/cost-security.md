@@ -2,7 +2,7 @@
 
 ## Strict zero personal spend
 
-- Phases 0–1 are offline-only for inference. Phase 1 permits a loopback PostgreSQL connection and never initializes an external AI provider. Do not enable billing, enter payment details, add paid subscriptions, or deploy infrastructure automatically.
+- Phases 0–2 are offline-only for inference. Phase 1 permits a loopback PostgreSQL connection and never initializes an external AI provider. Do not enable billing, enter payment details, add paid subscriptions, or deploy infrastructure automatically.
 - Phase 3 may add explicit `developer_free` mode only after verifying the selected model and project's free quota in Google AI Studio. Never automatically switch to paid models or projects. Require operator confirmation, hard application-level request/session/audio limits and safe handling of quota errors. Such limits are not provider-side spending guarantees. Recheck pricing before enabling live mode; recorded synthetic fixtures are labeled offline replay, not live inference.
 - Phase 5 may add a separate `sponsored_enterprise` mode only when organizer access, eligibility, license, permissions, credits and liability for overages are confirmed. If that cannot be verified, leave the integration disabled. Cloud credits do not by themselves guarantee a license or zero personal charges. No personal billing exposure.
 - Local databases, optimization, tests and simulations use free/open-source tooling. Free source hosting is optional; no hosted CI/deployment is required for this phase. Cost excludes existing hardware, connectivity, and electricity.
@@ -24,3 +24,22 @@ GitHub CI uses a standard `ubuntu-24.04` runner only while this repository is pu
 with a local PostgreSQL service and ephemeral test credentials. It requests only
 read permissions and does not upload artifacts or caches. No paid runner or hosted
 application is configured. See GitHub's official public-runner pricing in references.
+
+## Phase 2 calculation boundary
+
+Only synthetic local planning, CP-SAT and SimPy run. No inference API, cloud
+billing, paid hosting or subscription was enabled; additional expenditure is ₹0.
+The calculation API has no business write endpoints. PostgreSQL planning uses
+parameterized SQL under READ ONLY REPEATABLE READ and never creates consent.
+Untrusted input is bounded by body/dimension/arithmetic/solver/event/concurrency
+limits. Invalid proposals, unsupported references and nonfinite metadata fail
+closed. Validation responses omit raw input and driver exceptions remain sanitized.
+Keep the service on loopback: production authentication, tenant isolation,
+authorization and execution controls are still absent.
+
+A free pip-audit check identified inherited pytest/Starlette advisories. Updated
+pytest 9.0.2→9.0.3 and FastAPI 0.128.2→0.133.0 to permit patched Starlette 1.3.1.
+No unrelated lock upgrades were requested. The final audit of 32 applicable
+locked dependencies reported no known vulnerabilities; this is advisory coverage,
+not a guarantee. Public CI retains read-only permissions and visibility guard.
+See phase-2-verification.md for commands, fixes and independent review evidence.

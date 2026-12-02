@@ -2,7 +2,7 @@
 
 ## Baselines and experiment
 
-Use the same seeded instances and disruptions, original order terms, cost weights and contact limits. Compare FCFS, priority allocation, optimizer with existing recorded data, FlexSetu with elicitation, and an oracle optimizer with all true acceptable preferences. Also compare negotiation targeting against random and priority-only contact ordering under the same information and contact budgets. The oracle is a reference upper bound for a given objective and information set, not a guaranteed achievable result. Do not assign invented preferences to a real customer.
+Use the same seeded instances and disruptions, original order terms, cost weights and contact limits. Compare FCFS, priority allocation, optimizer with existing recorded data, FlexSetu with elicitation, and an oracle optimizer with all true acceptable preferences. Also compare negotiation targeting against random and priority-only contact ordering under the same information and contact budgets. The oracle is an idealized information reference, not a guaranteed achievable result. Only claim an objective bound when identical objectives, feasible-set inclusion and optimum proofs justify it; Phase 2 makes no general bound claim. Do not assign invented preferences to a real customer.
 
 Run cases with consent refusal, limited same-day supply, delayed/cancelled replenishment, revoked consent, ambiguous multilingual input, duplicates, stale snapshot, concurrent commits, API outage, injection in customer text, unauthorized customer access, disconnected voice and rejected ERP update. Include cases where no approach can satisfy all constraints. Freeze seeds and metric definitions before running tests; report sample sizes, distribution and individual failures.
 
@@ -20,3 +20,11 @@ Run cases with consent refusal, limited same-day supply, delayed/cancelled reple
 ## Phase 0 evidence
 
 `fixtures/shortage_001.json` is the pitch's illustrative scenario: 100 demanded, 60 immediately available, 40 next bucket; FCFS satisfies 2/3 hypothetical minima, consent-aware example 3/3. Both deliver 60% of original ordered units today. Tests verify arithmetic only. No solver, live voice, measured savings, real adoption or actual consent has been tested. Real evidence starts in later phases.
+
+## Phase 2 measured evidence
+
+See [methodology](benchmark-methodology.md), [results](benchmark-results.md) and
+[verification](phase-2-verification.md). The 100-instance paired corpus freezes
+seeds and uses identical synthetic truth for evaluation of all seven strategies.
+Revised fill is hypothetical, never agreed or authenticated consent. No Phase 2
+experiment measures human minutes, voice extraction accuracy or financial savings.

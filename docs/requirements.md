@@ -12,7 +12,7 @@ Core path: detect shortage -> estimate impact -> select question/customer -> neg
 |---|---|
 | 0 | Runnable local service; external modes fail closed; fixture arithmetic tests; architecture, domain contracts, security/cost policy, evaluation plan; local commit. Remote publication tracked separately. |
 | 1 | Implemented: PostgreSQL schema and synthetic inventory/orders/revisions, with consent storage left empty; strict importer; internal inventory holds, audit/history, stock and order limits, version/idempotency/concurrency tests. No external AI or public write endpoints. See `phase-1-verification.md`. |
-| 2 | OR-Tools model; FCFS, priority, same-information optimizer and oracle comparisons; SimPy scenario runner; reproducible outputs and infeasibility handling. |
+| 2 | Implemented v0.2.0: bounded CP-SAT, independent validation, consistent read-only snapshots, fair baselines, synthetic targeting, SimPy events, CLI/calculation APIs and 100-scenario evidence. Five solver statuses and PostgreSQL regression tests verified; see phase-2-verification.md. No consent/approval/execution or external inference. |
 | 3 | ADK + eligible Gemini Live model; browser voice with barge-in, code switching and read-back; text fallback; schema validation; no commits from voice alone; quota caps and safe offline behavior. |
 | 4 | Consent versioning, approval, fairness objective, audit history, stock revalidation, outbox and self-healing workflow. Verify stale consent, concurrent approvals and ERP failures. |
 | 5 | Authorized Gemini Enterprise app and hosted ADK agent; real tool execution and identity mapping; only if suitable sponsored access confirmed. Otherwise disclose blocked, not simulated as complete. |

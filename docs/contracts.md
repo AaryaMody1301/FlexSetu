@@ -1,5 +1,35 @@
 # Proposed domain and tool contracts
 
+## Implemented Phase 2 contracts
+
+`planning.py` defines frozen, extra-field-forbidding Scenario, PlanningOrder,
+Preference, SupplyLot, Route, ModelConfig, Allocation, SolverStage/Outcome,
+Validation and RecoveryPlan contracts. Quantities reject booleans, strings,
+fractions and negatives; timestamps require explicit timezones. Dimensions,
+horizon, candidate work and objective arithmetic are bounded.
+
+Original order fields are immutable inputs. `recorded` preferences are existing
+information; `Scenario.hypothetical` contains temporary modeling changes. Public
+candidate catalogues specify supported warehouse/SKU questions without hidden
+answers. Actual authenticated consent has no Phase 2 creation operation. No
+preference can authorize execution. Allocations distinguish departure and arrival
+and propose revised delivery quantities without changing original records.
+
+Every plan embeds its Scenario, snapshot/source versions and canonical hash,
+allocations, explicit unfulfilled quantities, solver status/version/stage
+objectives/bounds/latency, independent validation, reasons, assumptions and risks.
+`authorized_for_execution` is always false. Non-solutions have no allocations;
+invalid outputs fail closed. Elapsed times and bounds must be finite. Validation
+errors omit raw inputs.
+
+`snapshot.SnapshotRequest` supplies an aware horizon and optional incident.
+`negotiation.Question` uses integer-weight synthetic outcomes, never calibrated
+probabilities. Simulated responses update only the hypothetical map. SimPy config
+bounds seeded disruptions, requirement changes, refusals and overrides; results
+record arrival-only delivery metrics and conservation. See phase-2.md for actual
+HTTP request shapes and limits. The tool surface below includes future tools,
+which remain unimplemented unless explicitly listed in phase-2.md.
+
 ## Records
 
 - `Order`: id, customer_id, sku, warehouse_id, quantity, original_due_at, original_terms, version. Keep original terms immutable. Revision records track current agreed terms, not replacements of history.

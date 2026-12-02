@@ -18,3 +18,22 @@ Phase 1 implementation references reviewed 1 December 2026:
 - GitHub standard public-repository runner billing: https://docs.github.com/en/actions/concepts/billing-and-usage
 - Official Actions: https://github.com/actions/checkout and https://github.com/actions/setup-python
 - Test-only rootless PostgreSQL packaging: https://pypi.org/project/pgserver/ and https://github.com/orm011/pgserver/blob/main/pgbuild/Makefile (not an application dependency).
+
+Phase 2 official references reviewed 2 December 2026:
+
+- CP-SAT statuses/integer constraints: https://developers.google.com/optimization/cp/cp_solver
+- OR-Tools source and Apache 2.0 license: https://github.com/google/or-tools
+- Official Python distribution/version/wheels: https://pypi.org/project/ortools/9.15.6755/ (Python >=3.9; verified wheels for project Python 3.11–3.13).
+- SimPy processes and MIT license: https://simpy.readthedocs.io/en/latest/ and https://pypi.org/project/simpy/4.1.2/ (Python >=3.8).
+- SimPy stopping behavior: https://simpy.readthedocs.io/en/latest/topical_guides/environments.html
+- uv locked/frozen synchronization: https://docs.astral.sh/uv/concepts/projects/sync/
+- PostgreSQL consistent snapshots: https://www.postgresql.org/docs/current/transaction-iso.html
+- FastAPI compatibility/release notes: https://fastapi.tiangolo.com/release-notes/
+- Starlette advisories: https://github.com/Kludex/starlette/security/advisories
+- pytest maintenance/security: https://docs.pytest.org/en/stable/changelog.html
+- Free dependency advisory audit: https://github.com/pypa/pip-audit
+
+Only OR-Tools and SimPy were added as application capabilities. Their required
+transitive packages include NumPy, pandas, protobuf, absl-py and immutabledict;
+standard Python handles supporting metrics/reports. Security-driven FastAPI,
+Starlette and pytest updates are explained in phase-2-verification.md.

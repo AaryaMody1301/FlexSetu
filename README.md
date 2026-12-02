@@ -5,7 +5,34 @@ Build with Google Gemini · PS 02: Voice-Driven Agentic Workflow Automation
 
 FlexSetu will discover customer flexibility through multilingual conversations,
 turn confirmed terms into constraints, and select a feasible recovery plan before
-authorized execution. Phase 1 establishes the data and transaction foundation.
+authorized execution. Phase 2 adds working offline recovery intelligence to the
+PostgreSQL data foundation.
+
+## Implemented in Phase 2 — v0.2.0
+
+- CP-SAT allocations with sequential objectives and an independent validator.
+- Consistent read-only PostgreSQL planning snapshots, owner-restricted holds,
+  multiple SKUs/warehouses, bounded transport and arrival lead times.
+- Fair baselines, synthetic negotiation targeting, seeded SimPy digital twin,
+  CLI/API calculations and reproducible JSON/CSV evidence.
+- Full regression suite and real PostgreSQL verification; see the
+  [verification report](docs/phase-2-verification.md) for exact results and limits.
+
+Run the offline demonstration without a database:
+
+```bash
+uv sync --frozen --extra dev
+uv run --frozen --extra dev python -m flexsetu demo --budget 3 --seed 0
+uv run --frozen --extra dev python -m flexsetu optimize --hypothetical-demo
+uv run --frozen --extra dev python -m flexsetu simulate --seed 17
+uv run --frozen --extra dev python -m flexsetu benchmark --count 100 --seed 20261202 --output artifacts/benchmark
+```
+
+Measured corpus result: mean weighted unmet minimum 35.40 versus 42.63 for the
+recorded-information optimizer (16.96% reduction; the 20% research target was not
+met). Original on-time unit fill is equal across strategies. Priority-only
+targeting obtained slightly lower unmet minimum while using more contacts. See
+[results and variability](docs/benchmark-results.md). These are synthetic findings.
 
 ## Implemented in Phase 1 — v0.1.0
 
@@ -16,19 +43,19 @@ authorized execution. Phase 1 establishes the data and transaction foundation.
   reject stale versions and handle concurrent/idempotent requests.
 - Read-only FastAPI endpoints and actual PostgreSQL integration tests.
 
-**The voice agent, solver, customer consent capture and Gemini Enterprise integration
-belong to later phases.** Consent tables are empty. The sample holds are internal
+**Voice, customer consent capture, approval/execution and Gemini Enterprise
+integration belong to later phases.** Consent tables are empty. The sample holds are internal
 reservations; they do not authorize split delivery or revise customer commitments.
 
 ## Install
 
 Use Python 3.12 (verified here); the package supports Python 3.11–3.13. Clone the
-repository and check out the Phase 1 branch until its pull request is merged:
+repository and check out Phase 2 (Phase 1 is merged into main):
 
 ```bash
 git clone https://github.com/AaryaMody1301/FlexSetu.git
 cd FlexSetu
-git checkout phase-1-data-foundation
+git checkout phase-2-optimization-digital-twin
 python -m pip install uv==0.13.9
 uv sync --frozen --extra dev
 ```
@@ -85,11 +112,11 @@ name an explicit loopback host; remote/service/query overrides are rejected.
 ```bash
 uv run --frozen --extra dev python -m flexsetu migrate
 uv run --frozen --extra dev python -m flexsetu seed fixtures/phase1_shortage_001.json
-uv run --frozen --extra dev python -m uvicorn flexsetu.main:app --host 127.0.0.1 --port 8000
+uv run --frozen --extra dev python -m uvicorn flexsetu.main:app --host 127.0.0.1 --port 8765
 ```
 
-Open [API docs](http://127.0.0.1:8000/docs) or
-[inventory](http://127.0.0.1:8000/v1/inventory). Startup does not automatically
+Open [API docs](http://127.0.0.1:8765/docs) or
+[inventory](http://127.0.0.1:8765/v1/inventory). Startup does not automatically
 create a schema, seed records or reset stock. A repeated migration is a no-op;
 modified applied migration files fail checksum verification. Exact dataset replay
 is a no-op even after holds; changed content under the same dataset ID conflicts.
@@ -110,6 +137,12 @@ is a no-op even after holds; changed content under the same dataset ID conflicts
 Lists accept `limit` (1–100) and `offset` (0–10,000), with deterministic ordering.
 The service is a trusted local single-user development API. Authentication,
 tenant isolation and production deployment are later work; keep the loopback bind.
+
+Phase 2 adds GET `/v1/planning/demo` and `/v1/planning/benchmarks`, and validated
+POST calculations at `/v1/planning/snapshot`, `/plans`, `/questions`, `/simulations`
+and `/compare`. None writes inventory, orders, consent or approvals. Calculation
+bodies cap at 256 KiB, with concurrency/solver/scenario limits. See
+[request shapes, Linux and Windows commands](docs/phase-2.md).
 
 ## Demonstrate an internal stock hold
 
@@ -143,6 +176,12 @@ artifact uploads. It skips if repository visibility changes to private.
 
 ## Documents
 
+- [Phase 2 implementation and commands](docs/phase-2.md)
+- [Phase 2 verification](docs/phase-2-verification.md)
+- [Optimization mathematics](docs/optimization-model.md)
+- [Digital twin](docs/digital-twin.md)
+- [Benchmark methodology](docs/benchmark-methodology.md)
+- [Benchmark results](docs/benchmark-results.md)
 - [Phase 1 verification](docs/phase-1-verification.md)
 - [Plan review and decisions](docs/plan-review.md)
 - [Requirements and phase gates](docs/requirements.md)
@@ -155,4 +194,4 @@ artifact uploads. It skips if repository visibility changes to private.
 
 Stop the optional database with `docker compose stop`. Keep the volume if you want
 to retain the demo state. No cloud infrastructure, paid AI or actual customer data
-is used in Phase 1.
+is used in Phase 2. Plans are proposals only and unauthorized for execution.
