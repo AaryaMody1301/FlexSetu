@@ -1,3 +1,3 @@
-"""FlexSetu: local PostgreSQL data foundation."""
+"""FlexSetu: offline deterministic supply chain recovery intelligence."""
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"

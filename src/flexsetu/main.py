@@ -5,11 +5,13 @@ from typing import Annotated
 
 from fastapi import Depends, FastAPI, HTTPException, Path, Query, Request
 from fastapi.responses import JSONResponse
+from fastapi.exceptions import RequestValidationError
 import psycopg
 
 from flexsetu import __version__
 from flexsetu.config import validate_mode
 from flexsetu.database import Database
+from flexsetu.planning_api import CalculationBodyLimit, router
 
 Limit = Annotated[int, Query(ge=1, le=100)]
 Offset = Annotated[int, Query(ge=0, le=10000)]
@@ -42,15 +44,26 @@ def create_app(database: Database | None = None) -> FastAPI:
         yield
 
     app = FastAPI(title="FlexSetu", version=__version__, lifespan=lifespan)
+    app.add_middleware(CalculationBodyLimit)
+    app.include_router(router(require_database))
+
+    @app.exception_handler(RequestValidationError)
+    async def invalid_request(request: Request, exc: RequestValidationError):
+        # Raw validation inputs/context can contain NaN, secrets or large hostile
+        # payloads. Return bounded locations/types; do not echo request content.
+        return JSONResponse(status_code=422,content={"detail":[
+            {"loc":error["loc"],"type":error["type"]}
+            for error in exc.errors()[:30]
+        ]})
 
     @app.get("/healthz")
     def health() -> dict[str, str]:
-        return {"status": "ok", "service": "flexsetu", "phase": "1", "mode": app.state.mode}
+        return {"status": "ok", "service": "flexsetu", "phase": "2", "mode": app.state.mode}
 
     @app.get("/v1/capabilities")
     def capabilities() -> dict:
         return {
-            "phase": 1,
+            "phase": 2,
             "mode": app.state.mode,
             "database_configured": app.state.database is not None,
             "data_foundation_implemented": True,
@@ -58,7 +71,10 @@ def create_app(database: Database | None = None) -> FastAPI:
             # Internal CLI stock holds exist, but there are no public write APIs.
             "business_mutations_enabled": False,
             "gemini_enterprise_connected": False,
-            "solver_implemented": False,
+            "solver_implemented": True,
+            "simulation_implemented": True,
+            "synthetic_negotiation_targeting_implemented": True,
+            "execution_authorization_implemented": False,
             "voice_implemented": False,
         }
 
@@ -74,7 +90,7 @@ def create_app(database: Database | None = None) -> FastAPI:
             migration = conn.execute("SELECT name FROM schema_migrations ORDER BY name DESC LIMIT 1").fetchone()
             if migration is None or migration["name"] != "001_data_foundation.sql":
                 raise HTTPException(503, "Database migrations are not current.")
-        return {"status": "ready", "database": "postgresql", "phase": 1}
+        return {"status": "ready", "database": "postgresql", "phase": 2}
 
     @app.get("/v1/incidents")
     def incidents(db: DB, limit: Limit = 50, offset: Offset = 0) -> dict:
