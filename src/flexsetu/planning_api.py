@@ -87,12 +87,21 @@ class CalculationBodyLimit:
                 return await JSONResponse({"detail":"Calculation body exceeds 256 KiB."},status_code=413)(scope,receive,send)
             chunks.append(body)
             if not message.get("more_body",False): break
+        payload=b"".join(chunks)
+        try:
+            from flexsetu.importing import _no_duplicate_keys
+            def reject_constant(value):
+                raise ValueError("nonstandard JSON number")
+            json.loads(payload,object_pairs_hook=_no_duplicate_keys,parse_constant=reject_constant)
+        except (ValueError,RecursionError,UnicodeError):
+            from starlette.responses import JSONResponse
+            return await JSONResponse({"detail":"Invalid calculation JSON."},status_code=422)(scope,receive,send)
         sent=False
         async def replay():
             nonlocal sent
             if not sent:
                 sent=True
-                return {"type":"http.request","body":b"".join(chunks),"more_body":False}
+                return {"type":"http.request","body":payload,"more_body":False}
             return await receive()
         return await self.app(scope,replay,send)
 

@@ -112,6 +112,20 @@ def test_comparison_rejects_oracle_information_as_common_starting_state():
         compare(contaminated,bundle.truth)
 
 
+def test_infeasible_plan_is_reported_without_claiming_an_executed_simulation():
+    bundle,_=corpus_instance(0,600)
+    orders=tuple(order.model_copy(update={"mandatory_original_units":order.remaining})
+                 for order in bundle.scenario.orders)
+    scenario=bundle.scenario.model_copy(update={"orders":orders})
+    result=compare(scenario,bundle.truth,budget=0)
+    assert all(not row["plan_valid"] for row in result["rows"])
+    assert all(row["simulation_executed"] is False and row["simulation_seconds"] is None
+               for row in result["rows"])
+    assert all(row["realized_deliveries"]==[] and row["outcome"]=="ESCALATED"
+               for row in result["rows"])
+    assert result["rows"][2]["solver_status"]=="INFEASIBLE"
+
+
 def test_demo_refuses_contradictory_source_fixtures(tmp_path):
     from pathlib import Path
     source=Path(__file__).resolve().parents[1]/"fixtures"

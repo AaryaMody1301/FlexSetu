@@ -154,6 +154,12 @@ def test_chunked_body_limit_before_parsing():
     assert sent[0]["status"]==413
 
 
+@pytest.mark.parametrize("body",['{"budget":0,"budget":3}',"["*2000+"0"+"]"*2000])
+def test_duplicate_or_deep_json_fails_closed(client,body):
+    assert client.post("/v1/planning/compare",content=body,
+        headers={"content-type":"application/json"}).status_code==422
+
+
 def test_snapshot_requires_configured_database(client):
     response=client.post("/v1/planning/snapshot",json={"buckets":["2026-12-01T18:00:00Z"]})
     assert response.status_code==503
