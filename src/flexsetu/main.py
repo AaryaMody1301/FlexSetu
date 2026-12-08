@@ -9,9 +9,10 @@ from fastapi.exceptions import RequestValidationError
 import psycopg
 
 from flexsetu import __version__
-from flexsetu.config import validate_mode
+from flexsetu.config import VoiceSettings, validate_mode
 from flexsetu.database import Database
 from flexsetu.planning_api import CalculationBodyLimit, router
+from flexsetu.voice_api import SessionStore, router as voice_router
 
 Limit = Annotated[int, Query(ge=1, le=100)]
 Offset = Annotated[int, Query(ge=0, le=10000)]
@@ -39,6 +40,7 @@ def create_app(database: Database | None = None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         app.state.mode = validate_mode()
+        app.state.voice_store = SessionStore(VoiceSettings.from_env())
         url = os.environ.get("FLEXSETU_DATABASE_URL")
         app.state.database = database if database is not None else (Database(url) if url else None)
         yield
@@ -46,6 +48,7 @@ def create_app(database: Database | None = None) -> FastAPI:
     app = FastAPI(title="FlexSetu", version=__version__, lifespan=lifespan)
     app.add_middleware(CalculationBodyLimit)
     app.include_router(router(require_database))
+    app.include_router(voice_router())
 
     @app.exception_handler(RequestValidationError)
     async def invalid_request(request: Request, exc: RequestValidationError):
@@ -58,16 +61,16 @@ def create_app(database: Database | None = None) -> FastAPI:
 
     @app.get("/healthz")
     def health() -> dict[str, str]:
-        return {"status": "ok", "service": "flexsetu", "phase": "2", "mode": app.state.mode}
+        return {"status": "ok", "service": "flexsetu", "phase": "3", "mode": app.state.mode}
 
     @app.get("/v1/capabilities")
     def capabilities() -> dict:
         return {
-            "phase": 2,
+            "phase": 3,
             "mode": app.state.mode,
             "database_configured": app.state.database is not None,
             "data_foundation_implemented": True,
-            "external_provider_calls_enabled": False,
+            "external_provider_calls_enabled": app.state.voice_store.live_enabled(),
             # Internal CLI stock holds exist, but there are no public write APIs.
             "business_mutations_enabled": False,
             "gemini_enterprise_connected": False,
@@ -75,7 +78,9 @@ def create_app(database: Database | None = None) -> FastAPI:
             "simulation_implemented": True,
             "synthetic_negotiation_targeting_implemented": True,
             "execution_authorization_implemented": False,
-            "voice_implemented": False,
+            "voice_implemented": True,
+            "live_voice_verified": False,
+            "demonstration_confirmation_only": True,
         }
 
     @app.exception_handler(psycopg.Error)
@@ -90,7 +95,7 @@ def create_app(database: Database | None = None) -> FastAPI:
             migration = conn.execute("SELECT name FROM schema_migrations ORDER BY name DESC LIMIT 1").fetchone()
             if migration is None or migration["name"] != "001_data_foundation.sql":
                 raise HTTPException(503, "Database migrations are not current.")
-        return {"status": "ready", "database": "postgresql", "phase": 2}
+        return {"status": "ready", "database": "postgresql", "phase": 3}
 
     @app.get("/v1/incidents")
     def incidents(db: DB, limit: Limit = 50, offset: Offset = 0) -> dict:

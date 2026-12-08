@@ -75,16 +75,17 @@ class CalculationBodyLimit:
         self.app=app; self.max_bytes=max_bytes
 
     async def __call__(self,scope,receive,send):
-        if scope["type"]!="http" or scope.get("method")!="POST" or not scope.get("path","").startswith("/v1/planning/"):
+        if scope["type"]!="http" or scope.get("method")!="POST" or not scope.get("path","").startswith(("/v1/planning/","/v1/voice/")):
             return await self.app(scope,receive,send)
+        max_bytes=4096 if scope.get("path","").startswith("/v1/voice/") else self.max_bytes
         chunks=[]; size=0
         while True:
             message=await receive()
             if message["type"]=="http.disconnect": return
             body=message.get("body",b""); size+=len(body)
-            if size>self.max_bytes:
+            if size>max_bytes:
                 from starlette.responses import JSONResponse
-                return await JSONResponse({"detail":"Calculation body exceeds 256 KiB."},status_code=413)(scope,receive,send)
+                return await JSONResponse({"detail":"Calculation body size limit exceeded."},status_code=413)(scope,receive,send)
             chunks.append(body)
             if not message.get("more_body",False): break
         payload=b"".join(chunks)

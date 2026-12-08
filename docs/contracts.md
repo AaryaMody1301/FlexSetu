@@ -71,3 +71,19 @@ each touched inventory version once; holds do not modify an order's terms/versio
 Any stale inputs or revoked consent before commit invalidates the plan and approval. Any ambiguous external commit outcome becomes `RECONCILE_REQUIRED`, not a blind retry. A new incident after commit triggers a new recovery revision. Infeasible or policy-disallowed actions become `ESCALATED`. Declined proposals keep existing terms; a missed original commitment is recorded honestly. Revisions need fresh consent and manager approval when terms change materially.
 
 Invariant examples: nonnegative integer quantities; cumulative allocated supply <= eligible inventory and arrivals by each bucket; no allocation > order remaining; no unauthorized revision; all committed changes reference valid consent and approval; conflicting commits cannot both reserve the same stock. Inventory, delivery lead time and transport capacity must be validated for the promise, not merely aggregate supply.
+
+## Implemented Phase 3 contracts
+
+CandidateAnswer binds session/customer/order/question/integer turn and strict
+kind/value, with complete/ambiguous/conditional/refused flags. Optional deadlines
+must equal explicit aware buckets. Observed values are never snapped to synthetic
+outcome distributions. NormalizedTerms, Readback, ConfirmationRequest and
+SessionConfirmation bind source/hash/version, quantities, dates, split arrangement
+and supported alternatives. None grants production consent or execution authority.
+
+Tools are get_context, next_question, submit_candidate, request_clarification,
+prepare_readback, confirmation_status and recovery_preview. No tool acknowledges
+or confirms. Browser controls acknowledge exact read-back and submit its current
+hash/version/turn; stale, duplicate, cross-scope and interrupted confirmations fail.
+State and validated overlays are process-local. No raw transcript/audio persistence
+is enabled. See negotiation-protocol.md and phase-3.md for transitions and wire shapes.

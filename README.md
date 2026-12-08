@@ -3,6 +3,32 @@
 **Voice-driven, consent-aware supply chain recovery.**  
 Build with Google Gemini · PS 02: Voice-Driven Agentic Workflow Automation
 
+## Phase 3 — v0.3.0 voice intelligence
+
+Implemented: a scoped local voice/text interface, real ADK bidirectional Gemini
+adapter, deterministic negotiation/read-back/session confirmation, temporary
+preference overlays, optimizer recalculation and safe offline replay. The browser
+handles PCM capture, playback, interruption and text fallback. Every recovery
+preview remains unauthorized for execution.
+
+```bash
+uv sync --frozen --extra dev
+uv run --frozen --extra dev python -m flexsetu voice-demo
+uv run --frozen --extra dev python -m flexsetu voice-demo --refusal
+uv run --frozen --extra dev python -m flexsetu voice-evaluate
+uv run --frozen --extra dev python -m uvicorn flexsetu.main:app --host 127.0.0.1 --port 8765 --ws-max-size 16384 --ws-max-queue 16
+```
+
+The local interface is `/voice`. No key is needed offline. Genuine English
+synthetic-speech probes reached input transcription, typed extraction and native
+output audio. Full live completion remains **partially verified** after bounded
+guard/timeout outcomes; multilingual model quality remains unmeasured. The 36-case
+replay agreement is separate evidence. See [Phase 3](docs/phase-3.md),
+[verification](docs/phase-3-verification.md), [voice architecture](docs/voice-architecture.md),
+[protocol](docs/negotiation-protocol.md), [evaluation](docs/voice-evaluation.md) and
+[optional free setup](docs/free-tier-setup.md). Production consent, approval and
+execution remain later phases.
+
 FlexSetu will discover customer flexibility through multilingual conversations,
 turn confirmed terms into constraints, and select a feasible recovery plan before
 authorized execution. Phase 2 adds working offline recovery intelligence to the
@@ -43,19 +69,20 @@ targeting obtained slightly lower unmet minimum while using more contacts. See
   reject stale versions and handle concurrent/idempotent requests.
 - Read-only FastAPI endpoints and actual PostgreSQL integration tests.
 
-**Voice, customer consent capture, approval/execution and Gemini Enterprise
-integration belong to later phases.** Consent tables are empty. The sample holds are internal
+**Authenticated production consent, approval/execution and Enterprise integration
+belong to later phases.** Phase 3 voice and demonstration confirmations are
+described above. Consent tables are empty. The sample holds are internal
 reservations; they do not authorize split delivery or revise customer commitments.
 
 ## Install
 
 Use Python 3.12 (verified here); the package supports Python 3.11–3.13. Clone the
-repository and check out Phase 2 (Phase 1 is merged into main):
+repository and check out Phase 3 (Phases 1 and 2 are merged into main):
 
 ```bash
 git clone https://github.com/AaryaMody1301/FlexSetu.git
 cd FlexSetu
-git checkout phase-2-optimization-digital-twin
+git checkout phase-3-gemini-voice-intelligence
 python -m pip install uv==0.13.9
 uv sync --frozen --extra dev
 ```
@@ -161,14 +188,14 @@ There are no public import, reservation, consent or order-update endpoints.
 ## Test
 
 ```bash
-uv run --frozen --extra dev python -m pytest --require-postgres
+uv run --frozen --extra dev --extra live python -m pytest --require-postgres
 ```
 
 The full command requires the dedicated `_test` database; it fails if the DB is
 missing/unavailable. Each PostgreSQL case creates and removes its own UUID schema,
 leaving the application database untouched. Tests never drop a supplied database.
 
-For unit tests only: `uv run --frozen --extra dev python -m pytest -m 'not postgres'`.
+For unit tests only: `uv run --frozen --extra dev --extra live python -m pytest -m 'not postgres'`.
 Running plain pytest without a test DB explicitly skips PostgreSQL tests; do not
 report that as full verification. The CI workflow uses a real PostgreSQL container
 and `--require-postgres` on standard public-repository runners, without cache or

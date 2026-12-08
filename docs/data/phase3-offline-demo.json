@@ -1,0 +1,458 @@
+{
+  "authorized_for_execution": false,
+  "conversations": [
+    {
+      "candidate": {
+        "ambiguous": false,
+        "complete": true,
+        "conditional": false,
+        "customer_id": "CUSTOMER-A",
+        "kind": "minimum",
+        "minimum_due_at": "2026-12-01T18:00:00Z",
+        "order_id": "A",
+        "question_id": "minimum-A",
+        "refused": false,
+        "remainder_due_at": "2026-12-02T18:00:00Z",
+        "session_id": "replay-CUSTOMER-A",
+        "turn_id": 1,
+        "value": 20
+      },
+      "confirmations": [
+        {
+          "authenticated_production_consent": false,
+          "authorized_for_execution": false,
+          "customer_id": "CUSTOMER-A",
+          "evidence": "explicit_browser_control",
+          "order_id": "A",
+          "proposal_hash": "41f71a7b22f3642e3a0f025724c94b2e4e531737a334b74b7dac85d590711574",
+          "proposal_version": 1,
+          "question_id": "minimum-A",
+          "session_id": "replay-CUSTOMER-A",
+          "terms": {
+            "alternative_warehouses": [],
+            "authenticated_production_consent": false,
+            "authorized_for_execution": false,
+            "customer_id": "CUSTOMER-A",
+            "input_hash": "607c6b86bac7a804e4b91fe4ccbc0995b93ea4ac0ae6a43ec38720e4fe07954b",
+            "minimum": 20,
+            "minimum_due_at": "2026-12-01T18:00:00Z",
+            "order_id": "A",
+            "original_due_at": "2026-12-01T18:00:00Z",
+            "original_quantity": 40,
+            "proposal_version": 1,
+            "question_id": "minimum-A",
+            "remainder": 20,
+            "remainder_due_at": "2026-12-02T18:00:00Z",
+            "session_id": "replay-CUSTOMER-A",
+            "sku": "DEMO-BEARING-001",
+            "snapshot_id": "fixtures-bc3493414de5f2dda2d44476dbc9508f57c4224b827fac03f291b19ad3ef66a9",
+            "split_allowed": true,
+            "substitute_skus": [],
+            "timezone": "Asia/Kolkata",
+            "turn_id": 1,
+            "warehouse": "WH-DEMO"
+          },
+          "turn_id": 1
+        }
+      ],
+      "customer_id": "CUSTOMER-A",
+      "question": {
+        "id": "minimum-A",
+        "kind": "minimum",
+        "order_id": "A",
+        "prompt": "What minimum quantity do you require by the stated minimum deadline?"
+      },
+      "readback": "Demonstration preference only. Order A; product DEMO-BEARING-001; warehouse WH-DEMO. Minimum 20 units by 2026-12-01T23:30:00+05:30; remaining 20 units by 2026-12-02T23:30:00+05:30. Split deliveries allowed. Alternative warehouses: none. Substitutes: none. These requested terms are not a delivery promise or authenticated consent. No execution is authorized.",
+      "state": "PROPOSAL_READY"
+    },
+    {
+      "candidate": {
+        "ambiguous": false,
+        "complete": true,
+        "conditional": false,
+        "customer_id": "CUSTOMER-B",
+        "kind": "minimum",
+        "minimum_due_at": "2026-12-01T18:00:00Z",
+        "order_id": "B",
+        "question_id": "minimum-B",
+        "refused": false,
+        "remainder_due_at": "2026-12-02T18:00:00Z",
+        "session_id": "replay-CUSTOMER-B",
+        "turn_id": 1,
+        "value": 10
+      },
+      "confirmations": [
+        {
+          "authenticated_production_consent": false,
+          "authorized_for_execution": false,
+          "customer_id": "CUSTOMER-B",
+          "evidence": "explicit_browser_control",
+          "order_id": "B",
+          "proposal_hash": "0f6c1bb8db8d5a296fbca55be4b1e78d6cddcd8bcd7ae4517ba845163e511466",
+          "proposal_version": 1,
+          "question_id": "minimum-B",
+          "session_id": "replay-CUSTOMER-B",
+          "terms": {
+            "alternative_warehouses": [],
+            "authenticated_production_consent": false,
+            "authorized_for_execution": false,
+            "customer_id": "CUSTOMER-B",
+            "input_hash": "ed26d2379f714558af2b94411185b1d1db2029740ee63d6e78e7e9bafec6fafc",
+            "minimum": 10,
+            "minimum_due_at": "2026-12-01T18:00:00Z",
+            "order_id": "B",
+            "original_due_at": "2026-12-01T18:00:00Z",
+            "original_quantity": 30,
+            "proposal_version": 1,
+            "question_id": "minimum-B",
+            "remainder": 20,
+            "remainder_due_at": "2026-12-02T18:00:00Z",
+            "session_id": "replay-CUSTOMER-B",
+            "sku": "DEMO-BEARING-001",
+            "snapshot_id": "fixtures-bc3493414de5f2dda2d44476dbc9508f57c4224b827fac03f291b19ad3ef66a9",
+            "split_allowed": true,
+            "substitute_skus": [],
+            "timezone": "Asia/Kolkata",
+            "turn_id": 1,
+            "warehouse": "WH-DEMO"
+          },
+          "turn_id": 1
+        }
+      ],
+      "customer_id": "CUSTOMER-B",
+      "question": {
+        "id": "minimum-B",
+        "kind": "minimum",
+        "order_id": "B",
+        "prompt": "What minimum quantity do you require by the stated minimum deadline?"
+      },
+      "readback": "Demonstration preference only. Order B; product DEMO-BEARING-001; warehouse WH-DEMO. Minimum 10 units by 2026-12-01T23:30:00+05:30; remaining 20 units by 2026-12-02T23:30:00+05:30. Split deliveries allowed. Alternative warehouses: none. Substitutes: none. These requested terms are not a delivery promise or authenticated consent. No execution is authorized.",
+      "state": "PROPOSAL_READY"
+    }
+  ],
+  "gemini_requests": 0,
+  "mode": "offline_scripted_replay",
+  "original_commitments": [
+    {
+      "candidate_substitutes": [],
+      "candidate_warehouses": [],
+      "created_at": "2026-12-01T08:00:00Z",
+      "customer_id": "CUSTOMER-A",
+      "delivered": 0,
+      "id": "A",
+      "mandatory_original_units": 0,
+      "original_due_at": "2026-12-01T18:00:00Z",
+      "priority": 1,
+      "quantity": 40,
+      "recorded": null,
+      "sku": "DEMO-BEARING-001",
+      "warehouse": "WH-DEMO"
+    },
+    {
+      "candidate_substitutes": [],
+      "candidate_warehouses": [],
+      "created_at": "2026-12-01T08:00:01Z",
+      "customer_id": "CUSTOMER-B",
+      "delivered": 0,
+      "id": "B",
+      "mandatory_original_units": 0,
+      "original_due_at": "2026-12-01T18:00:00Z",
+      "priority": 1,
+      "quantity": 30,
+      "recorded": null,
+      "sku": "DEMO-BEARING-001",
+      "warehouse": "WH-DEMO"
+    },
+    {
+      "candidate_substitutes": [],
+      "candidate_warehouses": [],
+      "created_at": "2026-12-01T08:00:02Z",
+      "customer_id": "CUSTOMER-C",
+      "delivered": 0,
+      "id": "C",
+      "mandatory_original_units": 0,
+      "original_due_at": "2026-12-01T18:00:00Z",
+      "priority": 1,
+      "quantity": 30,
+      "recorded": null,
+      "sku": "DEMO-BEARING-001",
+      "warehouse": "WH-DEMO"
+    }
+  ],
+  "original_records_unchanged": true,
+  "outcome": "PROPOSAL_READY",
+  "plan": {
+    "allocations": [
+      {
+        "arrival_bucket": 1,
+        "dispatch_bucket": 1,
+        "order_id": "A",
+        "quantity": 20,
+        "route_id": "local-WH-DEMO",
+        "supply_id": "SUPPLY-001"
+      },
+      {
+        "arrival_bucket": 0,
+        "dispatch_bucket": 0,
+        "order_id": "A",
+        "quantity": 20,
+        "route_id": "local-WH-DEMO",
+        "supply_id": "inventory-0"
+      },
+      {
+        "arrival_bucket": 1,
+        "dispatch_bucket": 1,
+        "order_id": "B",
+        "quantity": 20,
+        "route_id": "local-WH-DEMO",
+        "supply_id": "SUPPLY-001"
+      },
+      {
+        "arrival_bucket": 0,
+        "dispatch_bucket": 0,
+        "order_id": "B",
+        "quantity": 10,
+        "route_id": "local-WH-DEMO",
+        "supply_id": "inventory-0"
+      },
+      {
+        "arrival_bucket": 0,
+        "dispatch_bucket": 0,
+        "order_id": "C",
+        "quantity": 30,
+        "route_id": "local-WH-DEMO",
+        "supply_id": "inventory-0"
+      }
+    ],
+    "assumptions": [
+      "Same warehouse and dispatch-to-delivery lead time fits both buckets; replenishment is available before tomorrow's deadline. No other reservations or transport bottlenecks.",
+      "List order establishes synthetic FCFS arrival order; zero lead local routes.",
+      "Partial deliveries and split shipments are planning conventions, never customer authorization.",
+      "The 40 tomorrow units are confirmed for this deterministic demonstration only.",
+      "Illustrative preferences are held-out synthetic evaluation truth, not consent."
+    ],
+    "authorized_for_execution": false,
+    "input_hash": "80532b5806dd9a1176bdf9bd2522e144ac18ead2a344d7c453c08b8c2a087284",
+    "objectives": {
+      "cost": 0,
+      "delay": 3456000,
+      "original_deadline_shortfall": 40,
+      "split_shipments": 2,
+      "tie_break": 430,
+      "unfulfilled": 0,
+      "weighted_minimum_shortfall": 0
+    },
+    "reasons": [
+      "Lexicographic priorities: minimum shortfall, original deadline shortfall, unfulfilled units, delay, cost, splits, stable arc rank.",
+      "Each lower-priority stage fixes the proven integer optimum of every completed higher-priority stage.",
+      "Dispatch is credited as delivery only at its modeled arrival bucket."
+    ],
+    "risks": [
+      "Proposal only: no customer consent or manager approval is established.",
+      "Confirmed future supply can still be delayed or cancelled in simulation.",
+      "Hypothetical preferences affect modeling only; original commitments remain unchanged."
+    ],
+    "scenario": {
+      "assumptions": [
+        "Same warehouse and dispatch-to-delivery lead time fits both buckets; replenishment is available before tomorrow's deadline. No other reservations or transport bottlenecks.",
+        "List order establishes synthetic FCFS arrival order; zero lead local routes.",
+        "Partial deliveries and split shipments are planning conventions, never customer authorization.",
+        "The 40 tomorrow units are confirmed for this deterministic demonstration only.",
+        "Illustrative preferences are held-out synthetic evaluation truth, not consent."
+      ],
+      "buckets": [
+        "2026-12-01T18:00:00Z",
+        "2026-12-02T18:00:00Z"
+      ],
+      "config": {
+        "deterministic_time": 0.05,
+        "max_seconds": 0.25,
+        "model_version": "lexicographic-v1",
+        "seed": 0
+      },
+      "hypothetical": {
+        "A": {
+          "alternative_warehouses": [],
+          "max_delay": 1,
+          "min_bucket": 0,
+          "minimum": 20,
+          "split_allowed": true,
+          "substitute_skus": []
+        },
+        "B": {
+          "alternative_warehouses": [],
+          "max_delay": 1,
+          "min_bucket": 0,
+          "minimum": 10,
+          "split_allowed": true,
+          "substitute_skus": []
+        }
+      },
+      "id": "shortage_001",
+      "orders": [
+        {
+          "candidate_substitutes": [],
+          "candidate_warehouses": [],
+          "created_at": "2026-12-01T08:00:00Z",
+          "customer_id": "CUSTOMER-A",
+          "delivered": 0,
+          "id": "A",
+          "mandatory_original_units": 0,
+          "original_due_at": "2026-12-01T18:00:00Z",
+          "priority": 1,
+          "quantity": 40,
+          "recorded": null,
+          "sku": "DEMO-BEARING-001",
+          "warehouse": "WH-DEMO"
+        },
+        {
+          "candidate_substitutes": [],
+          "candidate_warehouses": [],
+          "created_at": "2026-12-01T08:00:01Z",
+          "customer_id": "CUSTOMER-B",
+          "delivered": 0,
+          "id": "B",
+          "mandatory_original_units": 0,
+          "original_due_at": "2026-12-01T18:00:00Z",
+          "priority": 1,
+          "quantity": 30,
+          "recorded": null,
+          "sku": "DEMO-BEARING-001",
+          "warehouse": "WH-DEMO"
+        },
+        {
+          "candidate_substitutes": [],
+          "candidate_warehouses": [],
+          "created_at": "2026-12-01T08:00:02Z",
+          "customer_id": "CUSTOMER-C",
+          "delivered": 0,
+          "id": "C",
+          "mandatory_original_units": 0,
+          "original_due_at": "2026-12-01T18:00:00Z",
+          "priority": 1,
+          "quantity": 30,
+          "recorded": null,
+          "sku": "DEMO-BEARING-001",
+          "warehouse": "WH-DEMO"
+        }
+      ],
+      "routes": [
+        {
+          "capacity": [
+            100000,
+            100000
+          ],
+          "destination": "WH-DEMO",
+          "id": "local-WH-DEMO",
+          "lead_buckets": 0,
+          "origin": "WH-DEMO",
+          "shipment_cost": 0,
+          "unit_cost": 0
+        }
+      ],
+      "snapshot_id": "fixtures-bc3493414de5f2dda2d44476dbc9508f57c4224b827fac03f291b19ad3ef66a9",
+      "source_versions": {
+        "phase1_shortage_001.json": "a32aab60fc8f56cc7f8392d3e65f86d11b7240054788a4da32103ba32783d8f0",
+        "shortage_001.json": "87f029b45d1e115769da2db7a16cf7117b40db011a9cb31ce8072dd0feb697f3"
+      },
+      "supply": [
+        {
+          "available_bucket": 0,
+          "id": "inventory-0",
+          "quantity": 60,
+          "reserved_for": null,
+          "sku": "DEMO-BEARING-001",
+          "status": "ON_HAND",
+          "version": 1,
+          "warehouse": "WH-DEMO"
+        },
+        {
+          "available_bucket": 1,
+          "id": "SUPPLY-001",
+          "quantity": 40,
+          "reserved_for": null,
+          "sku": "DEMO-BEARING-001",
+          "status": "CONFIRMED",
+          "version": 1,
+          "warehouse": "WH-DEMO"
+        }
+      ],
+      "synthetic": true
+    },
+    "solver": {
+      "elapsed_seconds": 0.00535727699752897,
+      "stages": [
+        {
+          "best_bound": 0.0,
+          "name": "weighted_minimum_shortfall",
+          "status": "OPTIMAL",
+          "value": 0
+        },
+        {
+          "best_bound": 40.0,
+          "name": "original_deadline_shortfall",
+          "status": "OPTIMAL",
+          "value": 40
+        },
+        {
+          "best_bound": 0.0,
+          "name": "unfulfilled",
+          "status": "OPTIMAL",
+          "value": 0
+        },
+        {
+          "best_bound": 3456000.0,
+          "name": "delay",
+          "status": "OPTIMAL",
+          "value": 3456000
+        },
+        {
+          "best_bound": 0.0,
+          "name": "cost",
+          "status": "OPTIMAL",
+          "value": 0
+        },
+        {
+          "best_bound": 2.0,
+          "name": "split_shipments",
+          "status": "OPTIMAL",
+          "value": 2
+        },
+        {
+          "best_bound": 430.0,
+          "name": "tie_break",
+          "status": "OPTIMAL",
+          "value": 430
+        }
+      ],
+      "status": "OPTIMAL",
+      "version": "9.15.6755"
+    },
+    "strategy": "optimization",
+    "unfulfilled": {
+      "A": 0,
+      "B": 0,
+      "C": 0
+    },
+    "validation": {
+      "valid": true,
+      "violations": []
+    }
+  },
+  "proposal_metrics": {
+    "average_delivery_delay_minutes": 576.0,
+    "customer_count": 3,
+    "customer_minima_satisfied": 3,
+    "historical_on_time_unknown_units": 0,
+    "hypothetical_revised_on_time_unit_fill": 1.0,
+    "hypothetical_revised_on_time_units": 100,
+    "ordered_units": 100,
+    "original_on_time_unit_fill": 0.6,
+    "original_on_time_units": 60,
+    "recovery_cost": 0,
+    "remaining_unfulfilled_demand": 0,
+    "split_shipments": 2,
+    "weighted_unmet_minimum": 0
+  },
+  "scripted_confirmations": true
+}

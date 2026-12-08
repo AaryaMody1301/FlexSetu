@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlexSetu · Voice negotiation lab</title>
+  <link rel="stylesheet" href="/voice/assets/voice.css">
+  <script type="module" src="/voice/assets/voice.js"></script>
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <div><p class="eyebrow">FlexSetu / Phase 3</p><h1>Voice negotiation lab</h1>
+        <p>Explore customer flexibility, read back exact terms, and review a recovery proposal.</p></div>
+      <span id="mode" class="badge">Checking mode…</span>
+    </header>
+    <div class="notice"><strong>Synthetic demonstration · No execution authority</strong>
+      <span>Session confirmation is not authenticated production consent. Orders and inventory stay unchanged.</span></div>
+    <div id="message" class="message" role="status" aria-live="polite">Loading local capabilities…</div>
+
+    <section class="card" aria-labelledby="setup-title">
+      <h2 id="setup-title">Conversation scope</h2>
+      <div class="scope-fields">
+        <label>Incident<select id="incident"><option value="shortage_001">Shortage 001 · 60 available / 100 ordered</option></select></label>
+        <label>Customer<select id="customer"><option value="CUSTOMER-A">Synthetic customer A · 40 units</option><option value="CUSTOMER-B">Synthetic customer B · 30 units</option><option value="CUSTOMER-C">Synthetic customer C · 30 units</option></select></label>
+        <label>Language<select id="language"><option value="en">English</option><option value="hi">हिन्दी · Hindi</option><option value="gu">ગુજરાતી · Gujarati</option><option value="hinglish">Hinglish</option><option value="gu-en">Gujarati + English</option><option value="mr">मराठी · Marathi</option></select></label>
+      </div>
+      <label id="external-label" class="check hidden"><input type="checkbox" id="external-ack"> I understand that microphone audio and text will be sent to Gemini. I will use synthetic test speech only.</label>
+      <p id="offline-note" class="hint">Offline replay uses scripted interpretation. Microphone transport can be tested, but offline audio is not transcribed by Gemini.</p>
+      <div class="controls"><button id="start" type="button">Start session</button><button id="continue" class="secondary hidden" type="button">Continue with next customer</button><button id="end" class="secondary" type="button" disabled>End conversation</button></div>
+      <div class="status-row"><span>Connection: <strong id="connection">Disconnected</strong></span><span>Microphone: <strong id="permission">Not requested</strong></span><span>Session: <strong id="state">Not started</strong></span></div>
+    </section>
+
+    <div class="columns">
+      <section class="card" aria-labelledby="conversation-title">
+        <p class="eyebrow">01 / Conversation</p><h2 id="conversation-title">Ask, listen, clarify</h2>
+        <div class="question"><span class="hint">Optimizer-selected question</span><p id="question">Start a session to select a useful question.</p></div>
+        <div class="controls"><button id="mic" type="button" disabled>Start microphone</button><button id="mute" class="secondary" type="button" disabled aria-pressed="false">Mute</button><button id="interrupt" class="secondary" type="button" disabled>Interrupt response</button><button id="resume-audio" class="secondary" type="button" disabled>Resume audio</button></div>
+        <p id="audio-info" class="hint">Mono PCM input at 16 kHz; spoken output at 24 kHz. Audio is not recorded to disk.</p>
+        <form id="text-form">
+          <label for="text">Text fallback</label>
+          <textarea id="text" rows="3" maxlength="2000" placeholder="For example: Send twenty today and the remaining twenty tomorrow." disabled></textarea>
+          <button id="send" type="submit" disabled>Send message</button>
+        </form>
+        <div class="transcripts">
+          <div><h3>Your input</h3><div id="input-transcript" class="transcript" role="log" aria-label="Input transcript" aria-live="polite"></div></div>
+          <div><h3>Agent / replay</h3><div id="output-transcript" class="transcript" role="log" aria-label="Output transcript" aria-live="polite"></div></div>
+        </div>
+        <p class="hint">Transcripts are temporary browser text and are cleared when the session ends.</p>
+      </section>
+
+      <section class="card" aria-labelledby="terms-title">
+        <p class="eyebrow">02 / Review</p><h2 id="terms-title">Exact demonstration terms</h2>
+        <p class="hint">Dates use the fixed scenario clock, never your device’s current date.</p>
+        <pre id="original" class="structured">Original commitments will appear here.</pre>
+        <div id="readback" class="readback" aria-live="polite">No candidate terms are awaiting confirmation.</div>
+        <label class="check"><input id="reviewed" type="checkbox" disabled> I have read these exact quantities, dates and delivery arrangements.</label>
+        <div class="controls"><button id="confirm" type="button" disabled>Confirm these demo terms</button><button id="reject" class="secondary" type="button" disabled>Reject / clarify</button></div>
+        <p class="hint">Confirmation applies only to this proposal version, customer and session.</p>
+        <h3>Validated recovery preview</h3>
+        <pre id="preview" class="structured">No proposal yet.</pre>
+        <span class="badge muted">authorized_for_execution = false</span>
+      </section>
+    </div>
+    <footer>Local development interface. No production consent, approval, order changes or ERP execution.</footer>
+  </main>
+</body>
+</html>

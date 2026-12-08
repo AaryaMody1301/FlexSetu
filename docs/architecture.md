@@ -22,8 +22,8 @@ flowchart TD
 
 The full diagram is planned architecture. Phase 1 implements FastAPI read APIs,
 PostgreSQL records, strict synthetic import, internal inventory holds and audit/
-snapshot transactions using Psycopg 3. ADK, voice, approval, outbox, analytics and
-Enterprise integration remain later-phase work. Optimization/simulation are now
+snapshot transactions using Psycopg 3. Approval, outbox, analytics and Enterprise deployment remain later-phase work.
+The Phase 3 section below describes the implemented local ADK/voice portions. Optimization/simulation are now
 implemented in Phase 2 below. Browser voice
 and Enterprise manager interaction will require separate authenticated sessions.
 Enterprise registration is distinct from calling the Gemini Developer API.
@@ -66,3 +66,14 @@ events realized after planning. See optimization-model.md and digital-twin.md.
 - Digital twin uses seeded disruption scenarios; compare risk-adjusted cost and service levels rather than claiming an exact prediction. Preserve fixed original commitments in reporting.
 - Queue work via a transactional outbox, bounded retries, idempotency keys, and explicit reconcile states. Do not pretend an external ERP update and a local DB transaction are globally atomic. For the simulator, implement an atomic local commit; for future connectors, confirm external state before reporting success.
 - No real supplier/caller outreach, no cloud billing, no production data during development. Browser voice is enough for the showcase. Record real integrations separately from fixture replay.
+
+## Implemented Phase 3 transport
+
+Phase 3 implements a local browser voice lab and optional ADK transport. Typed
+candidates enter voice_protocol.py for deterministic validation and exact hash-bound
+read-back. Explicit browser confirmation changes only an ephemeral Scenario overlay
+and invokes existing ranking/optimization/validation. Provider tools have no SQL,
+reservation, consent, approval or execution access. voice_api.py owns tokens, Origin,
+bounds and cancellation-safe cleanup; voice_provider.py owns streaming; voice_web
+owns browser audio. See voice-architecture.md and phase-3-verification.md for the
+actual capabilities and live acceptance limitations.

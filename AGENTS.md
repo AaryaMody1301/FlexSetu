@@ -6,4 +6,5 @@
 - Gemini interprets and orchestrates; deterministic tools enforce consent, permissions, supply, deadlines, and transaction validity. Never let the LLM directly write inventory or approve a changed commitment.
 - Report measured results separately from targets. Do not fake live Gemini, ERP or Enterprise integrations; simulated adapters must be labeled.
 - Run `python -m pytest` before committing. Record new dependencies, versions, test evidence and blockers. Preserve original order terms and record revisions separately.
-- Phase 0 is read-only. For Phase 1, implement only the checklist in `docs/phase-1.md` and extend tests. No cloud resources without separate confirmed sponsored access.
+- Work within the requested phase. Phase 3 adds local Gemini/ADK voice and ephemeral demonstration confirmations; it must not implement Phase 4 authenticated consent, approval, inventory/order mutation or execution. Preserve the published Phase 2 evidence.
+- Offline remains the default. Live inference requires explicit developer_free configuration, operator-confirmed eligible free-tier access/billing disabled and external synthetic-speech acknowledgement. Keys never enter Git, URLs, browser code or logs. No cloud resources without separate confirmed sponsored access.
