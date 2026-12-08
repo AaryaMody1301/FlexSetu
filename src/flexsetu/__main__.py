@@ -82,9 +82,27 @@ def main(argv: list[str] | None = None) -> int:
     benchmark.add_argument("--count",type=int,default=100)
     benchmark.add_argument("--seed",type=int,default=20261202)
     benchmark.add_argument("--output",type=Path,default=Path("artifacts/benchmark"))
+    voice_demo=commands.add_parser("voice-demo",help="Run the explicitly scripted Phase 3 confirmation demo.")
+    voice_demo.add_argument("--refusal",action="store_true")
+    commands.add_parser("voice-status",help="Inspect safe provider configuration without external requests.")
+    commands.add_parser("voice-evaluate",help="Evaluate frozen replay contract agreement, not Gemini accuracy.")
+    live_smoke=commands.add_parser("voice-live-smoke",help="One optional bounded real native-audio output test.")
+    live_smoke.add_argument("--i-confirm-external-processing",action="store_true")
+    live_smoke.add_argument("--input-pcm",type=Path,help="Authorized synthetic mono PCM16LE at 16kHz; never real customer speech.")
+    live_smoke.add_argument("--seconds",type=int,default=30)
+    live_smoke.add_argument("--max-output-bytes",type=int,default=500000)
     args = parser.parse_args(argv)
     try:
         validate_mode()
+        if args.command.startswith("voice-"):
+            from flexsetu import voice_cli
+            if args.command=="voice-demo":result=voice_cli.demo(args.refusal)
+            elif args.command=="voice-evaluate":result=voice_cli.evaluate_replay()
+            elif args.command=="voice-status":result=voice_cli.status()
+            else:
+                import asyncio
+                result=asyncio.run(voice_cli.live_smoke(args.i_confirm_external_processing,args.input_pcm,args.seconds,args.max_output_bytes))
+            print(json.dumps(result,indent=2,sort_keys=True,default=str,allow_nan=False));return 0
         if args.command not in {"migrate","seed","reserve","snapshot"}:
             result=calculation(args)
             print(json.dumps(result,indent=2,sort_keys=True,default=str,allow_nan=False))

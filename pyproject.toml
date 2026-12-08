@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "flexsetu"
-version = "0.2.0"
+version = "0.3.0"
 description = "Consent-aware voice-driven supply chain recovery"
 readme = "README.md"
 requires-python = ">=3.11,<3.14"
@@ -15,6 +15,7 @@ dependencies = [
     "psycopg[binary]==3.3.0",
     "ortools==9.15.6755",
     "simpy==4.1.2",
+    "websockets==15.0.1",
 ]
 
 [project.optional-dependencies]
@@ -22,12 +23,16 @@ dev = [
     "pytest==9.0.3",
     "httpx==0.28.1",
 ]
+live = [
+    "google-adk==2.15.1",
+    "google-genai==2.34.0",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-flexsetu = ["migrations/*.sql", "fixtures/*.json", "data/*.json"]
+flexsetu = ["migrations/*.sql", "fixtures/*.json", "data/*.json", "voice_web/*"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
