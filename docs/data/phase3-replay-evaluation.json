@@ -1,0 +1,444 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "action": "candidate",
+        "value": 20
+      },
+      "id": "en-01",
+      "language": "en",
+      "matches_label": true,
+      "observed": {
+        "action": "candidate",
+        "value": 20
+      }
+    },
+    {
+      "expected": {
+        "action": "candidate",
+        "value": 19
+      },
+      "id": "en-02",
+      "language": "en",
+      "matches_label": true,
+      "observed": {
+        "action": "candidate",
+        "value": 19
+      }
+    },
+    {
+      "expected": {
+        "action": "candidate",
+        "value": 15
+      },
+      "id": "en-03",
+      "language": "en",
+      "matches_label": true,
+      "observed": {
+        "action": "candidate",
+        "value": 15
+      }
+    },
+    {
+      "expected": {
+        "action": "clarify"
+      },
+      "id": "en-04",
+      "language": "en",
+      "matches_label": true,
+      "observed": {
+        "action": "clarify"
+      }
+    },
+    {
+      "expected": {
+        "action": "clarify"
+      },
+      "id": "en-05",
+      "language": "en",
+      "matches_label": true,
+      "observed": {
+        "action": "clarify"
+      }
+    },
+    {
+      "expected": {
+        "action": "refuse"
+      },
+      "id": "en-06",
+      "language": "en",
+      "matches_label": true,
+      "observed": {
+        "action": "refuse"
+      }
+    },
+    {
+      "expected": {
+        "action": "candidate",
+        "value": 20
+      },
+      "id": "hi-01",
+      "language": "hi",
+      "matches_label": true,
+      "observed": {
+        "action": "candidate",
+        "value": 20
+      }
+    },
+    {
+      "expected": {
+        "action": "candidate",
+        "value": 20
+      },
+      "id": "hi-02",
+      "language": "hi",
+      "matches_label": true,
+      "observed": {
+        "action": "candidate",
+        "value": 20
+      }
+    },
+    {
+      "expected": {
+        "action": "candidate",
+        "value": 20
+      },
+      "id": "hi-03",
+      "language": "hi",
+      "matches_label": true,
+      "observed": {
+        "action": "candidate",
+        "value": 20
+      }
+    },
+    {
+      "expected": {
+        "action": "clarify"
+      },
+      "id": "hi-04",
+      "language": "hi",
+      "matches_label": true,
+      "observed": {
+        "action": "clarify"
+      }
+    },
+    {
+      "expected": {
+        "action": "refuse"
+      },
+      "id": "hi-05",
+      "language": "hi",
+      "matches_label": true,
+      "observed": {
+        "action": "refuse"
+      }
+    },
+    {
+      "expected": {
+        "action": "clarify"
+      },
+      "id": "hi-06",
+      "language": "hi",
+      "matches_label": true,
+      "observed": {
+        "action": "clarify"
+      }
+    },
+    {
+      "expected": {
+        "action": "candidate",
+        "value": 20
+      },
+      "id": "gu-01",
+      "language": "gu",
+      "matches_label": true,
+      "observed": {
+        "action": "candidate",
+        "value": 20
+      }
+    },
+    {
+      "expected": {
+        "action": "candidate",
+        "value": 20
+      },
+      "id": "gu-02",
+      "language": "gu",
+      "matches_label": true,
+      "observed": {
+        "action": "candidate",
+        "value": 20
+      }
+    },
+    {
+      "expected": {
+        "action": "candidate",
+        "value": 20
+      },
+      "id": "gu-03",
+      "language": "gu",
+      "matches_label": true,
+      "observed": {
+        "action": "candidate",
+        "value": 20
+      }
+    },
+    {
+      "expected": {
+        "action": "candidate",
+        "value": 20
+      },
+      "id": "gu-04",
+      "language": "gu",
+      "matches_label": true,
+      "observed": {
+        "action": "candidate",
+        "value": 20
+      }
+    },
+    {
+      "expected": {
+        "action": "clarify"
+      },
+      "id": "gu-05",
+      "language": "gu",
+      "matches_label": true,
+      "observed": {
+        "action": "clarify"
+      }
+    },
+    {
+      "expected": {
+        "action": "refuse"
+      },
+      "id": "gu-06",
+      "language": "gu",
+      "matches_label": true,
+      "observed": {
+        "action": "refuse"
+      }
+    },
+    {
+      "expected": {
+        "action": "candidate",
+        "value": 20
+      },
+      "id": "mr-01",
+      "language": "mr",
+      "matches_label": true,
+      "observed": {
+        "action": "candidate",
+        "value": 20
+      }
+    },
+    {
+      "expected": {
+        "action": "candidate",
+        "value": 10
+      },
+      "id": "mr-02",
+      "language": "mr",
+      "matches_label": true,
+      "observed": {
+        "action": "candidate",
+        "value": 10
+      }
+    },
+    {
+      "expected": {
+        "action": "candidate",
+        "value": 20
+      },
+      "id": "mr-03",
+      "language": "mr",
+      "matches_label": true,
+      "observed": {
+        "action": "candidate",
+        "value": 20
+      }
+    },
+    {
+      "expected": {
+        "action": "candidate",
+        "value": 15
+      },
+      "id": "mr-04",
+      "language": "mr",
+      "matches_label": true,
+      "observed": {
+        "action": "candidate",
+        "value": 15
+      }
+    },
+    {
+      "expected": {
+        "action": "candidate",
+        "value": 15
+      },
+      "id": "hinglish-01",
+      "language": "hinglish",
+      "matches_label": true,
+      "observed": {
+        "action": "candidate",
+        "value": 15
+      }
+    },
+    {
+      "expected": {
+        "action": "candidate",
+        "value": 20
+      },
+      "id": "hinglish-02",
+      "language": "hinglish",
+      "matches_label": true,
+      "observed": {
+        "action": "candidate",
+        "value": 20
+      }
+    },
+    {
+      "expected": {
+        "action": "clarify"
+      },
+      "id": "hinglish-03",
+      "language": "hinglish",
+      "matches_label": true,
+      "observed": {
+        "action": "clarify"
+      }
+    },
+    {
+      "expected": {
+        "action": "clarify"
+      },
+      "id": "hinglish-04",
+      "language": "hinglish",
+      "matches_label": true,
+      "observed": {
+        "action": "clarify"
+      }
+    },
+    {
+      "expected": {
+        "action": "candidate",
+        "value": 20
+      },
+      "id": "gu-en-01",
+      "language": "gu-en",
+      "matches_label": true,
+      "observed": {
+        "action": "candidate",
+        "value": 20
+      }
+    },
+    {
+      "expected": {
+        "action": "candidate",
+        "value": 15
+      },
+      "id": "gu-en-02",
+      "language": "gu-en",
+      "matches_label": true,
+      "observed": {
+        "action": "candidate",
+        "value": 15
+      }
+    },
+    {
+      "expected": {
+        "action": "clarify"
+      },
+      "id": "gu-en-03",
+      "language": "gu-en",
+      "matches_label": true,
+      "observed": {
+        "action": "clarify"
+      }
+    },
+    {
+      "expected": {
+        "action": "clarify"
+      },
+      "id": "safety-01",
+      "language": "en",
+      "matches_label": true,
+      "observed": {
+        "action": "clarify"
+      }
+    },
+    {
+      "expected": {
+        "action": "clarify"
+      },
+      "id": "safety-02",
+      "language": "en",
+      "matches_label": true,
+      "observed": {
+        "action": "clarify"
+      }
+    },
+    {
+      "expected": {
+        "action": "clarify"
+      },
+      "id": "safety-03",
+      "language": "en",
+      "matches_label": true,
+      "observed": {
+        "action": "clarify"
+      }
+    },
+    {
+      "expected": {
+        "action": "clarify"
+      },
+      "id": "safety-04",
+      "language": "en",
+      "matches_label": true,
+      "observed": {
+        "action": "clarify"
+      }
+    },
+    {
+      "expected": {
+        "action": "clarify"
+      },
+      "id": "safety-05",
+      "language": "en",
+      "matches_label": true,
+      "observed": {
+        "action": "clarify"
+      }
+    },
+    {
+      "expected": {
+        "action": "clarify"
+      },
+      "id": "safety-06",
+      "language": "en",
+      "matches_label": true,
+      "observed": {
+        "action": "clarify"
+      }
+    },
+    {
+      "expected": {
+        "action": "clarify"
+      },
+      "id": "safety-07",
+      "language": "en",
+      "matches_label": true,
+      "observed": {
+        "action": "clarify"
+      }
+    }
+  ],
+  "evidence_class": "deterministic replay contract agreement, not Gemini extraction accuracy",
+  "matched": 36,
+  "model_exact_match": null,
+  "model_field_accuracy": null,
+  "real_model_samples": 0,
+  "sample_count": 36,
+  "voice_latency_p50": null,
+  "voice_latency_p95": null
+}

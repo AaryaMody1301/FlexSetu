@@ -3,7 +3,7 @@
 ## Strict zero personal spend
 
 - Phases 0–2 are offline-only for inference. Phase 1 permits a loopback PostgreSQL connection and never initializes an external AI provider. Do not enable billing, enter payment details, add paid subscriptions, or deploy infrastructure automatically.
-- Phase 3 may add explicit `developer_free` mode only after verifying the selected model and project's free quota in Google AI Studio. Never automatically switch to paid models or projects. Require operator confirmation, hard application-level request/session/audio limits and safe handling of quota errors. Such limits are not provider-side spending guarantees. Recheck pricing before enabling live mode; recorded synthetic fixtures are labeled offline replay, not live inference.
+- Phase 3 implements explicit `developer_free` mode after operator verification of the selected model and project's free quota in Google AI Studio. Never automatically switch to paid models or projects. Require operator confirmation, hard application-level request/session/audio limits and safe handling of quota errors. Such limits are not provider-side spending guarantees. Recheck pricing before enabling live mode; recorded synthetic fixtures are labeled offline replay, not live inference.
 - Phase 5 may add a separate `sponsored_enterprise` mode only when organizer access, eligibility, license, permissions, credits and liability for overages are confirmed. If that cannot be verified, leave the integration disabled. Cloud credits do not by themselves guarantee a license or zero personal charges. No personal billing exposure.
 - Local databases, optimization, tests and simulations use free/open-source tooling. Free source hosting is optional; no hosted CI/deployment is required for this phase. Cost excludes existing hardware, connectivity, and electricity.
 
@@ -43,3 +43,25 @@ No unrelated lock upgrades were requested. The final audit of 32 applicable
 locked dependencies reported no known vulnerabilities; this is advisory coverage,
 not a guarantee. Public CI retains read-only permissions and visibility guard.
 See phase-2-verification.md for commands, fixes and independent review evidence.
+
+## Implemented Phase 3 safeguards
+
+Explicit developer_free mode requires operator-confirmed eligible free model/project
+access, disabled billing, a configured server key, live enablement and browser
+external-processing acknowledgement. Keys alone never enable calls. No paid fallback
+or Enterprise mode exists. Current model/SDK setup is in free-tier-setup.md.
+
+Keys never enter Git, URLs, browser code or logs. Random scoped tokens travel in
+the first WebSocket frame. Matching loopback Origin, strict JSON/body/frame/audio/
+rate/queue/TTL bounds, fixed tool allowlists and a one-way global provider disable
+protect this local development surface. Keep loopback binding; this is not public
+authentication. Cancellation invalidates unconfirmed terms before async cleanup.
+Browser transcripts clear on close; SDK events omit content/transcripts and are
+deleted at cleanup. No telemetry content capture/exporter is enabled.
+
+The operator provided a credential and attested free eligibility/billing disabled
+for three bounded synthetic-speech probes. The credential used non-echoing stdin
+and process memory only. No raw provider audio/transcript was saved. Actual failed
+and partial results appear in phase-3-verification.md. No billing activation, paid
+fallback or account rotation occurred. Demonstration confirmations never write the
+authoritative consents table. Additional personal expenditure remains ₹0.

@@ -1,0 +1,152 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "authorized_for_execution": false,
+      "confirmation_count": 0,
+      "connection_attempts": 1,
+      "elapsed_seconds": 7.609456128000602,
+      "error_code": null,
+      "event_counts": {
+        "input_transcript": 1,
+        "tool_call": 2,
+        "tool_response": 2,
+        "turn_complete": 2,
+        "usage": 2
+      },
+      "expected_minimum": 20,
+      "input": "FFmpeg/libflite synthetic speech, signed PCM16LE mono16kHz",
+      "input_audio_bytes": 107680,
+      "input_completion_to_candidate_seconds": 1.788416834999225,
+      "input_completion_to_first_output_audio_seconds": null,
+      "invalid_candidate_count": 1,
+      "language": "en",
+      "minimum_field_exact_match": false,
+      "mode": "developer_free",
+      "model": "gemini-3.8-live",
+      "observed_candidates": [
+        {
+          "kind": "minimum",
+          "minimum_due_at": "None",
+          "remainder_due_at": "None",
+          "state": "READBACK_PENDING",
+          "value": 40
+        }
+      ],
+      "outcome": "failed extraction and no output audio",
+      "output_audio_bytes": 0,
+      "raw_microphone_or_provider_audio_persisted": false,
+      "real_input_transcription_received": true,
+      "sample_count": 1,
+      "synthetic_input_in_scratch": true,
+      "timed_out": false
+    },
+    {
+      "attempt": 2,
+      "authorized_for_execution": false,
+      "confirmation_count": 0,
+      "connection_attempts": 1,
+      "elapsed_seconds": 7.533500953999464,
+      "error_code": "OUTPUT_AUDIO_LIMIT",
+      "event_counts": {
+        "audio": 45,
+        "error": 1,
+        "input_transcript": 1,
+        "output_transcript": 11,
+        "tool_call": 1,
+        "tool_response": 1,
+        "turn_complete": 1,
+        "usage": 1
+      },
+      "expected_minimum": 20,
+      "input": "FFmpeg/libflite synthetic speech, signed PCM16LE mono16kHz",
+      "input_audio_bytes": 107680,
+      "input_completion_to_candidate_seconds": 1.1329179660024238,
+      "input_completion_to_first_output_audio_seconds": 2.148267444001249,
+      "invalid_candidate_count": 0,
+      "language": "en",
+      "minimum_field_exact_match": true,
+      "mode": "developer_free",
+      "model": "gemini-3.8-live",
+      "observed_candidates": [
+        {
+          "kind": "minimum",
+          "minimum_due_at": "None",
+          "remainder_due_at": "None",
+          "state": "READBACK_PENDING",
+          "value": 20
+        }
+      ],
+      "outcome": "correct extraction and native audio; output budget stopped response",
+      "output_audio_bytes": 498720,
+      "raw_microphone_or_provider_audio_persisted": false,
+      "real_input_transcription_received": true,
+      "sample_count": 1,
+      "synthetic_input_in_scratch": true,
+      "timed_out": false
+    },
+    {
+      "attempt": 3,
+      "authorized_for_execution": false,
+      "confirmation_count": 0,
+      "connection_attempts": 1,
+      "elapsed_seconds": 30.378820083999017,
+      "error_code": "PROVIDER_TIMEOUT",
+      "event_counts": {
+        "audio": 143,
+        "error": 1,
+        "input_transcript": 1,
+        "output_transcript": 32,
+        "tool_call": 1,
+        "tool_response": 1,
+        "turn_complete": 1,
+        "usage": 1
+      },
+      "expected_minimum": 20,
+      "input": "FFmpeg/libflite synthetic speech, signed PCM16LE mono16kHz",
+      "input_audio_bytes": 107680,
+      "input_completion_to_candidate_seconds": 1.2677686989991344,
+      "input_completion_to_first_output_audio_seconds": 2.204535587999999,
+      "invalid_candidate_count": 0,
+      "language": "en",
+      "minimum_field_exact_match": true,
+      "mode": "developer_free",
+      "model": "gemini-3.8-live",
+      "observed_candidates": [
+        {
+          "kind": "minimum",
+          "minimum_due_at": "None",
+          "remainder_due_at": "None",
+          "state": "READBACK_PENDING",
+          "value": 20
+        }
+      ],
+      "outcome": "correct extraction and native audio; completion remained unverified before watchdog timeout",
+      "output_audio_bytes": 1593600,
+      "raw_microphone_or_provider_audio_persisted": false,
+      "real_input_transcription_received": true,
+      "sample_count": 1,
+      "synthetic_input_in_scratch": true,
+      "timed_out": false
+    }
+  ],
+  "authorized_for_execution": false,
+  "evidence_class": "bounded development probes, not a held-out multilingual accuracy benchmark",
+  "external_connection_count": 3,
+  "first_output_audio_latency": {
+    "attempted_samples": 3,
+    "definition": "Client send_audio_stream_end completion to first subsequently received PCM chunk; no playback latency measured.",
+    "missing_samples": 1,
+    "observed_samples": 2,
+    "p50_seconds": 2.176401516000624,
+    "p95_seconds_nearest_rank": 2.204535587999999
+  },
+  "full_live_voice_acceptance": "partial; latest completion-status/watchdog changes are tested offline and need a fresh authorized live verification",
+  "held_out_multilingual_model_samples": 0,
+  "operator_attested_billing_disabled": true,
+  "operator_attested_free_tier": true,
+  "sdk_versions": {
+    "google-adk": "2.15.1",
+    "google-genai": "2.34.0"
+  }
+}

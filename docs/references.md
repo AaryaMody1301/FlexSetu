@@ -37,3 +37,24 @@ Only OR-Tools and SimPy were added as application capabilities. Their required
 transitive packages include NumPy, pandas, protobuf, absl-py and immutabledict;
 standard Python handles supporting metrics/reports. Security-driven FastAPI,
 Starlette and pytest updates are explained in phase-2-verification.md.
+
+Phase 3 official references reviewed 2 December 2026:
+
+- Pricing/eligible tiers: https://ai.google.dev/gemini-api/docs/pricing/
+- Project quota: https://ai.google.dev/gemini-api/docs/rate-limits
+- Live overview/formats: https://ai.google.dev/gemini-api/docs/live
+- Live tool use: https://aistudio.google.com/docs/live-api/tools
+- Session lifecycle: https://aistudio.google.com/docs/live-api/session-management
+- ADK streaming: https://google.github.io/adk-docs/streaming/
+- ADK source/license: https://github.com/google/adk-python
+- Official examples: https://github.com/google-gemini/gemini-live-api-examples
+- ADK2.15.1 distribution: https://pypi.org/project/google-adk/2.15.1/
+- GenAI2.34.0 distribution: https://pypi.org/project/google-genai/2.34.0/
+- Playwright microphone permissions: https://playwright.dev/docs/api/class-browsercontext#browser-context-grant-permissions
+- Browser AudioWorklet: https://developer.mozilla.org/en-US/docs/Web/API/AudioWorklet
+- Synthetic free FFmpeg/flite audio: https://ffmpeg.org/ffmpeg-filters.html#flite
+
+ADK and GenAI are Apache-2.0; SDK pins satisfy ADK's GenAI>=2.34,<3 constraint.
+Current public model documentation lists gemini-3.8-live with native audio/tools and
+a free tier. This does not establish a particular project's eligibility or billing
+safety; operator attestation and bounded verification are recorded separately.

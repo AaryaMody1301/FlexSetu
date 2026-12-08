@@ -28,3 +28,12 @@ See [methodology](benchmark-methodology.md), [results](benchmark-results.md) and
 seeds and uses identical synthetic truth for evaluation of all seven strategies.
 Revised fill is hypothetical, never agreed or authenticated consent. No Phase 2
 experiment measures human minutes, voice extraction accuracy or financial savings.
+
+## Phase 3 evidence separation
+
+See voice-evaluation.md: deterministic safety, 36-case scripted replay agreement,
+browser PCM/microphone transport and genuine Gemini development probes are separate
+evidence classes. Development probes are not held-out multilingual accuracy. Report
+failed extraction, audio-budget stops and completion timeouts; never infer production
+consent or voice quality from a valid optimizer plan. Phase 2 benchmark artifacts
+and its 16.96% recorded-optimizer comparison remain unchanged.
