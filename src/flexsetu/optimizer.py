@@ -12,7 +12,7 @@ from flexsetu.planning import (
     Allocation, RecoveryPlan, Scenario, SolverOutcome, SolverStage, Validation,
     checked_scenario,
 )
-from flexsetu.validation import OBJECTIVES, objective_breakdown, validate_allocations
+from flexsetu.validation import objective_breakdown, objective_names, validate_allocations
 
 
 @dataclass(frozen=True, order=True)
@@ -121,6 +121,8 @@ def solve(scenario: Scenario | dict) -> RecoveryPlan:
     for (rid,b),group in route_arcs.items():
         model.add(sum(variables[a] for a in group)<=routes[rid].capacity[b])
     minimum_terms=[]
+    customer_minima=defaultdict(int)
+    customer_shortfalls=defaultdict(list)
     original_terms=[]
     unfulfilled_terms=[]
     split_terms=[]
@@ -135,6 +137,9 @@ def solve(scenario: Scenario | dict) -> RecoveryPlan:
         immediate=sum(variables[a] for a in group if a.arrival_bucket<=p.min_bucket)
         model.add_max_equality(minimum,[0,p.minimum-immediate])
         minimum_terms.append((minimum,o.priority,p.minimum))
+        if scenario.config.fairness == "minimax_customer_shortfall":
+            customer_minima[o.customer_id]+=p.minimum
+            customer_shortfalls[o.customer_id].append(minimum)
         original=model.new_int_var(0,o.remaining,f"original_shortfall_{o.id}")
         model.add(original==o.remaining-on_time)
         original_terms.append((original,1,o.remaining))
@@ -157,12 +162,27 @@ def solve(scenario: Scenario | dict) -> RecoveryPlan:
         tie_terms.append((variables[a],i+1,a.upper))
     cost_terms.extend((y,routes[rid].shipment_cost,1) for (_,rid,_),y in used.items())
     terms=(minimum_terms,original_terms,unfulfilled_terms,delay_terms,cost_terms,split_terms,tie_terms)
+    if scenario.config.fairness == "minimax_customer_shortfall":
+        # ceil(10000 * sum(order shortfalls) / sum(order minima)), grouped by
+        # customer. All numerator domains are <= 30*100000*10000+3000000,
+        # comfortably within int64. Zero minima contribute a zero burden.
+        ratios=[]
+        for customer,minimum in sorted(customer_minima.items()):
+            if minimum:
+                ratio=model.new_int_var(0,10_000,f"customer_burden_{customer}")
+                numerator=10_000*sum(customer_shortfalls[customer])+minimum-1
+                model.add_division_equality(ratio,numerator,minimum)
+                ratios.append(ratio)
+        worst=model.new_int_var(0,10_000,"worst_customer_minimum_shortfall_bps")
+        model.add_max_equality(worst,ratios or [0])
+        terms=terms[:1]+([(worst,1,10_000)],)+terms[1:]
+    objectives=objective_names(scenario)
     if any(sum(abs(c)*upper for _,c,upper in term)>10**15 for term in terms):
         raise ValueError("numerical objective bound exceeded")
     stages=[]
     rows=()
     final="UNKNOWN"
-    for name,term in zip(OBJECTIVES,terms):
+    for name,term in zip(objectives,terms):
         remaining=scenario.config.max_seconds-(perf_counter()-started)
         if remaining<=0:
             # Earlier proven stages provide a feasible incumbent, but the full
@@ -175,7 +195,7 @@ def solve(scenario: Scenario | dict) -> RecoveryPlan:
         solver.parameters.num_search_workers=1
         solver.parameters.random_seed=scenario.config.seed
         solver.parameters.max_time_in_seconds=remaining
-        solver.parameters.max_deterministic_time=scenario.config.deterministic_time/len(OBJECTIVES)
+        solver.parameters.max_deterministic_time=scenario.config.deterministic_time/len(objectives)
         status=_status(solver.solve(model))
         if status not in {"OPTIMAL","FEASIBLE"}:
             stages.append(SolverStage(name=name,status=status))
@@ -197,7 +217,9 @@ def solve(scenario: Scenario | dict) -> RecoveryPlan:
     result=SolverOutcome(status=final,version=ortools.__version__,elapsed_seconds=perf_counter()-started,
                          stages=tuple(stages))
     return make_plan(scenario,rows,result,"optimization",reasons=(
-        "Lexicographic priorities: minimum shortfall, original deadline shortfall, unfulfilled units, delay, cost, splits, stable arc rank.",
+        ("Lexicographic priorities: weighted minimum shortfall, worst customer minimum-shortfall basis points, original deadline shortfall, unfulfilled units, delay, cost, splits, stable arc rank."
+         if scenario.config.fairness == "minimax_customer_shortfall" else
+         "Lexicographic priorities: minimum shortfall, original deadline shortfall, unfulfilled units, delay, cost, splits, stable arc rank."),
         "Each lower-priority stage fixes the proven integer optimum of every completed higher-priority stage.",
         "Dispatch is credited as delivery only at its modeled arrival bucket.",
     ))

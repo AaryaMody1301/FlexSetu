@@ -81,6 +81,10 @@ class ModelConfig(Contract):
     deterministic_time: Annotated[float, Field(strict=True, gt=0, le=2, allow_inf_nan=False)] = 0.2
     seed: Annotated[int, Field(strict=True, ge=0, le=2147483647)] = 0
     model_version: Literal["lexicographic-v1"] = "lexicographic-v1"
+    # Omit the disabled extension so existing scenario hashes and Phase 2
+    # serialized inputs keep their exact default identity.
+    fairness: Literal["none", "minimax_customer_shortfall"] = Field(
+        default="none", exclude_if=lambda value: value == "none")
 
 
 class Scenario(Contract):
@@ -170,7 +174,7 @@ class SolverOutcome(Contract):
     status: Literal["OPTIMAL","FEASIBLE","INFEASIBLE","UNKNOWN","MODEL_INVALID"]
     version: str
     elapsed_seconds: Annotated[float,Field(ge=0,le=1_000_000,allow_inf_nan=False)]
-    stages: tuple[SolverStage, ...] = Field(default=(),max_length=7)
+    stages: tuple[SolverStage, ...] = Field(default=(),max_length=8)
 
 
 class RecoveryPlan(Contract):
@@ -181,7 +185,7 @@ class RecoveryPlan(Contract):
     unfulfilled: dict[str,Units] = Field(max_length=30)
     solver: SolverOutcome
     validation: Validation
-    objectives: dict[str,int] = Field(default_factory=dict,max_length=7)
+    objectives: dict[str,int] = Field(default_factory=dict,max_length=8)
     assumptions: tuple[str, ...] = ()
     risks: tuple[str, ...] = ()
     reasons: tuple[str, ...] = ()
