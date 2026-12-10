@@ -1,0 +1,79 @@
+{
+  "application_smoke": {
+    "application_read_smoke_preserved_orders_stock_and_consents": true,
+    "applied_migrations": [
+      "001_data_foundation.sql",
+      "002_consent_ledger.sql",
+      "003_approved_recovery.sql",
+      "004_recovery_outbox.sql"
+    ],
+    "cli_only_workflow": true,
+    "get_statuses": {
+      "/readyz": 200,
+      "/v1/capabilities": 200,
+      "/v1/orders": 200,
+      "/voice": 200
+    },
+    "health": {
+      "mode": "offline",
+      "phase": "4",
+      "service": "flexsetu",
+      "status": "ok"
+    },
+    "isolated_schema_removed": true,
+    "mutation_statuses": {
+      "/v1/approvals": 404,
+      "/v1/consents": 404,
+      "/v1/inventory": 405,
+      "/v1/orders": 405,
+      "/v1/reservations": 404,
+      "/v1/workflow/commit": 404
+    },
+    "postgresql_version": "PostgreSQL 16.2 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 10.2.1 20210130 (Red Hat 10.2.1-11), 64-bit",
+    "provider_calls_enabled": false,
+    "readiness": {
+      "database": "postgresql",
+      "phase": 4,
+      "status": "ready"
+    },
+    "real_postgresql": true,
+    "schema_prefix": "fs_smoke_UUID"
+  },
+  "installed_cli": {
+    "optimization_status": "OPTIMAL",
+    "optimization_valid": true,
+    "voice_demo_passed": true,
+    "voice_status": {
+      "account_eligibility": "operator attestation required; application limits are not a billing guarantee",
+      "authorized_for_execution": false,
+      "live_acceptance_verified": false,
+      "live_enabled": false,
+      "mode": "offline",
+      "model": null,
+      "sdk_versions": {
+        "google-adk": null,
+        "google-genai": null
+      }
+    }
+  },
+  "isolated_python": true,
+  "optional_google_sdk_installed": false,
+  "packaged_resources_verified": [
+    "migrations/001_data_foundation.sql",
+    "migrations/002_consent_ledger.sql",
+    "migrations/003_approved_recovery.sql",
+    "migrations/004_recovery_outbox.sql",
+    "voice_web/index.html",
+    "voice_web/voice.js",
+    "voice_web/audio.js",
+    "voice_web/pcm-worklet.js",
+    "voice_web/voice.css",
+    "fixtures/phase1_shortage_001.json",
+    "fixtures/shortage_001.json",
+    "fixtures/voice_multilingual.json",
+    "workflow_demo.py"
+  ],
+  "status": "passed",
+  "timestamp": "2026-12-10T12:36:28.572181+00:00",
+  "version": "0.4.0"
+}

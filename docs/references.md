@@ -58,3 +58,16 @@ ADK and GenAI are Apache-2.0; SDK pins satisfy ADK's GenAI>=2.34,<3 constraint.
 Current public model documentation lists gemini-3.8-live with native audio/tools and
 a free tier. This does not establish a particular project's eligibility or billing
 safety; operator attestation and bounded verification are recorded separately.
+
+Phase 4 official references reviewed 10 December 2026:
+
+- PostgreSQL queue row locks and SKIP LOCKED: https://www.postgresql.org/docs/current/sql-select.html
+- Lock ordering/concurrency: https://www.postgresql.org/docs/current/explicit-locking.html
+- Consistent transaction reads: https://www.postgresql.org/docs/current/transaction-iso.html
+- Python cryptographic random tokens: https://docs.python.org/3/library/secrets.html
+- Psycopg transaction/parameter behavior: https://www.psycopg.org/psycopg3/docs/basic/transactions.html
+
+No Phase 4 application dependency was added. Fairness uses existing Apache-2.0
+OR-Tools; transaction/outbox support uses existing Python/PostgreSQL/Psycopg tools.
+The outbox pattern is an application design, not a claim that a database and an ERP
+share one atomic transaction. Simulated ERP behavior is labeled in code and reports.

@@ -87,3 +87,34 @@ or confirms. Browser controls acknowledge exact read-back and submit its current
 hash/version/turn; stale, duplicate, cross-scope and interrupted confirmations fail.
 State and validated overlays are process-local. No raw transcript/audio persistence
 is enabled. See negotiation-protocol.md and phase-3.md for transitions and wire shapes.
+
+## Implemented Phase 4 authority contracts
+
+ProposalRequest binds SnapshotRequest, bounded hypothetical preferences, optional
+fairness and a 30–86400 second TTL. Only the planner credential can create a stored
+proposal. Independent feasibility, exact immutable payload identity, current order
+revision heads, future source IDs and a claims-aware snapshot basis are recorded.
+Solver plans themselves still always have authorized_for_execution=false.
+
+A consent challenge derives exact per-order dispatch/arrival/SKU/warehouse/source/
+quantity and explicit unfulfilled units from that proposal. Customer credential,
+plan hash, base revision, terms hash, challenge and expiry bind explicit acceptance.
+Existing consents store immutable confirmed evidence; consent_metadata supplies
+monotonic versions and plan links, and consent_revocations records revocation.
+Stored state is historical: effective authority is recomputed, including newest
+version, expiry, revocation, principal state, current revision and exact scope.
+Phase 3 SessionConfirmation and hypothetical preferences are never accepted here.
+
+ApprovalRequest binds the exact plan hash, complete order-to-consent map, expiry
+and idempotency key. Manager identity comes from authentication, not JSON. Only the
+current approval can commit. CommitRequest contains approval_id/idempotency_key;
+all evidence and resources are checked under locks and one final DB-clock expiry
+point before mutation. A stale commit returns committed=false/state=STALE; no
+partial hold/revision/outbox is written. A successful local result records held
+units, claimed future units, zero delivered units and ERP acceptance=false.
+
+Workflow runs are projections; original orders, revisions, consent evidence,
+revocations, approvals, request results, supply claims and audits have ordinary-DML
+immutability guards. Outbox states distinguish pending, known retry, command
+acceptance, uncertain outcome and terminal failure. Monitoring may invalidate or
+escalate; replanning never inherits authorization. See recovery-transactions.md.

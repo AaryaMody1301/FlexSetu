@@ -3,6 +3,29 @@
 **Voice-driven, consent-aware supply chain recovery.**  
 Build with Google Gemini · PS 02: Voice-Driven Agentic Workflow Automation
 
+## Phase 4 — v0.4.0 local authorized recovery
+
+Implemented: durable, versioned exact consent under scoped local credentials,
+separate manager approval, stock/supply revalidation, atomic local holds/revisions
+and outbox, opt-in customer fairness, bounded simulated ERP retries/reconciliation,
+and explicit fresh replanning or escalation. Original orders remain immutable.
+No public business-write endpoint or model execution tool is added.
+
+```bash
+uv sync --frozen --extra dev --extra live
+# Configure FLEXSETU_TEST_DATABASE_URL for a dedicated local database ending in _test.
+uv run --frozen --extra dev python -m flexsetu workflow-demo
+uv run --frozen --extra dev python -m flexsetu workflow-demo --case timeout-after
+uv run --frozen --extra dev python -m flexsetu workflow-evaluate
+```
+
+These commands create and remove only disposable synthetic test schemas. Scripted
+customer actions are labeled; local holds and simulated ERP acceptance do not mean
+actual delivery. Phase 3 voice confirmations never become durable consent
+automatically. No inference is used in Phase 4; live voice acceptance remains
+partial. See [Phase 4](docs/phase-4.md), [transactions](docs/recovery-transactions.md)
+and [verification](docs/phase-4-verification.md) for commands, evidence and limits.
+
 ## Phase 3 — v0.3.0 voice intelligence
 
 Implemented: a scoped local voice/text interface, real ADK bidirectional Gemini
@@ -26,8 +49,8 @@ guard/timeout outcomes; multilingual model quality remains unmeasured. The 36-ca
 replay agreement is separate evidence. See [Phase 3](docs/phase-3.md),
 [verification](docs/phase-3-verification.md), [voice architecture](docs/voice-architecture.md),
 [protocol](docs/negotiation-protocol.md), [evaluation](docs/voice-evaluation.md) and
-[optional free setup](docs/free-tier-setup.md). Production consent, approval and
-execution remain later phases.
+[optional free setup](docs/free-tier-setup.md). Authenticated local consent/approval/commit now have a separate Phase 4 CLI
+boundary. Production identity proofing, real ERP and delivery remain unimplemented.
 
 FlexSetu will discover customer flexibility through multilingual conversations,
 turn confirmed terms into constraints, and select a feasible recovery plan before
@@ -69,20 +92,21 @@ targeting obtained slightly lower unmet minimum while using more contacts. See
   reject stale versions and handle concurrent/idempotent requests.
 - Read-only FastAPI endpoints and actual PostgreSQL integration tests.
 
-**Authenticated production consent, approval/execution and Enterprise integration
-belong to later phases.** Phase 3 voice and demonstration confirmations are
-described above. Consent tables are empty. The sample holds are internal
-reservations; they do not authorize split delivery or revise customer commitments.
+At the Phase 1 checkpoint, consent tables were empty and only internal holds
+existed. Phase 4 adds separately authenticated local consent/approval/commit;
+synthetic imports still never create consent. Production identity proofing and
+Enterprise integration remain unimplemented. Phase 1 sample holds alone do not
+authorize split delivery or revise commitments.
 
 ## Install
 
 Use Python 3.12 (verified here); the package supports Python 3.11–3.13. Clone the
-repository and check out Phase 3 (Phases 1 and 2 are merged into main):
+repository and check out Phase 4 (Phases 1–3 are merged into main):
 
 ```bash
 git clone https://github.com/AaryaMody1301/FlexSetu.git
 cd FlexSetu
-git checkout phase-3-gemini-voice-intelligence
+git checkout phase-4-consent-approval-recovery
 python -m pip install uv==0.13.9
 uv sync --frozen --extra dev
 ```

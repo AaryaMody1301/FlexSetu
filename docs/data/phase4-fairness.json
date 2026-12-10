@@ -1,0 +1,82 @@
+{
+  "synthetic": true,
+  "scenario": "phase4_fairness_001",
+  "comparison": "Same scenario and weighted-primary objective; optional customer fairness second stage.",
+  "results": [
+    {
+      "policy": "legacy",
+      "status": "OPTIMAL",
+      "validation": {
+        "valid": true,
+        "violations": []
+      },
+      "objectives": {
+        "weighted_minimum_shortfall": 4,
+        "original_deadline_shortfall": 4,
+        "unfulfilled": 4,
+        "delay": 0,
+        "cost": 0,
+        "split_shipments": 0,
+        "tie_break": 6
+      },
+      "worst_customer_minimum_shortfall_bps": 10000,
+      "allocations": [
+        {
+          "order_id": "order-00",
+          "supply_id": "stock",
+          "route_id": "local",
+          "dispatch_bucket": 0,
+          "arrival_bucket": 0,
+          "quantity": 2
+        },
+        {
+          "order_id": "order-01",
+          "supply_id": "stock",
+          "route_id": "local",
+          "dispatch_bucket": 0,
+          "arrival_bucket": 0,
+          "quantity": 2
+        }
+      ],
+      "elapsed_seconds": 0.008460509999849819
+    },
+    {
+      "policy": "customer_minimax",
+      "status": "OPTIMAL",
+      "validation": {
+        "valid": true,
+        "violations": []
+      },
+      "objectives": {
+        "weighted_minimum_shortfall": 4,
+        "worst_customer_minimum_shortfall_bps": 5000,
+        "original_deadline_shortfall": 4,
+        "unfulfilled": 4,
+        "delay": 0,
+        "cost": 0,
+        "split_shipments": 0,
+        "tie_break": 8
+      },
+      "worst_customer_minimum_shortfall_bps": 5000,
+      "allocations": [
+        {
+          "order_id": "order-00",
+          "supply_id": "stock",
+          "route_id": "local",
+          "dispatch_bucket": 0,
+          "arrival_bucket": 0,
+          "quantity": 2
+        },
+        {
+          "order_id": "order-02",
+          "supply_id": "stock",
+          "route_id": "local",
+          "dispatch_bucket": 0,
+          "arrival_bucket": 0,
+          "quantity": 2
+        }
+      ],
+      "elapsed_seconds": 0.007643805000043358
+    }
+  ]
+}
