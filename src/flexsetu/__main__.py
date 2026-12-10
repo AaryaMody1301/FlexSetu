@@ -58,6 +58,8 @@ def calculation(args):
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="FlexSetu local synthetic-data operations.")
     commands = parser.add_subparsers(dest="command", required=True)
+    from flexsetu.workflow_cli import add_commands
+    add_commands(commands)
     commands.add_parser("migrate", help="Apply missing database migrations; never reset data.")
     commands.add_parser("seed", help="Import a validated synthetic JSON dataset.").add_argument("path", type=Path)
     commands.add_parser("reserve", help="Create an internal stock hold from a JSON request.").add_argument("path", type=Path)
@@ -94,6 +96,10 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         validate_mode()
+        if args.command.startswith("workflow-"):
+            from flexsetu.workflow_cli import execute
+            result=execute(args)
+            print(json.dumps(result,indent=2,sort_keys=True,default=str,allow_nan=False));return 0
         if args.command.startswith("voice-"):
             from flexsetu import voice_cli
             if args.command=="voice-demo":result=voice_cli.demo(args.refusal)

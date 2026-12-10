@@ -61,12 +61,12 @@ def create_app(database: Database | None = None) -> FastAPI:
 
     @app.get("/healthz")
     def health() -> dict[str, str]:
-        return {"status": "ok", "service": "flexsetu", "phase": "3", "mode": app.state.mode}
+        return {"status": "ok", "service": "flexsetu", "phase": "4", "mode": app.state.mode}
 
     @app.get("/v1/capabilities")
     def capabilities() -> dict:
         return {
-            "phase": 3,
+            "phase": 4,
             "mode": app.state.mode,
             "database_configured": app.state.database is not None,
             "data_foundation_implemented": True,
@@ -77,10 +77,19 @@ def create_app(database: Database | None = None) -> FastAPI:
             "solver_implemented": True,
             "simulation_implemented": True,
             "synthetic_negotiation_targeting_implemented": True,
-            "execution_authorization_implemented": False,
+            "execution_authorization_implemented": True,
             "voice_implemented": True,
             "live_voice_verified": False,
             "demonstration_confirmation_only": True,
+            "local_authenticated_workflow_implemented": True,
+            "durable_consent_implemented": True,
+            "manager_approval_implemented": True,
+            "transactional_local_commit_implemented": True,
+            "outbox_reconciliation_implemented": True,
+            "fairness_objective_implemented": True,
+            "workflow_mutation_surface": "authenticated local CLI only",
+            "voice_execution_authority": False,
+            "real_erp_connected": False,
         }
 
     @app.exception_handler(psycopg.Error)
@@ -93,9 +102,9 @@ def create_app(database: Database | None = None) -> FastAPI:
         with db.connect() as conn, conn.transaction():
             conn.execute("SET TRANSACTION READ ONLY")
             migration = conn.execute("SELECT name FROM schema_migrations ORDER BY name DESC LIMIT 1").fetchone()
-            if migration is None or migration["name"] != "001_data_foundation.sql":
+            if migration is None or migration["name"] != "004_recovery_outbox.sql":
                 raise HTTPException(503, "Database migrations are not current.")
-        return {"status": "ready", "database": "postgresql", "phase": 3}
+        return {"status": "ready", "database": "postgresql", "phase": 4}
 
     @app.get("/v1/incidents")
     def incidents(db: DB, limit: Limit = 50, offset: Offset = 0) -> dict:
