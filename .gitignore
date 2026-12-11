@@ -16,6 +16,7 @@ node_modules/
 *.log
 secrets/
 credentials*.json
+*.token
 service-account*.json
 recordings/
 artifacts/

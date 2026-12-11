@@ -77,3 +77,22 @@ reservation, consent, approval or execution access. voice_api.py owns tokens, Or
 bounds and cancellation-safe cleanup; voice_provider.py owns streaming; voice_web
 owns browser audio. See voice-architecture.md and phase-3-verification.md for the
 actual capabilities and live acceptance limitations.
+
+## Implemented Phase 4 local transaction boundary
+
+`authorization.py` authenticates separately provisioned scoped local credentials;
+`consent.py` prepares exact stored-plan read-back and append-only consent evidence.
+`workflow.py` owns claims-aware proposal snapshots, separate manager approval,
+locked stock/supply/revision revalidation and atomic local commitment. New business
+operations are explicit local Python/CLI calls; the voice provider cannot invoke
+them and no public HTTP business-write endpoint was added.
+
+Local commitment inserts revisions, on-hand holds, future claims, audit and outbox
+atomically. `outbox.py` claims one event, releases DB locks, invokes a separately
+committing **simulated** ERP and records/reconciles its result. Command acceptance
+and actual customer delivery remain separate facts. Stale precommit input can
+produce a new proposal; committed risks escalate without automatic compensation.
+Optional fairness adds an objective after the weighted-shortage optimum; default
+seven-stage behavior remains unchanged. No broker, analytics DB, new dependency
+or microservice was added. See recovery-transactions.md and phase-4.md. Earlier
+sections record their historical phase boundaries, not the current whole product.

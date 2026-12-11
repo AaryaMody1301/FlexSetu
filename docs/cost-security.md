@@ -65,3 +65,35 @@ and process memory only. No raw provider audio/transcript was saved. Actual fail
 and partial results appear in phase-3-verification.md. No billing activation, paid
 fallback or account rotation occurred. Demonstration confirmations never write the
 authoritative consents table. Additional personal expenditure remains ₹0.
+
+## Phase 4 local authorization and reliability
+
+No new dependency or external inference call was introduced. Existing lock pins
+are unchanged except the project version. Additional expenditure remains **₹0**;
+no billing, hosting, Enterprise registration, paid service, release or deployment.
+
+New workflow mutations require a provisioned local role credential through explicit
+CLI/Python calls. There is no new HTTP business-write route or agent mutation tool.
+Only random bearer hashes are stored in PostgreSQL; tokens stay out of Git, URLs,
+argv, audit and ordinary output. CLI provisioning writes a new owner-private file;
+POSIX reads enforce owner/mode/regular-file/no-symlink rules. Windows ACL enforcement
+is not implemented or verified; manually restrict a private credential directory.
+These are local credential-possession checks, not production identity proofing,
+SSO, tenant isolation or a claim of authenticated real customer adoption. The local
+DB administrator can provision identities or alter guards and remains trusted.
+
+Consent/approval/commit identities come from authentication. Voice demonstration
+records, hypothetical terms and arbitrary actor fields cannot authorize a durable
+change. Revocation, expiry, supersession and exact plan/revision binding are checked
+again under locks. Input reads and references are bounded; SQL is parameterized;
+solver and simulation limits remain in place. Stale outcomes and database errors
+are sanitized. Every committed local revision references exact customer evidence
+and current separate manager approval at its authorization point.
+
+Outbox commands have bounded attempts/leases/backoff, immutable identity, fenced
+worker results and reconciliation for ambiguous outcomes. They only reach a local
+simulated ERP. No global atomicity or real delivery is claimed. Aftercommit risks
+escalate, preserve held stock and prevent pending sends; there is no automatic
+compensation or blind retry. Tests use disposable schemas in a dedicated `_test`
+database. The workflow demonstration never modifies application public records.
+Security review findings and actual audit results are in phase-4-verification.md.

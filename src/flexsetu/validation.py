@@ -11,6 +11,14 @@ OBJECTIVES = (
     "weighted_minimum_shortfall", "original_deadline_shortfall", "unfulfilled",
     "delay", "cost", "split_shipments", "tie_break",
 )
+FAIRNESS_OBJECTIVE = "worst_customer_minimum_shortfall_bps"
+
+
+def objective_names(scenario: Scenario) -> tuple[str, ...]:
+    """Policy-selected hierarchy; default retains all seven Phase 2 stages."""
+    if scenario.config.fairness == "minimax_customer_shortfall":
+        return OBJECTIVES[:1] + (FAIRNESS_OBJECTIVE,) + OBJECTIVES[1:]
+    return OBJECTIVES
 
 
 def validate_allocations(scenario: Scenario, allocations) -> Validation:
@@ -105,13 +113,27 @@ def objective_breakdown(scenario: Scenario, allocations) -> dict[str,int]:
         cost+=a.quantity*r.unit_cost
     cost+=sum(routes[rid].shipment_cost for _,rid,_ in groups)
     weighted=original=unfulfilled=split=0
+    customer_minima=defaultdict(int)
+    customer_shortfalls=defaultdict(int)
     for o in scenario.orders:
         rows=by_order[o.id]
         p=scenario.preference(o)
         immediate=sum(a.quantity for a in rows if a.arrival_bucket<=p.min_bucket)
         on_time=sum(a.quantity for a in rows if scenario.buckets[a.arrival_bucket]<=o.original_due_at)
-        weighted+=o.priority*max(0,p.minimum-immediate)
+        shortfall=max(0,p.minimum-immediate)
+        weighted+=o.priority*shortfall
+        customer_minima[o.customer_id]+=p.minimum
+        customer_shortfalls[o.customer_id]+=shortfall
         original+=o.remaining-on_time
         unfulfilled+=o.remaining-sum(a.quantity for a in rows)
         split+=max(0,len({(a.route_id,a.dispatch_bucket) for a in rows})-1)
-    return dict(zip(OBJECTIVES,(weighted,original,unfulfilled,delay,cost,split,0)))
+    values=dict(zip(OBJECTIVES,(weighted,original,unfulfilled,delay,cost,split,0)))
+    if scenario.config.fairness == "minimax_customer_shortfall":
+        # Integer ceiling avoids float rounding. An order's shortfall is first
+        # computed at its own minimum deadline; surplus on a different order
+        # cannot erase it. Aggregate per customer, not per order count.
+        values[FAIRNESS_OBJECTIVE]=max((
+            (10_000*customer_shortfalls[customer]+minimum-1)//minimum
+            for customer,minimum in customer_minima.items() if minimum
+        ),default=0)
+    return {name:values[name] for name in objective_names(scenario)}

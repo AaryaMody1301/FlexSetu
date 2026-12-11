@@ -37,3 +37,19 @@ evidence classes. Development probes are not held-out multilingual accuracy. Rep
 failed extraction, audio-budget stops and completion timeouts; never infer production
 consent or voice quality from a valid optimizer plan. Phase 2 benchmark artifacts
 and its 16.96% recorded-optimizer comparison remain unchanged.
+
+## Phase 4 transaction and fairness evidence
+
+Seven scripted workflow cases run in independent disposable PostgreSQL schemas.
+They measure valid local commitment, safe invalidation/escalation, bounded retry,
+ambiguous-outcome reconciliation, conservation and preservation of originals.
+Model allocations/minima/fill remain distinct from actual delivery (zero) and
+synthetic ERP command acceptance. No real customer consent, time savings or real
+financial savings are inferred. Random IDs, DB snapshots, clocks and latency vary;
+scenario quantities, scripts, expected states and invariants are reproducible.
+
+Optional fairness uses paired identical inputs and a fixed weighted-primary optimum.
+The two-customer example and 25 exhaustive seeded tiny cases test distributional
+tradeoffs, not business uplift. See phase-4-verification.md and machine-readable
+phase4-workflows.json/phase4-fairness.json under docs/data. The Phase 2 and Phase 3
+published evidence and partial live acceptance gate retain their original meaning.

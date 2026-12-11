@@ -92,8 +92,8 @@ work at 100,000 order-lot-route-bucket combinations.
 ## Outcomes, determinism and validation
 
 Single-worker CP-SAT uses a fixed seed. The total wall budget defaults to two
-seconds (maximum five); each stage gets one-seventh of the configured
-deterministic-time budget. Model construction has a finite candidate-work bound.
+seconds (maximum five); each stage gets an equal share of the configured
+deterministic-time budget (one-seventh by default, one-eighth with fairness). Model construction has a finite candidate-work bound.
 Stages record status, integer objective and best bound; plans record OR-Tools
 version and elapsed time. Wall time and measured latency vary across machines.
 
@@ -118,3 +118,39 @@ FCFS and priority baselines use the same eligible paths and independent validato
 They consume owner-restricted holds before shared stock at equal arrival, then
 prefer cheaper equal-arrival routes. A greedy mandatory failure returns UNKNOWN,
 not a false proof that the global model is infeasible.
+
+## Phase 4 optional customer fairness
+
+Set config.fairness=minimax_customer_shortfall to add a second objective after the
+proven weighted-minimum optimum. For customer c, let M_c be the sum of their order
+minima and U_c the sum of per-order minimum shortfalls. Minimize
+max_c ceil(10000 U_c / M_c), omitting customers with M_c=0 (zero burden).
+Aggregating per customer prevents a customer with more orders from being treated
+as multiple independent people. Both numerator and ceiling use bounded integer
+CP-SAT expressions; independent Python arithmetic recomputes the metric. With at
+most 30 orders of 100000 units, a customer's ratio numerator is at most 3e10,
+well within checked integer bounds. Costs/other objective bounds remain checked.
+
+This policy adds an eighth sequential stage. Every proven higher-priority optimum
+is fixed before optimizing the next stage. Weighted priority is never traded for
+fairness, and a merely feasible/unknown stage is not described as a proof. The
+explicit fairness policy is recorded alongside model_version=lexicographic-v1;
+the default none is omitted from serialization, retaining legacy fingerprints and
+all seven default stages. Fairness grants no consent or execution authority.
+
+In the three-order, two-customer example, minima are 2/2/4, the first two orders
+belong to one customer, and four units are available. Both policies have weighted
+unmet minimum 4. Default allocation has worst-customer shortfall 10000 basis
+points; opt-in fairness yields 5000, while the final tie-break cost increases 6→8.
+No claim that all objectives improve together. Twenty-five seeded tiny exhaustive
+cases independently verify all eight objective values in tests/test_fairness.py.
+
+Reproduce the measured example on Linux or Windows with:
+
+```bash
+uv run --frozen --extra dev python -m flexsetu optimize fixtures/phase4_fairness_001.json
+uv run --frozen --extra dev python -m flexsetu optimize fixtures/phase4_fairness_001_enabled.json
+```
+
+See data/phase4-fairness.json. Published Phase 2 benchmark artifacts remain unchanged;
+this small example is not a remeasurement of its 100-instance corpus.
