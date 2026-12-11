@@ -1,0 +1,25 @@
+{
+  "audio_frames": 28,
+  "browser": "Chromium",
+  "provider": "controlled routed events, no external inference",
+  "status": "passed",
+  "tests": [
+    "Exact readback acknowledgement and explicit hash-bound confirmation",
+    "No duplicate confirmation control",
+    "End clears transient transcripts",
+    "Actual synthetic microphone \u2192 AudioWorklet \u2192 640-byte PCM16 frames",
+    "Mute suppresses microphone transmission",
+    "Microphone barge-in cancels queued playback and advances turn",
+    "Cancelled-turn transcript ignored",
+    "WebSocket backpressure stops capture",
+    "Stop releases actual browser media tracks",
+    "Bounded playback queue clears stale audio on overflow",
+    "Device-ended event releases audio and offers text fallback",
+    "Untrusted text is displayed without HTML execution",
+    "Provider quota error remains visible after disconnect",
+    "Browser microphone permission denial preserves text fallback",
+    "375px mobile viewport has no horizontal overflow",
+    "Actual backend A\u2192B browser continuation preserves confirmed overlay and independently solved 60% fill"
+  ],
+  "verification_date": "2026-12-11"
+}

@@ -71,3 +71,17 @@ No Phase 4 application dependency was added. Fairness uses existing Apache-2.0
 OR-Tools; transaction/outbox support uses existing Python/PostgreSQL/Psycopg tools.
 The outbox pattern is an application design, not a claim that a database and an ERP
 share one atomic transaction. Simulated ERP behavior is labeled in code and reports.
+
+Phase 5 preparation references reviewed 11 December 2026:
+
+- Enterprise ADK registration, roles, licensing quota, identity metadata and Model Armor boundary: https://docs.cloud.google.com/gemini/enterprise/docs/register-and-manage-an-adk-agent
+- ADK Agent Runtime deployment overview (redirecting reference, no deployment executed): https://google.github.io/adk-docs/deploy/agent-engine/
+- Existing installed google-auth jwt.py/id_token.py sources and ADK 2.15.1 Agent/FunctionTool/Runner/BaseLlm/session/telemetry APIs were inspected and exercised with controlled local execution.
+
+Registration requires a maintained hosted agent, an existing Enterprise app and
+license-based quota. Top-level OAuth authorization can pass an access token in
+`temp:AUTH_ID`; that and supplied email are not automatically accepted as verified
+OIDC identity by FlexSetu. Current docs mention additional hosted SDK/auth-provider
+requirements; these are not installed or claimed functional here. No cloud SDK,
+Enterprise connector, Model Armor API or hosting resource was enabled. Local
+preparation reuses the existing compatible optional SDKs and free tools.

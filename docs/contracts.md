@@ -118,3 +118,27 @@ revocations, approvals, request results, supply claims and audits have ordinary-
 immutability guards. Outbox states distinguish pending, known retry, command
 acceptance, uncertain outcome and terminal failure. Monitoring may invalidate or
 escalate; replanning never inherits authorization. See recovery-transactions.md.
+
+## Phase 5 local identity and tool contracts
+
+PinnedOidcVerifier accepts a trusted configured HTTPS issuer, one audience and
+bounded public RSA keys. It verifies strict RS256 JWT signatures/claims/time; no
+network discovery, unsigned decode, email or model role establishes authority.
+resolve_identity rechecks the explicit binding, active principal and incident in
+PostgreSQL. Only planner/manager local roles are supported. Bind/revoke are trusted
+administrator CLI operations; bindings/scopes are immutable and revocation is
+permanent. No silent remap, real Google identity or hosted SSO is claimed.
+
+ToolSession schemas accept incident/horizon/hypothetical calculation fields or a
+same-session plan reference/hash. Exactly incident_summary, planning_snapshot,
+solve_recovery, simulate_recovery and recovery_status are allowed. The credential
+is private server state; request roles/user IDs/certificates cannot grant access.
+Every result is bounded, incident-filtered and unauthorized for execution. Tools
+never write business/audit rows and recheck current identity before returning.
+
+The ADK conformance harness accepts fixed ScriptedCall(name,arguments) records,
+not a cloud model string or arbitrary provider. Actual SDK function dispatch is
+verified with controlled responses, bounded session state and cleanup. No actual
+inference or Enterprise connection is implied. RegistrationTarget validates public
+resource syntax only; output artifacts always have execution_enabled=false and
+resource_access_verified=false. No registration/deployment operation exists.

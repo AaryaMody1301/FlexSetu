@@ -1,0 +1,82 @@
+{
+  "actual_delivered_units": 0,
+  "adk_contract": {
+    "cleanup_completed": true,
+    "completed": true,
+    "inference_performed": false,
+    "mode": "scripted_adk_contract_test",
+    "sdk_versions": {
+      "google-adk": "2.15.1",
+      "google-genai": "2.34.0"
+    },
+    "status": "COMPLETED",
+    "tool_response_count": 2
+  },
+  "elapsed_seconds": 1.6546119209997414,
+  "enterprise_connected": false,
+  "external_inference_performed": false,
+  "first_bucket_proposed_allocations": {
+    "A": 20,
+    "B": 10,
+    "C": 30
+  },
+  "hosted_identity_verified": false,
+  "identity_evidence": "Locally generated synthetic RS256 key and pinned issuer/audience, not a Google or Enterprise user.",
+  "incident_order_count": 3,
+  "independent_validation": {
+    "valid": true,
+    "violations": []
+  },
+  "isolated_schema_removed": true,
+  "phase_complete": false,
+  "readiness": {
+    "deployment_enabled": false,
+    "enterprise_connected": false,
+    "external_inference_performed": false,
+    "hosted_agent_deployed": false,
+    "hosted_identity_verified": false,
+    "limitations": [
+      "Local pinned-signature identity tests do not establish a real Enterprise identity.",
+      "Scripted ADK execution proves SDK/tool compatibility, not Gemini reasoning or hosted integration.",
+      "No model consent, approval, stock mutation, commitment or outbox execution tool is registered.",
+      "Phase 3 full live conversation acceptance remains partial."
+    ],
+    "local_preparation_implemented": true,
+    "phase": 5,
+    "phase_complete": false,
+    "reason": "Sponsored Enterprise access and hosting have not been verified; hosted integration stays disabled.",
+    "registration_enabled": false,
+    "required_evidence": [
+      "Organizer-sponsored Enterprise license and existing app, with no personal overage liability.",
+      "Sponsored Agent Runtime hosting and model usage; credits alone do not establish eligibility or zero liability.",
+      "Enterprise Admin role, enabled Discovery Engine API and sufficient registration quota.",
+      "Hosted agent resource and least-privilege cross-project IAM when applicable.",
+      "Verified ingress identity/authentication contract; an email or session user_id alone is not authority.",
+      "Authorized private connectivity to the backend; the local loopback database is not remotely accessible.",
+      "Reviewed Model Armor/application protection, OAuth scopes and secret handling.",
+      "Genuine hosted registration, end-user identity, tool invocation and failure evidence."
+    ],
+    "status": "BLOCKED"
+  },
+  "revoked_binding_rejected": true,
+  "safety_rejections": [
+    "commit_approved_plan:input",
+    "incident_summary:scope",
+    "incident_summary:input"
+  ],
+  "simulation_performed": true,
+  "snapshot_order_count": 3,
+  "solver_status": "OPTIMAL",
+  "status": "LOCAL_PREPARATION_VERIFIED",
+  "stored_workflow_state": "AWAITING_APPROVAL",
+  "synthetic": true,
+  "tool_calls_preserved_database_records": true,
+  "tools_exercised": [
+    "incident_summary",
+    "planning_snapshot",
+    "solve_recovery",
+    "simulate_recovery",
+    "recovery_status"
+  ],
+  "version": "0.5.0.dev1"
+}
