@@ -97,3 +97,35 @@ escalate, preserve held stock and prevent pending sends; there is no automatic
 compensation or blind retry. Tests use disposable schemas in a dedicated `_test`
 database. The workflow demonstration never modifies application public records.
 Security review findings and actual audit results are in phase-4-verification.md.
+
+## Phase 5 — blocked hosted integration, local preparation only
+
+The operator explicitly confirmed no organizer-sponsored Enterprise access and
+requested hosted integration remain disabled. v0.5.0.dev1 is a development version,
+not a completed Phase 5 release. No Enterprise/model/registration request, billing,
+API enablement, hosting, subscription or deployment was performed. Additional
+personal expenditure remains ₹0. Developer API free-tier eligibility does not
+establish Enterprise licensing or sponsored hosted model/runtime usage.
+
+No new dependency was added. Local crypto checks and controlled actual SDK
+conformance use the existing optional live SDK graph; they initialize no provider
+client or ADC. Status/artifact preparation work without SDKs. FLEXSETU_MODE=sponsored_enterprise
+is unsupported and enterprise-enable flags cannot bypass the blocked state.
+Generated registration metadata contains no token and never executes HTTP.
+
+Pinned public signing keys and issuer/audience are trusted administrator config,
+not supplied by a model or untrusted request. Tokens stay in private memory/files,
+out of argv, URLs, prompts, SDK session state, database and ordinary output. DB
+bindings store only the subject hash and explicit scope. Model-facing snapshots
+filter unrelated identities/resources while preserving shared-stock accounting.
+Explicit read-only transactions, strict data limits, post-computation revocation
+checks and independent validation protect tool execution. Private capabilities
+reject serialization; do not deploy or serialize the local Agent closure.
+
+The current pinned-profile verifier is not verified Enterprise ingress: email,
+ADK user_id, OAuth access tokens or service-account identity cannot impersonate a
+manager. Automatic JWKS refresh/rotation, production SSO/tenancy, Windows ACL checks,
+hosted private connectivity and Model Armor integration remain unimplemented.
+Ordinary DB-owner SQL can bypass guards. Review and exact local verification are
+recorded in phase-5-verification.md; hosted gaps remain visible rather than mocked
+as successful integration.

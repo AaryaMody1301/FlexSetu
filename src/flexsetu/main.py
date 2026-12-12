@@ -61,12 +61,12 @@ def create_app(database: Database | None = None) -> FastAPI:
 
     @app.get("/healthz")
     def health() -> dict[str, str]:
-        return {"status": "ok", "service": "flexsetu", "phase": "4", "mode": app.state.mode}
+        return {"status": "ok", "service": "flexsetu", "phase": "5", "mode": app.state.mode}
 
     @app.get("/v1/capabilities")
     def capabilities() -> dict:
         return {
-            "phase": 4,
+            "phase": 5,
             "mode": app.state.mode,
             "database_configured": app.state.database is not None,
             "data_foundation_implemented": True,
@@ -90,6 +90,11 @@ def create_app(database: Database | None = None) -> FastAPI:
             "workflow_mutation_surface": "authenticated local CLI only",
             "voice_execution_authority": False,
             "real_erp_connected": False,
+            "enterprise_preparation_implemented": True,
+            "enterprise_hosted_integration_enabled": False,
+            "enterprise_hosted_identity_verified": False,
+            "phase_5_complete": False,
+            "phase_5_status": "BLOCKED_SPONSORED_ACCESS",
         }
 
     @app.exception_handler(psycopg.Error)
@@ -102,9 +107,9 @@ def create_app(database: Database | None = None) -> FastAPI:
         with db.connect() as conn, conn.transaction():
             conn.execute("SET TRANSACTION READ ONLY")
             migration = conn.execute("SELECT name FROM schema_migrations ORDER BY name DESC LIMIT 1").fetchone()
-            if migration is None or migration["name"] != "004_recovery_outbox.sql":
+            if migration is None or migration["name"] != "006_enterprise_scope.sql":
                 raise HTTPException(503, "Database migrations are not current.")
-        return {"status": "ready", "database": "postgresql", "phase": 4}
+        return {"status": "ready", "database": "postgresql", "phase": 5}
 
     @app.get("/v1/incidents")
     def incidents(db: DB, limit: Limit = 50, offset: Offset = 0) -> dict:

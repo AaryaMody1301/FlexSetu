@@ -1,0 +1,6 @@
+{
+  "project_id": "flexsetu-synthetic",
+  "app_id": "synthetic-app",
+  "endpoint_location": "global",
+  "reasoning_engine": "projects/123456789/locations/us-central1/reasoningEngines/123"
+}

@@ -60,6 +60,8 @@ def main(argv: list[str] | None = None) -> int:
     commands = parser.add_subparsers(dest="command", required=True)
     from flexsetu.workflow_cli import add_commands
     add_commands(commands)
+    from flexsetu.enterprise_cli import add_commands as enterprise_commands
+    enterprise_commands(commands)
     commands.add_parser("migrate", help="Apply missing database migrations; never reset data.")
     commands.add_parser("seed", help="Import a validated synthetic JSON dataset.").add_argument("path", type=Path)
     commands.add_parser("reserve", help="Create an internal stock hold from a JSON request.").add_argument("path", type=Path)
@@ -96,6 +98,11 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         validate_mode()
+        if args.command.startswith("enterprise-"):
+            from flexsetu.enterprise_cli import execute
+            result=execute(args)
+            print(json.dumps(result,indent=2,sort_keys=True,default=str,allow_nan=False))
+            return 1 if args.command=="enterprise-agent-lab" and not result.get("completed") else 0
         if args.command.startswith("workflow-"):
             from flexsetu.workflow_cli import execute
             result=execute(args)

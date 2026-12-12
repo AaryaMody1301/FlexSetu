@@ -10,15 +10,17 @@ def test_health_and_capabilities(monkeypatch):
     with TestClient(create_app()) as client:
         response = client.get("/healthz")
         assert response.status_code == 200
-        assert response.json() == {"status": "ok", "service": "flexsetu", "phase": "4", "mode": "offline"}
+        assert response.json() == {"status": "ok", "service": "flexsetu", "phase": "5", "mode": "offline"}
         data = client.get("/v1/capabilities").json()
-        assert data["phase"] == 4
+        assert data["phase"] == 5
         assert data["data_foundation_implemented"] is True
         assert data["database_configured"] is False
         assert data["external_provider_calls_enabled"] is False
         assert data["business_mutations_enabled"] is False
         assert data["workflow_mutation_surface"] == "authenticated local CLI only"
         assert data["voice_execution_authority"] is False
+        assert data["phase_5_complete"] is False
+        assert data["enterprise_hosted_integration_enabled"] is False
         assert data["gemini_enterprise_connected"] is False
         assert client.post("/v1/orders").status_code == 405
         assert client.post("/v1/commitments").status_code == 404

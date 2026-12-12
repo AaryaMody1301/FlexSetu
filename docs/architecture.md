@@ -96,3 +96,22 @@ Optional fairness adds an objective after the weighted-shortage optimum; default
 seven-stage behavior remains unchanged. No broker, analytics DB, new dependency
 or microservice was added. See recovery-transactions.md and phase-4.md. Earlier
 sections record their historical phase boundaries, not the current whole product.
+
+## Phase 5 local preparation and hosted block
+
+The operator has no sponsored Enterprise access. Hosted registration, inference,
+identity ingress and deployment stay disabled, and Phase 5 is incomplete.
+enterprise_identity.py verifies local pinned identities and explicit incident
+bindings; enterprise_tools.py supplies five bounded real read/calculation tools;
+enterprise_agent.py exercises actual ADK dispatch using a controlled local model.
+enterprise_config.py generates readiness and unexecuted registration metadata;
+enterprise_cli.py and enterprise_demo.py expose explicit local preparation.
+
+Identity is captured outside tool schemas/session state. Subject hash bindings
+select active planner/manager roles and explicit incident scope, never email/model
+claims. Tools read consistent snapshots and independently validate allocations;
+there are no consent/approval/commit/reservation/outbox-execution tools. The private
+request-bound capability rejects serialization; the local Agent is not an AdkApp
+or cloud deployment artifact. No new runtime dependency, service, network backend
+or hosting configuration was added. A real hosted factory, trusted ingress and
+private backend transport remain future sponsored work; see phase-5.md.

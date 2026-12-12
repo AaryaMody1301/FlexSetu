@@ -3,6 +3,30 @@
 **Voice-driven, consent-aware supply chain recovery.**  
 Build with Google Gemini · PS 02: Voice-Driven Agentic Workflow Automation
 
+## Phase 5 preparation — v0.5.0.dev1, hosted integration blocked
+
+The operator confirmed no sponsored Gemini Enterprise access. **Phase 5 is not
+complete.** Hosted registration, deployment, identity ingress and Enterprise
+inference remain disabled. The earlier Gemini Developer API key does not provide
+Enterprise app licenses or sponsored Agent Runtime hosting.
+
+Implemented locally: pinned-signature identity checks, explicit incident-to-role
+bindings, five bounded read/calculation tools, actual ADK SDK dispatch using a
+controlled local model, and non-executing registration artifacts. No model can
+create consent, approve, hold stock or execute a plan. No new dependency was added.
+
+```bash
+uv sync --frozen --extra dev --extra live
+uv run --frozen --extra dev python -m flexsetu enterprise-status
+# After configuring a dedicated local FLEXSETU_TEST_DATABASE_URL ending in _test:
+uv run --frozen --extra dev --extra live python -m flexsetu enterprise-demo
+```
+
+The demo uses an ephemeral synthetic signing key and isolated PostgreSQL schema.
+It verifies real backend tools/ADK dispatch, not Google identity or Gemini reasoning.
+See [Phase 5 preparation](docs/phase-5.md), [identity boundary](docs/enterprise-identity.md)
+and [verification](docs/phase-5-verification.md). No cloud resource was created.
+
 ## Phase 4 — v0.4.0 local authorized recovery
 
 Implemented: durable, versioned exact consent under scoped local credentials,
@@ -101,12 +125,12 @@ authorize split delivery or revise commitments.
 ## Install
 
 Use Python 3.12 (verified here); the package supports Python 3.11–3.13. Clone the
-repository and check out Phase 4 (Phases 1–3 are merged into main):
+repository and check out Phase 5 preparation (Phases 1–4 are merged into main):
 
 ```bash
 git clone https://github.com/AaryaMody1301/FlexSetu.git
 cd FlexSetu
-git checkout phase-4-consent-approval-recovery
+git checkout phase-5-enterprise-integration-preparation
 python -m pip install uv==0.13.9
 uv sync --frozen --extra dev
 ```

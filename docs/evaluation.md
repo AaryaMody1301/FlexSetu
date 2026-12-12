@@ -53,3 +53,17 @@ The two-customer example and 25 exhaustive seeded tiny cases test distributional
 tradeoffs, not business uplift. See phase-4-verification.md and machine-readable
 phase4-workflows.json/phase4-fairness.json under docs/data. The Phase 2 and Phase 3
 published evidence and partial live acceptance gate retain their original meaning.
+
+## Phase 5 preparation evidence
+
+Keep four evidence classes separate: local cryptographic validation with generated
+synthetic keys; actual PostgreSQL/optimizer/simulation tool execution; controlled
+actual ADK SDK dispatch; and genuine hosted Enterprise identity/invocation. Only
+the first three are exercised. Genuine hosted attempts and external inference
+calls are zero, and Phase 5 remains incomplete under the explicit access block.
+
+The isolated enterprise-demo reports proposed allocations and actual delivered
+units separately, before/after business/audit conservation, revoked/scope/mutation
+rejections, SDK cleanup and blocked readiness. Its generated key is not Google or
+Enterprise identity evidence, its scripted model is not Gemini quality, and its
+elapsed time is not cloud latency. Original Phase 2/3/4 evidence is preserved.

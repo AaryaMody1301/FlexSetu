@@ -2,7 +2,7 @@ name: FlexSetu PostgreSQL and planning tests
 
 on:
   push:
-    branches: [main, phase-1-data-foundation, phase-2-optimization-digital-twin, phase-3-gemini-voice-intelligence, phase-4-consent-approval-recovery]
+    branches: [main, phase-1-data-foundation, phase-2-optimization-digital-twin, phase-3-gemini-voice-intelligence, phase-4-consent-approval-recovery, phase-5-enterprise-integration-preparation]
   pull_request:
   workflow_dispatch:
 
