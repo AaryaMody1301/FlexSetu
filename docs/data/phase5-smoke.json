@@ -6,7 +6,8 @@
       "002_consent_ledger.sql",
       "003_approved_recovery.sql",
       "004_recovery_outbox.sql",
-      "005_enterprise_identity.sql"
+      "005_enterprise_identity.sql",
+      "006_enterprise_scope.sql"
     ],
     "cli_only_workflow": true,
     "get_statuses": {
@@ -94,6 +95,7 @@
     "migrations/003_approved_recovery.sql",
     "migrations/004_recovery_outbox.sql",
     "migrations/005_enterprise_identity.sql",
+    "migrations/006_enterprise_scope.sql",
     "voice_web/index.html",
     "voice_web/voice.js",
     "voice_web/audio.js",
@@ -105,6 +107,6 @@
     "workflow_demo.py"
   ],
   "status": "passed",
-  "timestamp": "2026-12-11T11:43:06.979587+00:00",
+  "timestamp": "2026-12-12T04:21:37.244322+00:00",
   "version": "0.5.0.dev1"
 }

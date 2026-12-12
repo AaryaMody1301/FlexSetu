@@ -36,6 +36,14 @@ checked from current database state. Audit contains binding ID, principal and sc
 metadata, never raw token, subject or email. Ordinary database-owner SQL remains
 outside this boundary and can alter guards. No administrator-proof audit claim.
 
+Migration 006 limits each binding to one original grant in the immutable audit
+log. An incident must occur in both the binding table and that grant. PostgreSQL
+checks new rows at transaction commit so the administrator can create the scope
+and audit entry atomically. The reader also checks the grant before returning
+a role, even within an uncommitted transaction. The migration stops if an older
+binding has extra incident rows or competing grants. Resolve such discrepancies
+through a trusted administrator review before using the tools.
+
 A repeatable-read transaction intentionally sees one consistent snapshot. A new
 read after computation observes newly committed revocation. There remains an
 irreducible interval between the final local observation and returning data; no

@@ -1,4 +1,4 @@
-# Phase 5 preparation verification — 11 December 2026
+# Phase 5 preparation verification — 11–12 December 2026
 
 ## Status: local preparation verified, hosted milestone blocked
 
@@ -31,9 +31,9 @@ negative answer is the definitive hosted block, not an inferred permission.
 
 ## Final tests and runtime
 
-**786 passed, 0 failed, 0 skipped**, including **170 real PostgreSQL cases**,
-89.94 seconds. Independent collection counted 786/170. There are 142 added tests
-and 32 additional PostgreSQL cases. The three existing warnings remain: Starlette/
+**796 passed, 0 failed, 0 skipped**, including **175 real PostgreSQL cases**,
+88.08 seconds. Independent collection counted 796/175. There are 152 added tests
+and 37 additional PostgreSQL cases. The three existing warnings remain: Starlette/
 httpx deprecation, AnyIO portal alias deprecation and intentional Pydantic warning
 in the mutated-input regression. None was suppressed. Controlled ADK runs may
 log missing usage metadata: there is no provider usage because no inference ran.
@@ -91,6 +91,17 @@ Serialization is explicitly rejected rather than merely warned against. No
 remaining blocker was found in the inspected **local preparation**; that review
 does not certify hosted identity or deployment.
 
+Follow-up review reproduced seven additional failures on the original draft.
+Direct SQL could append an incident to an existing binding or write a second grant.
+Migration 006 adds a unique grant per binding and verifies incident membership
+against that grant at commit and on each identity read. Upgrade tests exercise
+both an intact 005 database and a mismatched one. The latter fails closed without
+changing or deleting the prior records. No migration checksum was rewritten.
+Four malformed issuer strings and a signed JSON number overflowing to infinity
+were also accepted. The verifier now rejects ambiguous authorities, whitespace
+and nonfinite decoded numbers, including nested claims. The regression suite
+covers all seven cases plus uncommitted scope and both upgrade paths.
+
 Fresh free pip-audit 2.9.0 of the frozen applicable dev/live graph: **63 packages,
 0 known vulnerabilities**, no suppression. Fully pinned transitive packages were
 exported and audited with --disable-pip/--no-deps and a writable local cache.
@@ -108,14 +119,14 @@ Controlled provider events are still labeled, not Gemini recognition evidence.
 
 Wheel/source archives built. The base-only installed development wheel was run
 from `/tmp` using Python `-I`, with optional Google SDK absent. Offline optimization,
-voice demo/status and enterprise-status worked; status stayed BLOCKED. All five
+voice demo/status and enterprise-status worked; status stayed BLOCKED. All six
 SQL migrations and packaged resources were present. A real installed-wheel Uvicorn
 server against a unique PostgreSQL schema returned healthy/ready phase 5, orders,
 voice and capabilities with phase_5_complete=false/hosted_enabled=false. Six tested
 HTTP business-write paths returned 404/405. Orders/stock/consents stayed unchanged,
 the server stopped and its owned smoke schema was removed.
 
-The [actual local demo](data/phase5-enterprise-demo.json) completed in **1.6546s**
+The [actual local demo](data/phase5-enterprise-demo.json) completed in **1.3207s**
 (one run, local elapsed time only). It exercised all five backend tools and actual
 ADK Runner dispatch consuming two real SDK tool responses, with cleanup complete.
 It verified revoked binding, wrong incident, injected role and forbidden mutation

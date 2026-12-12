@@ -1,5 +1,5 @@
 {
-  "audio_frames": 28,
+  "audio_frames": 29,
   "browser": "Chromium",
   "provider": "controlled routed events, no external inference",
   "status": "passed",
@@ -21,5 +21,5 @@
     "375px mobile viewport has no horizontal overflow",
     "Actual backend A\u2192B browser continuation preserves confirmed overlay and independently solved 60% fill"
   ],
-  "verification_date": "2026-12-11"
+  "verification_date": "2026-12-12"
 }

@@ -106,6 +106,12 @@ is stored as a hash; no identity token or email is persisted. Binding identity a
 scope are immutable under ordinary DML; revocation is permanent, with no silent
 remapping/reactivation. Database administrators remain trusted and can bypass guards.
 
+Use the normal migration command above for databases created during development.
+Readiness requires migration 006. It preserves existing grants and rejects
+incident rows outside the original audited allowlist. If an upgrade stops,
+review the affected bindings and audit history before proceeding. Do not edit
+prior migration checksums or silently authorize new incidents.
+
 For a synthetic local token and trusted public-key configuration outside Git:
 
 ```bash
