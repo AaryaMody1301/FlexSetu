@@ -92,7 +92,7 @@ def test_forged_signature_unknown_key_and_algorithm_are_rejected(identity_materi
             verifier.verify(token)
 
 
-@pytest.mark.parametrize("raw_kind", ["duplicate_header", "duplicate_claim", "nonfinite", "deep", "nondict"])
+@pytest.mark.parametrize("raw_kind", ["duplicate_header", "duplicate_claim", "nonfinite", "overflow", "deep", "nondict"])
 def test_strict_json_claim_envelope(identity_material, raw_kind):
     verifier, _, payload, _, sign_raw = identity_material
     header = '{"alg":"RS256","kid":"synthetic-key"}'
@@ -103,6 +103,8 @@ def test_strict_json_claim_envelope(identity_material, raw_kind):
         body = body[:-1]+',"aud":"flexsetu-offline-agent"}'
     elif raw_kind=="nonfinite":
         body = body[:-1]+',"ignored":NaN}'
+    elif raw_kind=="overflow":
+        body = body[:-1]+',"ignored":[1e400]}'
     elif raw_kind=="deep":
         body = '['*1500+'0'+']'*1500
     else:
@@ -119,7 +121,9 @@ def test_non_identity_tokens_never_decode(identity_material, token):
 
 
 @pytest.mark.parametrize("issuer", ["http://synthetic.flexsetu.invalid", "https://localhost", "https://127.0.0.1",
-                                    "https://[::1]", "https://user:pass@example.invalid", "https://example.invalid?issuer=x"])
+                                    "https://[::1]", "https://user:pass@example.invalid", "https://example.invalid?issuer=x",
+                                    "https://@example.invalid", "https://example.invalid/\npath",
+                                    "https://example.invalid/ two", "https://example.invalid:"])
 def test_issuer_configuration_has_no_local_or_url_indirection(identity_material, issuer):
     with pytest.raises(ValueError):
         PinnedOidcVerifier(issuer,"aud",{"synthetic-key":identity_material[1]})
@@ -252,3 +256,75 @@ def test_concurrent_revocation_has_an_observable_effect_on_next_transaction(boun
         assert resolve_identity(snapshot,token,verifier,"INC-SHORTAGE-001")["binding_id"]==binding
     with db.connect() as fresh,pytest.raises(Conflict):
         resolve_identity(fresh,token,verifier,"INC-SHORTAGE-001")
+
+
+@pytest.mark.postgres
+def test_cannot_expand_an_existing_binding_with_a_new_incident(bound_identity):
+    db, verifier, sign, binding = bound_identity
+    with db.connect() as conn:
+        conn.execute("""INSERT INTO incidents(id,kind,detected_at)
+                        VALUES ('OTHER-INCIDENT','SHORTAGE',clock_timestamp())""")
+        with pytest.raises(psycopg.errors.CheckViolation):
+            conn.execute("INSERT INTO enterprise_binding_incidents VALUES (%s, %s)",
+                         (binding, "OTHER-INCIDENT"))
+        with pytest.raises(Conflict):
+            resolve_identity(conn, sign(), verifier, "OTHER-INCIDENT")
+        assert resolve_identity(conn, sign(), verifier, "INC-SHORTAGE-001")["binding_id"] == binding
+
+
+@pytest.mark.postgres
+def test_second_audit_grant_cannot_rewrite_binding_scope(bound_identity):
+    db, _, _, binding = bound_identity
+    with db.connect() as conn, pytest.raises(psycopg.errors.UniqueViolation):
+        conn.execute("""INSERT INTO audit_events(actor,event_type,subject_type,subject_id,payload)
+            VALUES ('local-administrator','ENTERPRISE_SUBJECT_BOUND','enterprise_binding',%s,
+                    '{"incident_ids":["OTHER-INCIDENT"]}')""", (binding,))
+
+
+@pytest.mark.postgres
+def test_uncommitted_scope_is_not_authority_before_deferred_check(bound_identity):
+    db, verifier, sign, binding = bound_identity
+    with db.connect() as conn, pytest.raises(psycopg.errors.CheckViolation), conn.transaction():
+        conn.execute("""INSERT INTO incidents(id,kind,detected_at)
+                        VALUES ('OTHER-INCIDENT','SHORTAGE',clock_timestamp())""")
+        conn.execute("INSERT INTO enterprise_binding_incidents VALUES (%s, %s)",
+                     (binding, "OTHER-INCIDENT"))
+        with pytest.raises(Conflict):
+            resolve_identity(conn, sign(), verifier, "OTHER-INCIDENT")
+
+
+@pytest.mark.postgres
+@pytest.mark.parametrize("extra_incident", [False, True])
+def test_upgrading_005_checks_original_scope(request, monkeypatch, tmp_path, extra_incident):
+    from flexsetu import database
+    from fastapi.testclient import TestClient
+    from flexsetu.main import create_app
+
+    # Build a real 005 schema and grant before applying the next migration.
+    previous = tmp_path / "migrations"
+    previous.mkdir()
+    for file in database.files("flexsetu").joinpath("migrations").iterdir():
+        if file.name.endswith(".sql") and file.name[:3] <= "005":
+            (previous / file.name).write_bytes(file.read_bytes())
+    with monkeypatch.context() as patch:
+        patch.setattr(database, "files", lambda _: tmp_path)
+        db, verifier, sign, binding = request.getfixturevalue("bound_identity")
+    with TestClient(create_app(db)) as client:
+        assert client.get("/readyz").status_code == 503
+        if extra_incident:
+            with db.connect() as conn:
+                conn.execute("""INSERT INTO incidents(id,kind,detected_at)
+                                VALUES ('OTHER-INCIDENT','SHORTAGE',clock_timestamp())""")
+                conn.execute("INSERT INTO enterprise_binding_incidents VALUES (%s,%s)",
+                             (binding, "OTHER-INCIDENT"))
+            with pytest.raises(psycopg.errors.CheckViolation):
+                db.migrate()
+            assert client.get("/readyz").status_code == 503
+            with db.connect() as conn:
+                assert conn.execute("SELECT count(*) AS n FROM enterprise_binding_incidents").fetchone()["n"] == 2
+        else:
+            assert db.migrate() == ["006_enterprise_scope.sql"]
+            assert db.migrate() == []
+            assert client.get("/readyz").status_code == 200
+            with db.connect() as conn:
+                assert resolve_identity(conn, sign(), verifier, "INC-SHORTAGE-001")["binding_id"] == binding

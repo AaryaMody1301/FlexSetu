@@ -13,6 +13,7 @@ from dataclasses import dataclass, field
 from hashlib import sha256
 import ipaddress
 import json
+import math
 import re
 import secrets
 import time
@@ -37,9 +38,11 @@ def _issuer(value: str) -> str:
         parts = urlsplit(value)
         hostname = parts.hostname
         if (not isinstance(value, str) or not 1 <= len(value) <= 200
-                or parts.scheme != "https" or not hostname or parts.username or parts.password
+                or parts.scheme != "https" or not hostname
+                or parts.netloc not in (hostname, hostname + ":443")
+                or any(not 33 <= ord(c) <= 126 for c in value)
                 or parts.query or parts.fragment or "?" in value or "#" in value
-                or not value.isascii() or hostname != hostname.lower()
+                or "\\" in value
                 or not re.fullmatch(r"[a-z0-9](?:[a-z0-9.-]{0,251}[a-z0-9])?", hostname)
                 or hostname == "localhost" or hostname.endswith(".localhost")
                 or parts.port not in (None, 443) or any(x in parts.path for x in ("..", "//", "%"))):
@@ -72,7 +75,13 @@ def _json_segment(segment: str) -> dict:
     raw = base64.b64decode(segment + "=" * (-len(segment) % 4), altchars=b"-_", validate=True)
     def reject_constant(value):
         raise ValueError
-    result = json.loads(raw, object_pairs_hook=_no_duplicate_keys, parse_constant=reject_constant)
+    def finite_float(value):
+        number = float(value)
+        if not math.isfinite(number):
+            raise ValueError
+        return number
+    result = json.loads(raw, object_pairs_hook=_no_duplicate_keys, parse_constant=reject_constant,
+                        parse_float=finite_float)
     if not isinstance(result, dict) or len(result)>32:
         raise ValueError
     return result
@@ -223,7 +232,8 @@ def resolve_identity(conn, token: str, verifier: PinnedOidcVerifier, incident_id
         FROM enterprise_subject_bindings b JOIN local_principals p ON p.id=b.principal_id
         JOIN enterprise_binding_incidents i ON i.binding_id=b.id
         WHERE b.issuer=%s AND b.audience=%s AND b.subject_hash=%s AND b.active AND p.active
-          AND p.role IN ('planner','manager') AND i.incident_id=%s""",
+          AND p.role IN ('planner','manager') AND i.incident_id=%s
+          AND enterprise_incident_granted(b.id, i.incident_id)""",
         (identity.issuer, identity.audience, sha256(identity.subject.encode("ascii")).hexdigest(), incident_id)).fetchone()
     if row is None or _now_seconds()>=identity.expires_at:
         raise Conflict(_REJECTED)

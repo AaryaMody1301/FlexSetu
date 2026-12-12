@@ -107,7 +107,7 @@ def create_app(database: Database | None = None) -> FastAPI:
         with db.connect() as conn, conn.transaction():
             conn.execute("SET TRANSACTION READ ONLY")
             migration = conn.execute("SELECT name FROM schema_migrations ORDER BY name DESC LIMIT 1").fetchone()
-            if migration is None or migration["name"] != "005_enterprise_identity.sql":
+            if migration is None or migration["name"] != "006_enterprise_scope.sql":
                 raise HTTPException(503, "Database migrations are not current.")
         return {"status": "ready", "database": "postgresql", "phase": 5}
 
