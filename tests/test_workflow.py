@@ -274,3 +274,44 @@ def test_multi_sku_warehouse_commit_preserves_resource_conservation(pg_db, datas
         assert conn.execute("SELECT SUM(reserved) AS n FROM inventory").fetchone()["n"]==75
         assert conn.execute("SELECT SUM(quantity) AS n FROM reservations").fetchone()["n"]==75
         assert conn.execute("SELECT COUNT(*) AS n FROM order_revisions WHERE version=2").fetchone()["n"]==3
+
+
+@pytest.mark.parametrize("case", ["approve", "swap", "revoked", "tampered", "unchecked", "role", "missing", "wrong-plan"])
+def test_manager_review_handoff(recovery, case):
+    from flexsetu.review import export_review, approve_reviewed
+
+    db, tokens, request = recovery
+    phash = propose_recovery(db, tokens["planner"], request)["plan_hash"]
+    if case == "missing":
+        with pytest.raises(Conflict):
+            export_review(db, tokens["manager"], phash)
+        return
+    for oid in ("A", "B", "C"):
+        challenge = prepare_consent(db, tokens[oid], phash, oid, datetime.now(timezone.utc)+timedelta(minutes=5))
+        consent = confirm_consent(db, tokens[oid], challenge["challenge_id"], challenge["terms_hash"], True)
+    before = counts(db)
+    if case == "role":
+        with pytest.raises(Conflict):
+            export_review(db, tokens["planner"], phash)
+        return
+    file = export_review(db, tokens["manager"], phash)
+    assert tokens["manager"] not in str(file) and counts(db) == before
+    assert len(file["packet"]["orders"]) == 3
+    if case != "unchecked":
+        file["reviewed"] = True
+    token = tokens["manager"]
+    if case == "approve":
+        result = approve_reviewed(db, token, file, phash)
+        assert result["state"] == "APPROVED" and result["plan_hash"] == phash
+        assert approve_reviewed(db, token, file, phash) == result
+        assert counts(db)["reservations"] == 0
+        return
+    if case == "swap":
+        token = provision_principal(db, "second", "manager")
+    elif case == "revoked":
+        revoke_consent(db, tokens["C"], consent["id"])
+    elif case == "tampered":
+        file["packet"]["orders"][0]["terms"]["deliveries"][0]["quantity"] += 1
+    with pytest.raises(Conflict):
+        approve_reviewed(db, token, file, "0" * 64 if case == "wrong-plan" else phash)
+    assert inspect_recovery(db, tokens["manager"], phash)["run"]["state"] == "AWAITING_APPROVAL"

@@ -3,6 +3,27 @@
 **Voice-driven, consent-aware supply chain recovery.**  
 Build with Google Gemini · PS 02: Voice-Driven Agentic Workflow Automation
 
+## Phase 6 · Recovery workspace · v0.6.0
+
+Compare simulated deliveries, change shortage assumptions, inspect the event
+timeline and try the customer view. Review stored proposals locally and keep
+approval in the authenticated CLI. The app uses synthetic data and stays on
+loopback. Enterprise hosting is disabled.
+
+![FlexSetu manager workspace with modeled arrivals for A, B and C](docs/data/phase6-workspace.png)
+
+From the checkout with Node.js 22+, npm and uv, using the default offline mode
+
+```bash
+npm --prefix frontend ci --ignore-scripts
+npm --prefix frontend run build
+uv run --frozen --extra dev python -m uvicorn flexsetu.main:app --host 127.0.0.1 --port 8765 --ws-max-size 16384 --ws-max-queue 16
+```
+
+Open [FlexSetu](http://127.0.0.1:8765/). See the [walkthrough and manager review](docs/phase-6.md)
+and [test evidence](docs/phase-6-verification.md). Build frontend assets before
+packaging a wheel. Earlier milestones and their limitations follow.
+
 ## Phase 5 preparation — v0.5.0.dev1, hosted integration blocked
 
 The operator confirmed no sponsored Gemini Enterprise access. **Phase 5 is not
@@ -125,12 +146,12 @@ authorize split delivery or revise commitments.
 ## Install
 
 Use Python 3.12 (verified here); the package supports Python 3.11–3.13. Clone the
-repository and check out Phase 5 preparation (Phases 1–4 are merged into main):
+repository and check out Phase 6 (the Phase 5 preparation PR is merged into main):
 
 ```bash
 git clone https://github.com/AaryaMody1301/FlexSetu.git
 cd FlexSetu
-git checkout phase-5-enterprise-integration-preparation
+git checkout phase-6-recovery-workspace
 python -m pip install uv==0.13.9
 uv sync --frozen --extra dev
 ```

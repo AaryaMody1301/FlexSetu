@@ -16,11 +16,13 @@ def add_commands(commands):
     provision.add_argument("--token-file", type=Path, required=True)
     revoke = commands.add_parser("workflow-principal-revoke", help="Trusted local administrator credential revocation.")
     revoke.add_argument("principal_id")
-    for name in ("propose", "consent-prepare", "consent-confirm", "consent-revoke", "approve", "commit"):
+    for name in ("propose", "consent-prepare", "consent-confirm", "consent-revoke", "approve", "approve-reviewed", "commit"):
         p = commands.add_parser("workflow-"+name, help="Authenticated local operation from strict JSON; no model authority.")
         p.add_argument("path", type=Path)
+        if name == "approve-reviewed":
+            p.add_argument("--plan-hash", required=True, help="Expected plan hash from trusted workflow output.")
         p.add_argument("--credential-file", type=Path, required=True)
-    for name in ("inspect", "monitor", "replan", "reconcile"):
+    for name in ("inspect", "review", "monitor", "replan", "reconcile"):
         p = commands.add_parser("workflow-"+name, help="Inspect/revalidate one exact local workflow reference.")
         p.add_argument("reference")
         p.add_argument("--credential-file", type=Path, required=True)
@@ -102,6 +104,9 @@ def execute(args):
         return dispatch_one(db, token, SimulatedERP(db, (args.simulate,)))
     if args.command=="workflow-reconcile":
         return reconcile_one(db, token, args.reference)
+    if args.command=="workflow-review":
+        from flexsetu.review import export_review
+        return export_review(db, token, args.reference)
     references = {"workflow-inspect": workflow.inspect_recovery,
                   "workflow-monitor": workflow.monitor_recovery, "workflow-replan": workflow.replan_recovery}
     if args.command in references:
@@ -109,6 +114,9 @@ def execute(args):
     data = _read(args.path)
     if args.command=="workflow-propose":
         return workflow.propose_recovery(db, token, data)
+    if args.command=="workflow-approve-reviewed":
+        from flexsetu.review import approve_reviewed
+        return approve_reviewed(db, token, data, args.plan_hash)
     if args.command=="workflow-approve":
         return workflow.approve_recovery(db, token, data)
     if args.command=="workflow-commit":

@@ -20,3 +20,5 @@ credentials*.json
 service-account*.json
 recordings/
 artifacts/
+
+src/flexsetu/workspace_web/

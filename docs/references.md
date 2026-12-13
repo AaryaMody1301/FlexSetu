@@ -85,3 +85,11 @@ OIDC identity by FlexSetu. Current docs mention additional hosted SDK/auth-provi
 requirements; these are not installed or claimed functional here. No cloud SDK,
 Enterprise connector, Model Armor API or hosting resource was enabled. Local
 preparation reuses the existing compatible optional SDKs and free tools.
+
+## Phase 6 browser stack
+
+- [React](https://react.dev/) and [TypeScript](https://www.typescriptlang.org/)
+- [esbuild](https://esbuild.github.io/) and [npm ci](https://docs.npmjs.com/cli/commands/npm-ci/)
+- [Lucide icons](https://lucide.dev/) and [Inter](https://rsms.me/inter/)
+- [Playwright](https://playwright.dev/) and [axe-core](https://github.com/dequelabs/axe-core)
+- [Python HMAC](https://docs.python.org/3/library/hmac.html)

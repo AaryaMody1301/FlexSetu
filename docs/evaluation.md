@@ -67,3 +67,11 @@ units separately, before/after business/audit conservation, revoked/scope/mutati
 rejections, SDK cleanup and blocked readiness. Its generated key is not Google or
 Enterprise identity evidence, its scripted model is not Gemini quality, and its
 elapsed time is not cloud latency. Original Phase 2/3/4 evidence is preserved.
+
+## Phase 6 · Browser checks
+
+Compare two validated plans with the same explicit synthetic minimums and
+identical inbound realization. Report both original on-time fill and minimums
+met. Test cancellation, delay, full stock and no supply, expiry, customer changes,
+keyboard focus and the database state before and after CLI approval. See
+[Phase 6 verification](phase-6-verification.md) for results and limitations.
