@@ -276,7 +276,7 @@ def test_multi_sku_warehouse_commit_preserves_resource_conservation(pg_db, datas
         assert conn.execute("SELECT COUNT(*) AS n FROM order_revisions WHERE version=2").fetchone()["n"]==3
 
 
-@pytest.mark.parametrize("case", ["approve", "swap", "revoked", "tampered", "unchecked", "role", "missing"])
+@pytest.mark.parametrize("case", ["approve", "swap", "revoked", "tampered", "unchecked", "role", "missing", "wrong-plan"])
 def test_manager_review_handoff(recovery, case):
     from flexsetu.review import export_review, approve_reviewed
 
@@ -301,9 +301,9 @@ def test_manager_review_handoff(recovery, case):
         file["reviewed"] = True
     token = tokens["manager"]
     if case == "approve":
-        result = approve_reviewed(db, token, file)
+        result = approve_reviewed(db, token, file, phash)
         assert result["state"] == "APPROVED" and result["plan_hash"] == phash
-        assert approve_reviewed(db, token, file) == result
+        assert approve_reviewed(db, token, file, phash) == result
         assert counts(db)["reservations"] == 0
         return
     if case == "swap":
@@ -313,5 +313,5 @@ def test_manager_review_handoff(recovery, case):
     elif case == "tampered":
         file["packet"]["orders"][0]["terms"]["deliveries"][0]["quantity"] += 1
     with pytest.raises(Conflict):
-        approve_reviewed(db, token, file)
+        approve_reviewed(db, token, file, "0" * 64 if case == "wrong-plan" else phash)
     assert inspect_recovery(db, tokens["manager"], phash)["run"]["state"] == "AWAITING_APPROVAL"

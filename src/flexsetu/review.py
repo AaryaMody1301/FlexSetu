@@ -47,10 +47,11 @@ def export_review(db, token, plan_hash):
         return result
 
 
-def approve_reviewed(db, token, data):
+def approve_reviewed(db, token, data, expected_hash):
     """The authenticated CLI invocation is the decision. The browser cannot approve."""
     if (not isinstance(data, dict) or set(data) != {"packet", "seal", "reviewed"}
             or data["reviewed"] is not True or not isinstance(data["packet"], dict)
+            or data["packet"].get("plan_hash") != expected_hash
             or not isinstance(data["seal"], str) or not data["seal"].isascii()
             or not hmac.compare_digest(data["seal"], _seal(token, data["packet"]))):
         raise Conflict("Invalid or modified manager review file.")

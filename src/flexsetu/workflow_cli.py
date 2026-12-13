@@ -19,6 +19,8 @@ def add_commands(commands):
     for name in ("propose", "consent-prepare", "consent-confirm", "consent-revoke", "approve", "approve-reviewed", "commit"):
         p = commands.add_parser("workflow-"+name, help="Authenticated local operation from strict JSON; no model authority.")
         p.add_argument("path", type=Path)
+        if name == "approve-reviewed":
+            p.add_argument("--plan-hash", required=True, help="Expected plan hash from trusted workflow output.")
         p.add_argument("--credential-file", type=Path, required=True)
     for name in ("inspect", "review", "monitor", "replan", "reconcile"):
         p = commands.add_parser("workflow-"+name, help="Inspect/revalidate one exact local workflow reference.")
@@ -114,7 +116,7 @@ def execute(args):
         return workflow.propose_recovery(db, token, data)
     if args.command=="workflow-approve-reviewed":
         from flexsetu.review import approve_reviewed
-        return approve_reviewed(db, token, data)
+        return approve_reviewed(db, token, data, args.plan_hash)
     if args.command=="workflow-approve":
         return workflow.approve_recovery(db, token, data)
     if args.command=="workflow-commit":
