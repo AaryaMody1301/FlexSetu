@@ -142,3 +142,15 @@ verified with controlled responses, bounded session state and cleanup. No actual
 inference or Enterprise connection is implied. RegistrationTarget validates public
 resource syntax only; output artifacts always have execution_enabled=false and
 resource_access_verified=false. No registration/deployment operation exists.
+
+## Phase 6 · Review handoff
+
+The CLI exports a JSON object with packet and seal. The flexsetu-review-v1 packet
+contains the immutable workflow plan hash, exact terms and consent ID per order,
+earliest consent/plan/dispatch deadline and random idempotency key. The browser
+returns the same object with reviewed=true. This flag only records intent to
+submit for review. The CLI requires the expected hash from a separate input, the
+same manager credential, a matching HMAC-SHA256 seal over the canonical packet
+and the existing Phase 4 approval checks. The CLI invocation expresses approval.
+Review files are neither credentials nor executable plans. There is no HTTP
+upload or approval operation. Customer demo preferences remain hypothetical.

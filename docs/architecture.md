@@ -115,3 +115,13 @@ request-bound capability rejects serialization; the local Agent is not an AdkApp
 or cloud deployment artifact. No new runtime dependency, service, network backend
 or hosting configuration was added. A real hosted factory, trusted ingress and
 private backend transport remain future sponsored work; see phase-5.md.
+
+## Phase 6 · Single-process workspace
+
+FastAPI serves a fixed allowlist of compiled React, CSS, font and license assets
+from the wheel. The TypeScript client reads the synthetic demo, submits paired
+calculations and simulations, checks validation and shared fingerprints, then
+publishes both results together. Hash navigation keeps the scenario in memory.
+Voice is a separate navigation with explicit start. The file review component
+never sends file data to FastAPI. The authenticated local CLI bridges between
+PostgreSQL and the review file. See [Phase 6](phase-6.md).

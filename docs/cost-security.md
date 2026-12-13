@@ -129,3 +129,19 @@ hosted private connectivity and Model Armor integration remain unimplemented.
 Ordinary DB-owner SQL can bypass guards. Review and exact local verification are
 recorded in phase-5-verification.md; hosted gaps remain visible rather than mocked
 as successful integration.
+
+## Phase 6 · Local review
+
+Workspace assets and fonts are local. A same-origin CSP disables embedding,
+external connections and form submission. Only the original voice page can
+request microphone access. Scenario switches convey no authority. Browser
+state and trust are limited to a synthetic demonstration on loopback.
+
+The authenticated export reads and locks the plan and inputs without writing.
+The file contains synthetic business terms and identifiers in plaintext and a
+manager-specific integrity seal. Use a private location outside Git and delete
+both copies after review. The browser cannot authenticate an imported file.
+The CLI rejects altered contents, wrong plan hash and mismatched manager, and
+revalidates current authority on approval. The reviewed flag alone is forgeable
+and grants nothing. Direct authenticated Phase 4 operations remain available.
+No paid services, external inference or Enterprise activation. Additional cost ₹0.
