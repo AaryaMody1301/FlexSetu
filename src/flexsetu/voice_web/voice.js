@@ -386,3 +386,9 @@ async function initialize() {
 }
 
 initialize();
+
+// A workspace link only selects a synthetic participant. Start remains explicit.
+const participant = new URLSearchParams(location.search).get("customer");
+if ([...$("customer").options].some(option => option.value === participant)) {
+  $("customer").value = participant;
+}

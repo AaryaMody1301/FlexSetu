@@ -2,3 +2,5 @@ include uv.lock compose.yaml .env.example AGENTS.md
 recursive-include docs *.md *.json *.csv
 recursive-include fixtures *.json
 recursive-include tests *.py *.mjs *.md
+
+include frontend/*.tsx frontend/*.ts frontend/*.mjs frontend/*.py frontend/*.html frontend/*.css frontend/*.json

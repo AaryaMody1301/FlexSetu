@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "flexsetu"
-version = "0.5.0.dev1"
+version = "0.6.0"
 description = "Consent-aware voice-driven supply chain recovery"
 readme = "README.md"
 requires-python = ">=3.11,<3.14"
@@ -32,7 +32,7 @@ live = [
 where = ["src"]
 
 [tool.setuptools.package-data]
-flexsetu = ["migrations/*.sql", "fixtures/*.json", "data/*.json", "voice_web/*"]
+flexsetu = ["migrations/*.sql", "fixtures/*.json", "data/*.json", "voice_web/*", "workspace_web/*"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

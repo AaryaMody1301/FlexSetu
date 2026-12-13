@@ -13,6 +13,7 @@ from flexsetu.config import VoiceSettings, validate_mode
 from flexsetu.database import Database
 from flexsetu.planning_api import CalculationBodyLimit, router
 from flexsetu.voice_api import SessionStore, router as voice_router
+from flexsetu import workspace
 
 Limit = Annotated[int, Query(ge=1, le=100)]
 Offset = Annotated[int, Query(ge=0, le=10000)]
@@ -49,6 +50,7 @@ def create_app(database: Database | None = None) -> FastAPI:
     app.add_middleware(CalculationBodyLimit)
     app.include_router(router(require_database))
     app.include_router(voice_router())
+    app.include_router(workspace.router)
 
     @app.exception_handler(RequestValidationError)
     async def invalid_request(request: Request, exc: RequestValidationError):
@@ -61,12 +63,12 @@ def create_app(database: Database | None = None) -> FastAPI:
 
     @app.get("/healthz")
     def health() -> dict[str, str]:
-        return {"status": "ok", "service": "flexsetu", "phase": "5", "mode": app.state.mode}
+        return {"status": "ok", "service": "flexsetu", "phase": "6", "mode": app.state.mode}
 
     @app.get("/v1/capabilities")
     def capabilities() -> dict:
         return {
-            "phase": 5,
+            "phase": 6,
             "mode": app.state.mode,
             "database_configured": app.state.database is not None,
             "data_foundation_implemented": True,
@@ -94,6 +96,9 @@ def create_app(database: Database | None = None) -> FastAPI:
             "enterprise_hosted_integration_enabled": False,
             "enterprise_hosted_identity_verified": False,
             "phase_5_complete": False,
+            "workspace_installed": workspace.installed(),
+            "manager_review_file_handoff": True,
+            "browser_approval_enabled": False,
             "phase_5_status": "BLOCKED_SPONSORED_ACCESS",
         }
 
@@ -109,7 +114,7 @@ def create_app(database: Database | None = None) -> FastAPI:
             migration = conn.execute("SELECT name FROM schema_migrations ORDER BY name DESC LIMIT 1").fetchone()
             if migration is None or migration["name"] != "006_enterprise_scope.sql":
                 raise HTTPException(503, "Database migrations are not current.")
-        return {"status": "ready", "database": "postgresql", "phase": 5}
+        return {"status": "ready", "database": "postgresql", "phase": 6}
 
     @app.get("/v1/incidents")
     def incidents(db: DB, limit: Limit = 50, offset: Offset = 0) -> dict:

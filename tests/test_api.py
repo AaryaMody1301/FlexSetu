@@ -10,9 +10,9 @@ def test_health_and_capabilities(monkeypatch):
     with TestClient(create_app()) as client:
         response = client.get("/healthz")
         assert response.status_code == 200
-        assert response.json() == {"status": "ok", "service": "flexsetu", "phase": "5", "mode": "offline"}
+        assert response.json() == {"status": "ok", "service": "flexsetu", "phase": "6", "mode": "offline"}
         data = client.get("/v1/capabilities").json()
-        assert data["phase"] == 5
+        assert data["phase"] == 6
         assert data["data_foundation_implemented"] is True
         assert data["database_configured"] is False
         assert data["external_provider_calls_enabled"] is False
@@ -34,3 +34,31 @@ def test_external_mode_prevents_startup(monkeypatch):
     with pytest.raises(RuntimeError, match="offline mode only"):
         with TestClient(create_app()):
             pytest.fail("External mode must not start")
+
+
+def test_workspace_fail_closed_when_unbuilt(tmp_path, monkeypatch):
+    from flexsetu import workspace
+    monkeypatch.setattr(workspace, "_assets", tmp_path)
+    with TestClient(create_app()) as client:
+        assert client.get("/").status_code == 503
+        assert not client.get("/v1/capabilities").json()["workspace_installed"]
+        assert client.get("/voice").status_code == 200
+
+
+def test_workspace_static_allowlist_and_no_authority(tmp_path, monkeypatch):
+    from flexsetu import workspace
+    monkeypatch.setattr(workspace, "_assets", tmp_path)
+    for name in (*workspace._types, "hidden.txt"):
+        (tmp_path / name).write_text(name)
+    with TestClient(create_app()) as client:
+        page = client.get("/")
+        assert page.status_code == 200 and page.text == "index.html"
+        assert "frame-ancestors 'none'" in page.headers["Content-Security-Policy"]
+        assert "microphone=()" in page.headers["Permissions-Policy"]
+        assert client.get("/workspace/hidden.txt").status_code == 404
+        assert client.get("/workspace/workspace.js").headers["X-Content-Type-Options"] == "nosniff"
+        caps = client.get("/v1/capabilities").json()
+        assert caps["workspace_installed"] and caps["manager_review_file_handoff"]
+        assert not caps["browser_approval_enabled"] and not caps["phase_5_complete"]
+        for path in ("/", "/workspace/approval", "/v1/approvals", "/v1/consents", "/v1/workflow/commit"):
+            assert client.post(path, json={"reviewed":True}).status_code in (404,405)
