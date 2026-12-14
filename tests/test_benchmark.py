@@ -137,3 +137,23 @@ def test_demo_refuses_contradictory_source_fixtures(tmp_path):
     (tmp_path/"shortage_001.json").write_text(json.dumps(data))
     with pytest.raises(ValueError,match="disagree"):
         demo_bundle(tmp_path)
+
+
+def test_post_plan_requirements_change_scoring_only_in_event_order():
+    from flexsetu.simulation import SimulationConfig, RequirementChange
+    bundle = demo_bundle()
+    # FCFS delivers zero C units at bucket zero and all 30 at bucket one.
+    changes = tuple(RequirementChange(order_id="C", at_bucket=i,
+                    preference=Preference(minimum=30, min_bucket=i, max_delay=1))
+                    for i in (1, 0))
+    def run(config):
+        return compare(bundle.scenario, bundle.truth, budget=0, simulation_config=config)
+    before = run(SimulationConfig())
+    after = run(SimulationConfig(requirement_changes=changes))
+    for a, b in zip(before["rows"], after["rows"], strict=True):
+        assert a["plan_input_hash"] == b["plan_input_hash"]
+        assert a["allocations"] == b["allocations"]
+    assert before["rows"][0]["evaluation"]["weighted_unmet_minimum"] == 30
+    assert after["rows"][0]["evaluation"]["weighted_unmet_minimum"] == 0
+    assert after["rows"][0]["outcome"] == "RECOVERED"
+    assert bundle.truth["C"].min_bucket == 0

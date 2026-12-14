@@ -571,7 +571,9 @@ def parse_offline_text(text: str, conversation: Conversation) -> CandidateAnswer
         return result(complete=False,ambiguous=True)
     if re.search(r"\b(if|unless|agar|provided|maybe|perhaps|or)\b|यदि|अगर|જો |जर ",value):
         return result(complete=False,conditional=True)
-    if re.search(r"-\s*\d|\d\.\d|\bnegative\b",value):
+    if any(ch.isnumeric() and not ch.isdecimal() for ch in value):
+        return result(complete=False,ambiguous=True)
+    if re.search(r"[-−–—]\s*\d|\d\.\d|\bnegative\b",value):
         return result(complete=False,ambiguous=True)
     if c.question.kind=="minimum" and re.search(r"substitut|another product|alternative|warehouse|instead|replace",value):
         return result(complete=False,ambiguous=True)
@@ -604,7 +606,10 @@ def parse_offline_text(text: str, conversation: Conversation) -> CandidateAnswer
     i=0
     while i<len(tokens):
         token=tokens[i]
-        if token.isdigit(): numbers.append(int(token))
+        if token.isdecimal():
+            if len(token)>6 or int(token)>100_000:
+                return result(complete=False,ambiguous=True)
+            numbers.append(int(token))
         elif token in _NUMBER_WORDS:
             number=_NUMBER_WORDS[token]
             if number>=20 and number%10==0 and i+1<len(tokens) and 0<_NUMBER_WORDS.get(tokens[i+1],0)<10:
@@ -613,13 +618,17 @@ def parse_offline_text(text: str, conversation: Conversation) -> CandidateAnswer
         i+=1
     if c.question.kind=="delay":
         return result(value=numbers[0]) if len(numbers)==1 and ("bucket" in value or "day" in value) else result(complete=False,ambiguous=True)
+    today=re.search(r"\b(today|aaj|aaje)\b|आज|આજે",value)
+    tomorrow=re.search(r"\b(tomorrow|kal|kale|udya)\b|कल|કાલે|उद्या",value)
+    # Only today-first phrases are supported. Do not transpose a reversed
+    # split or treat a correction about tomorrow as an immediate quantity.
+    if tomorrow and (not today or tomorrow.start()<today.start()):
+        return result(complete=False,ambiguous=True)
     correction=bool(re.search(r"\b(nahi|not)\b|नहीं|નહીં",value))
     if correction:
-        if "not" in tokens and not value.startswith("not "):
+        if tomorrow or ("not" in tokens and not value.startswith("not ")):
             return result(complete=False,ambiguous=True)
         return result(value=numbers[-1]) if len(numbers)==2 else result(complete=False,ambiguous=True)
-    today=bool(re.search(r"\b(today|aaj|aaje)\b|आज|આજે",value))
-    tomorrow=bool(re.search(r"\b(tomorrow|kal|kale)\b|कल|કાલે|उद्या",value))
     if not today or not numbers or len(numbers)>2:
         return result(complete=False,ambiguous=True)
     if len(numbers)==2 and (not tomorrow or sum(numbers)!=c.order.remaining):

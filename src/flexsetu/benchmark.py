@@ -83,13 +83,18 @@ def compare(scenario: Scenario, truth: dict[str, Preference], questions: tuple =
         plans[strategy] = plan
         policy_seconds[strategy] = perf_counter()-started
 
+    # Realized changes supersede the evaluation labels in event order. Keep
+    # the initial truth (including the oracle's inputs) separate from scoring.
+    final_truth = dict(truth)
+    for change in sorted(config.requirement_changes, key=lambda item: item.at_bucket):
+        final_truth[change.order_id] = change.preference
     rows = []
     recorded_hash = scenario.fingerprint
     for strategy, plan in plans.items():
         has_solution = plan.validation.valid and plan.solver.status in ("OPTIMAL","FEASIBLE")
         simulation = simulate(plan, config) if has_solution else None
         deliveries = simulation.deliveries if simulation else ()
-        metrics = _plain(evaluate_metrics(plan.scenario, deliveries, truth))
+        metrics = _plain(evaluate_metrics(plan.scenario, deliveries, final_truth))
         contact_count = len(contacts.get(strategy, ()))
         row = {
             "scenario_id": scenario.id, "seed": seed, "strategy": strategy,
