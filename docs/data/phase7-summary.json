@@ -1,0 +1,1738 @@
+{
+  "attempted_pairs": 140,
+  "benchmark": {
+    "flexsetu_vs": {
+      "fcfs": {
+        "better": 71,
+        "mean_reduction": 14.25,
+        "nonzero_pairs": 120,
+        "relative_reduction": 0.28422852258156434,
+        "ties": 67,
+        "worse": 2,
+        "zero_baseline_total_reduction": 0,
+        "zero_pairs": 20
+      },
+      "oracle_idealized": {
+        "better": 0,
+        "mean_reduction": -1.7714285714285714,
+        "nonzero_pairs": 104,
+        "relative_reduction": -0.04103852596314908,
+        "ties": 119,
+        "worse": 21,
+        "zero_baseline_total_reduction": -52,
+        "zero_pairs": 36
+      },
+      "priority": {
+        "better": 47,
+        "mean_reduction": 4.6571428571428575,
+        "nonzero_pairs": 125,
+        "relative_reduction": 0.11698379140239605,
+        "ties": 90,
+        "worse": 3,
+        "zero_baseline_total_reduction": -12,
+        "zero_pairs": 15
+      },
+      "priority_targeting": {
+        "better": 7,
+        "mean_reduction": -1.0571428571428572,
+        "nonzero_pairs": 109,
+        "relative_reduction": -0.01989335520918786,
+        "ties": 115,
+        "worse": 18,
+        "zero_baseline_total_reduction": -51,
+        "zero_pairs": 31
+      },
+      "random_targeting": {
+        "better": 18,
+        "mean_reduction": 0.7785714285714286,
+        "nonzero_pairs": 118,
+        "relative_reduction": 0.022793687901811806,
+        "ties": 115,
+        "worse": 7,
+        "zero_baseline_total_reduction": -8,
+        "zero_pairs": 22
+      },
+      "recorded_optimizer": {
+        "better": 48,
+        "mean_reduction": 4.992857142857143,
+        "nonzero_pairs": 127,
+        "relative_reduction": 0.12213873842390355,
+        "ties": 92,
+        "worse": 0,
+        "zero_baseline_total_reduction": 0,
+        "zero_pairs": 13
+      }
+    },
+    "instances": 140,
+    "mean_reduction_by_family": {
+      "full_inventory": 0,
+      "insufficient_replenishment": 8.9,
+      "lead_time": 0,
+      "multiple_resources": 0,
+      "no_flexibility_benefit": 0,
+      "partial_shortage": 5.2,
+      "protected_stock": 11.3,
+      "refusal": 11.6,
+      "requirement_change": 2.6,
+      "supplier_cancellation": 8.8,
+      "supplier_delay": 4.2,
+      "transport_limit": 4.1,
+      "uncertain_supply": 13.2,
+      "zero_inventory": 0
+    },
+    "mean_reduction_interval_95": [
+      3.6,
+      6.55
+    ],
+    "paired_decision_sha256": "25e3251344f74bc8684742ac00c2c562be837d0959ab40685625f60ce5c1b05a",
+    "strategies": {
+      "fcfs": {
+        "instances": 140,
+        "invalid_plans": 0,
+        "latency_seconds": {
+          "policy_seconds": {
+            "median": 0.00046432700037257746,
+            "p95": 0.0007480760004909826
+          },
+          "simulation_seconds": {
+            "median": 0.0006523844999719586,
+            "p95": 0.0010362419998273253
+          },
+          "solver_seconds": {
+            "median": 0.00017882949987324537,
+            "p95": 0.0003155960002914071
+          }
+        },
+        "metrics": {
+          "average_delivery_delay_minutes": {
+            "max": 2510.769230769231,
+            "mean": 664.1568111965842,
+            "min": 0.0,
+            "n": 140,
+            "stdev": 629.7055104864897
+          },
+          "constraint_violations": {
+            "max": 0,
+            "mean": 0,
+            "min": 0,
+            "n": 140,
+            "stdev": 0.0
+          },
+          "contact_cost": {
+            "max": 0,
+            "mean": 0,
+            "min": 0,
+            "n": 140,
+            "stdev": 0.0
+          },
+          "contacts": {
+            "max": 0,
+            "mean": 0,
+            "min": 0,
+            "n": 140,
+            "stdev": 0.0
+          },
+          "customer_count": {
+            "max": 3,
+            "mean": 3,
+            "min": 3,
+            "n": 140,
+            "stdev": 0.0
+          },
+          "customer_minima_satisfied": {
+            "max": 3,
+            "mean": 1.3642857142857143,
+            "min": 0,
+            "n": 140,
+            "stdev": 0.9427218517653647
+          },
+          "historical_on_time_unknown_units": {
+            "max": 0,
+            "mean": 0,
+            "min": 0,
+            "n": 140,
+            "stdev": 0.0
+          },
+          "hypothetical_revised_on_time_unit_fill": {
+            "max": 1.0,
+            "mean": 0.596151859944624,
+            "min": 0.0,
+            "n": 140,
+            "stdev": 0.2747245876528363
+          },
+          "hypothetical_revised_on_time_units": {
+            "max": 112,
+            "mean": 45.292857142857144,
+            "min": 0,
+            "n": 140,
+            "stdev": 24.08837788186643
+          },
+          "ordered_units": {
+            "max": 114,
+            "mean": 75.36428571428571,
+            "min": 37,
+            "n": 140,
+            "stdev": 17.428716334292222
+          },
+          "original_on_time_unit_fill": {
+            "max": 1.0,
+            "mean": 0.4538583342309035,
+            "min": 0.0,
+            "n": 140,
+            "stdev": 0.269895795581486
+          },
+          "original_on_time_units": {
+            "max": 112,
+            "mean": 34.607142857142854,
+            "min": 0,
+            "n": 140,
+            "stdev": 22.859726416489213
+          },
+          "policy_seconds": {
+            "max": 0.0009494340001765522,
+            "mean": 0.0004998689571428778,
+            "min": 0.0003265630002715625,
+            "n": 140,
+            "stdev": 0.00012624781457557763
+          },
+          "recovery_cost": {
+            "max": 122,
+            "mean": 66.01428571428572,
+            "min": 14,
+            "n": 140,
+            "stdev": 26.46560725445269
+          },
+          "relative_reduction_vs_fcfs": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 120,
+            "stdev": 0.0
+          },
+          "relative_reduction_vs_recorded": {
+            "max": 1.0,
+            "mean": -0.47268005781618305,
+            "min": -12.2,
+            "n": 127,
+            "stdev": 1.5022839424706464
+          },
+          "remaining_unfulfilled_demand": {
+            "max": 64,
+            "mean": 16.15,
+            "min": 0,
+            "n": 140,
+            "stdev": 19.05290566516599
+          },
+          "simulation_seconds": {
+            "max": 0.0015022819998193881,
+            "mean": 0.0007025910000525722,
+            "min": 0.0004929489996357006,
+            "n": 140,
+            "stdev": 0.0001709126380384672
+          },
+          "solver_seconds": {
+            "max": 0.0006503419999717153,
+            "mean": 0.00019981218568188654,
+            "min": 0.00011865499982377514,
+            "n": 140,
+            "stdev": 6.664526007755088e-05
+          },
+          "split_shipments": {
+            "max": 3,
+            "mean": 0.8642857142857143,
+            "min": 0,
+            "n": 140,
+            "stdev": 0.8881016213226492
+          },
+          "weighted_unmet_minimum": {
+            "max": 207,
+            "mean": 50.135714285714286,
+            "min": 0,
+            "n": 140,
+            "stdev": 47.29726822589919
+          },
+          "weighted_unmet_reduction_vs_fcfs": {
+            "max": 0,
+            "mean": 0,
+            "min": 0,
+            "n": 140,
+            "stdev": 0.0
+          },
+          "weighted_unmet_reduction_vs_recorded": {
+            "max": 33,
+            "mean": -9.257142857142858,
+            "min": -85,
+            "n": 140,
+            "stdev": 20.61115212298271
+          }
+        },
+        "minimum_by_priority": {
+          "1": {
+            "met": 72,
+            "total": 148
+          },
+          "2": {
+            "met": 61,
+            "total": 128
+          },
+          "3": {
+            "met": 58,
+            "total": 144
+          }
+        },
+        "outcomes": {
+          "ESCALATED": 123,
+          "RECOVERED": 17
+        },
+        "solver_statuses": {
+          "FEASIBLE": 140
+        },
+        "vs_recorded": {
+          "better": 22,
+          "mean_reduction": -9.257142857142858,
+          "nonzero_pairs": 127,
+          "relative_reduction": -0.22645465664861086,
+          "ties": 68,
+          "worse": 50,
+          "zero_baseline_total_reduction": 0,
+          "zero_pairs": 13
+        }
+      },
+      "flexsetu": {
+        "attempts": 252,
+        "instances": 140,
+        "invalid_plans": 0,
+        "latency_seconds": {
+          "policy_seconds": {
+            "median": 0.15261111849986264,
+            "p95": 0.2426557580001827
+          },
+          "simulation_seconds": {
+            "median": 0.0005132334995323617,
+            "p95": 0.0009331499995823833
+          },
+          "solver_seconds": {
+            "median": 0.010199500999988231,
+            "p95": 0.016783954999482376
+          }
+        },
+        "metrics": {
+          "average_delivery_delay_minutes": {
+            "max": 2510.769230769231,
+            "mean": 654.6912690737646,
+            "min": 0.0,
+            "n": 140,
+            "stdev": 632.8699066270001
+          },
+          "benefit_per_contact": {
+            "max": 31.0,
+            "mean": 2.9307692307692306,
+            "min": 0.0,
+            "n": 130,
+            "stdev": 5.475734529636481
+          },
+          "constraint_violations": {
+            "max": 0,
+            "mean": 0,
+            "min": 0,
+            "n": 140,
+            "stdev": 0.0
+          },
+          "contact_cost": {
+            "max": 2,
+            "mean": 1.8,
+            "min": 0,
+            "n": 140,
+            "stdev": 0.550324579550235
+          },
+          "contacts": {
+            "max": 2,
+            "mean": 1.8,
+            "min": 0,
+            "n": 140,
+            "stdev": 0.550324579550235
+          },
+          "customer_count": {
+            "max": 3,
+            "mean": 3,
+            "min": 3,
+            "n": 140,
+            "stdev": 0.0
+          },
+          "customer_minima_satisfied": {
+            "max": 3,
+            "mean": 1.4785714285714286,
+            "min": 0,
+            "n": 140,
+            "stdev": 1.031419667551596
+          },
+          "historical_on_time_unknown_units": {
+            "max": 0,
+            "mean": 0,
+            "min": 0,
+            "n": 140,
+            "stdev": 0.0
+          },
+          "hypothetical_revised_on_time_unit_fill": {
+            "max": 1.0,
+            "mean": 0.6220706575511863,
+            "min": 0.0,
+            "n": 140,
+            "stdev": 0.2759156561504815
+          },
+          "hypothetical_revised_on_time_units": {
+            "max": 114,
+            "mean": 47.385714285714286,
+            "min": 0,
+            "n": 140,
+            "stdev": 24.617527354737
+          },
+          "ordered_units": {
+            "max": 114,
+            "mean": 75.36428571428571,
+            "min": 37,
+            "n": 140,
+            "stdev": 17.428716334292222
+          },
+          "original_on_time_unit_fill": {
+            "max": 1.0,
+            "mean": 0.45843008550009134,
+            "min": 0.0,
+            "n": 140,
+            "stdev": 0.27023986938234035
+          },
+          "original_on_time_units": {
+            "max": 112,
+            "mean": 35.07857142857143,
+            "min": 0,
+            "n": 140,
+            "stdev": 23.077839666517086
+          },
+          "policy_seconds": {
+            "max": 0.28507699299916567,
+            "mean": 0.1526366952571152,
+            "min": 0.03931620599996677,
+            "n": 140,
+            "stdev": 0.049972915428378395
+          },
+          "recovery_cost": {
+            "max": 124,
+            "mean": 66.18571428571428,
+            "min": 14,
+            "n": 140,
+            "stdev": 26.33129200733436
+          },
+          "relative_reduction_vs_fcfs": {
+            "max": 1.0,
+            "mean": 0.3206779628297301,
+            "min": -1.5714285714285714,
+            "n": 120,
+            "stdev": 0.38851701761725727
+          },
+          "relative_reduction_vs_recorded": {
+            "max": 1.0,
+            "mean": 0.24944470937159408,
+            "min": 0.0,
+            "n": 127,
+            "stdev": 0.372935936722799
+          },
+          "remaining_unfulfilled_demand": {
+            "max": 64,
+            "mean": 16.15,
+            "min": 0,
+            "n": 140,
+            "stdev": 19.05290566516599
+          },
+          "simulation_seconds": {
+            "max": 0.0018708159996094764,
+            "mean": 0.0005722699142097553,
+            "min": 0.00035469500016915845,
+            "n": 140,
+            "stdev": 0.00019689092021809627
+          },
+          "solver_seconds": {
+            "max": 0.06672116600020672,
+            "mean": 0.010859286414272772,
+            "min": 0.004148965000240423,
+            "n": 140,
+            "stdev": 0.005889213508611613
+          },
+          "split_shipments": {
+            "max": 3,
+            "mean": 0.8142857142857143,
+            "min": 0,
+            "n": 140,
+            "stdev": 0.9530830745211959
+          },
+          "weighted_unmet_minimum": {
+            "max": 207,
+            "mean": 35.885714285714286,
+            "min": 0,
+            "n": 140,
+            "stdev": 42.587906686269136
+          },
+          "weighted_unmet_reduction_vs_fcfs": {
+            "max": 87,
+            "mean": 14.25,
+            "min": -33,
+            "n": 140,
+            "stdev": 22.099490944363403
+          },
+          "weighted_unmet_reduction_vs_recorded": {
+            "max": 62,
+            "mean": 4.992857142857143,
+            "min": 0,
+            "n": 140,
+            "stdev": 10.294586946942712
+          }
+        },
+        "minimum_by_priority": {
+          "1": {
+            "met": 50,
+            "total": 148
+          },
+          "2": {
+            "met": 65,
+            "total": 128
+          },
+          "3": {
+            "met": 92,
+            "total": 144
+          }
+        },
+        "net_reduction": 447,
+        "outcomes": {
+          "ESCALATED": 120,
+          "RECOVERED": 20
+        },
+        "refused": 108,
+        "solver_statuses": {
+          "OPTIMAL": 140
+        },
+        "vs_recorded": {
+          "better": 48,
+          "mean_reduction": 4.992857142857143,
+          "nonzero_pairs": 127,
+          "relative_reduction": 0.12213873842390355,
+          "ties": 92,
+          "worse": 0,
+          "zero_baseline_total_reduction": 0,
+          "zero_pairs": 13
+        }
+      },
+      "oracle_idealized": {
+        "instances": 140,
+        "invalid_plans": 0,
+        "latency_seconds": {
+          "policy_seconds": {
+            "median": 0.0108617860000777,
+            "p95": 0.01866273799987539
+          },
+          "simulation_seconds": {
+            "median": 0.0005557219997172069,
+            "p95": 0.000833072000204993
+          },
+          "solver_seconds": {
+            "median": 0.010224914000446006,
+            "p95": 0.017785592000109318
+          }
+        },
+        "metrics": {
+          "average_delivery_delay_minutes": {
+            "max": 2510.769230769231,
+            "mean": 654.2541242636875,
+            "min": 0.0,
+            "n": 140,
+            "stdev": 632.3414975603225
+          },
+          "constraint_violations": {
+            "max": 0,
+            "mean": 0,
+            "min": 0,
+            "n": 140,
+            "stdev": 0.0
+          },
+          "contact_cost": {
+            "max": 0,
+            "mean": 0,
+            "min": 0,
+            "n": 140,
+            "stdev": 0.0
+          },
+          "contacts": {
+            "max": 0,
+            "mean": 0,
+            "min": 0,
+            "n": 140,
+            "stdev": 0.0
+          },
+          "customer_count": {
+            "max": 3,
+            "mean": 3,
+            "min": 3,
+            "n": 140,
+            "stdev": 0.0
+          },
+          "customer_minima_satisfied": {
+            "max": 3,
+            "mean": 1.5142857142857142,
+            "min": 0,
+            "n": 140,
+            "stdev": 1.1115350665101091
+          },
+          "historical_on_time_unknown_units": {
+            "max": 0,
+            "mean": 0,
+            "min": 0,
+            "n": 140,
+            "stdev": 0.0
+          },
+          "hypothetical_revised_on_time_unit_fill": {
+            "max": 1.0,
+            "mean": 0.6292608204639483,
+            "min": 0.0,
+            "n": 140,
+            "stdev": 0.27708933482682385
+          },
+          "hypothetical_revised_on_time_units": {
+            "max": 114,
+            "mean": 47.97142857142857,
+            "min": 0,
+            "n": 140,
+            "stdev": 24.827675472902314
+          },
+          "ordered_units": {
+            "max": 114,
+            "mean": 75.36428571428571,
+            "min": 37,
+            "n": 140,
+            "stdev": 17.428716334292222
+          },
+          "original_on_time_unit_fill": {
+            "max": 1.0,
+            "mean": 0.4588012339594751,
+            "min": 0.0,
+            "n": 140,
+            "stdev": 0.2700235526869704
+          },
+          "original_on_time_units": {
+            "max": 112,
+            "mean": 35.09285714285714,
+            "min": 0,
+            "n": 140,
+            "stdev": 23.048364190040356
+          },
+          "policy_seconds": {
+            "max": 0.04795248700065713,
+            "mean": 0.011895040085768674,
+            "min": 0.0045454209994204575,
+            "n": 140,
+            "stdev": 0.005500632821849206
+          },
+          "recovery_cost": {
+            "max": 124,
+            "mean": 66.3,
+            "min": 14,
+            "n": 140,
+            "stdev": 26.31395610154972
+          },
+          "relative_reduction_vs_fcfs": {
+            "max": 1.0,
+            "mean": 0.38694550492859814,
+            "min": -1.5714285714285714,
+            "n": 120,
+            "stdev": 0.4141837048712271
+          },
+          "relative_reduction_vs_recorded": {
+            "max": 1.0,
+            "mean": 0.3080462356491456,
+            "min": 0.0,
+            "n": 127,
+            "stdev": 0.40272058683550543
+          },
+          "remaining_unfulfilled_demand": {
+            "max": 64,
+            "mean": 16.15,
+            "min": 0,
+            "n": 140,
+            "stdev": 19.05290566516599
+          },
+          "simulation_seconds": {
+            "max": 0.0014690919997519813,
+            "mean": 0.0005811819643115866,
+            "min": 0.00035777900029643206,
+            "n": 140,
+            "stdev": 0.00016202532579159503
+          },
+          "solver_seconds": {
+            "max": 0.03409688800002186,
+            "mean": 0.011167085500028406,
+            "min": 0.004168684000433132,
+            "n": 140,
+            "stdev": 0.004738585670234152
+          },
+          "split_shipments": {
+            "max": 3,
+            "mean": 0.8642857142857143,
+            "min": 0,
+            "n": 140,
+            "stdev": 0.9725571175713925
+          },
+          "weighted_unmet_minimum": {
+            "max": 207,
+            "mean": 34.114285714285714,
+            "min": 0,
+            "n": 140,
+            "stdev": 42.24470984873824
+          },
+          "weighted_unmet_reduction_vs_fcfs": {
+            "max": 87,
+            "mean": 16.021428571428572,
+            "min": -33,
+            "n": 140,
+            "stdev": 22.048799078778114
+          },
+          "weighted_unmet_reduction_vs_recorded": {
+            "max": 62,
+            "mean": 6.764285714285714,
+            "min": 0,
+            "n": 140,
+            "stdev": 11.45588477239394
+          }
+        },
+        "minimum_by_priority": {
+          "1": {
+            "met": 57,
+            "total": 148
+          },
+          "2": {
+            "met": 64,
+            "total": 128
+          },
+          "3": {
+            "met": 91,
+            "total": 144
+          }
+        },
+        "outcomes": {
+          "ESCALATED": 116,
+          "RECOVERED": 24
+        },
+        "solver_statuses": {
+          "OPTIMAL": 140
+        },
+        "vs_recorded": {
+          "better": 57,
+          "mean_reduction": 6.764285714285714,
+          "nonzero_pairs": 127,
+          "relative_reduction": 0.16547265420234142,
+          "ties": 83,
+          "worse": 0,
+          "zero_baseline_total_reduction": 0,
+          "zero_pairs": 13
+        }
+      },
+      "priority": {
+        "instances": 140,
+        "invalid_plans": 0,
+        "latency_seconds": {
+          "policy_seconds": {
+            "median": 0.0004154845005359675,
+            "p95": 0.0007230090004668455
+          },
+          "simulation_seconds": {
+            "median": 0.0005057680004938447,
+            "p95": 0.000904106999769283
+          },
+          "solver_seconds": {
+            "median": 0.0001594855002622353,
+            "p95": 0.00031181200029095635
+          }
+        },
+        "metrics": {
+          "average_delivery_delay_minutes": {
+            "max": 2510.769230769231,
+            "mean": 661.8397116086733,
+            "min": 0.0,
+            "n": 140,
+            "stdev": 629.2073466444307
+          },
+          "constraint_violations": {
+            "max": 0,
+            "mean": 0,
+            "min": 0,
+            "n": 140,
+            "stdev": 0.0
+          },
+          "contact_cost": {
+            "max": 0,
+            "mean": 0,
+            "min": 0,
+            "n": 140,
+            "stdev": 0.0
+          },
+          "contacts": {
+            "max": 0,
+            "mean": 0,
+            "min": 0,
+            "n": 140,
+            "stdev": 0.0
+          },
+          "customer_count": {
+            "max": 3,
+            "mean": 3,
+            "min": 3,
+            "n": 140,
+            "stdev": 0.0
+          },
+          "customer_minima_satisfied": {
+            "max": 3,
+            "mean": 1.3071428571428572,
+            "min": 0,
+            "n": 140,
+            "stdev": 0.9250206837180034
+          },
+          "historical_on_time_unknown_units": {
+            "max": 0,
+            "mean": 0,
+            "min": 0,
+            "n": 140,
+            "stdev": 0.0
+          },
+          "hypothetical_revised_on_time_unit_fill": {
+            "max": 1.0,
+            "mean": 0.5976252677935698,
+            "min": 0.0,
+            "n": 140,
+            "stdev": 0.27127504536281893
+          },
+          "hypothetical_revised_on_time_units": {
+            "max": 113,
+            "mean": 45.535714285714285,
+            "min": 0,
+            "n": 140,
+            "stdev": 24.402988901914018
+          },
+          "ordered_units": {
+            "max": 114,
+            "mean": 75.36428571428571,
+            "min": 37,
+            "n": 140,
+            "stdev": 17.428716334292222
+          },
+          "original_on_time_unit_fill": {
+            "max": 1.0,
+            "mean": 0.45540920279985303,
+            "min": 0.0,
+            "n": 140,
+            "stdev": 0.2698524179677792
+          },
+          "original_on_time_units": {
+            "max": 112,
+            "mean": 34.76428571428571,
+            "min": 0,
+            "n": 140,
+            "stdev": 22.88811629092571
+          },
+          "policy_seconds": {
+            "max": 0.0019423419998929603,
+            "mean": 0.000469419121444454,
+            "min": 0.00028547199963213643,
+            "n": 140,
+            "stdev": 0.00018069183719429403
+          },
+          "recovery_cost": {
+            "max": 122,
+            "mean": 65.97142857142858,
+            "min": 14,
+            "n": 140,
+            "stdev": 26.394247981910986
+          },
+          "relative_reduction_vs_fcfs": {
+            "max": 1.0,
+            "mean": 0.12588603944388407,
+            "min": -3.0,
+            "n": 120,
+            "stdev": 0.484925234213922
+          },
+          "relative_reduction_vs_recorded": {
+            "max": 1.0,
+            "mean": 0.024300278115102988,
+            "min": -0.4444444444444444,
+            "n": 127,
+            "stdev": 0.16401406598427928
+          },
+          "remaining_unfulfilled_demand": {
+            "max": 64,
+            "mean": 16.15,
+            "min": 0,
+            "n": 140,
+            "stdev": 19.05290566516599
+          },
+          "simulation_seconds": {
+            "max": 0.0013234870002634125,
+            "mean": 0.0005687626071383939,
+            "min": 0.0003530220001266571,
+            "n": 140,
+            "stdev": 0.00017557076769995485
+          },
+          "solver_seconds": {
+            "max": 0.0007844800002203556,
+            "mean": 0.00018210978578281356,
+            "min": 9.926700022333534e-05,
+            "n": 140,
+            "stdev": 8.305893862624525e-05
+          },
+          "split_shipments": {
+            "max": 3,
+            "mean": 0.8357142857142857,
+            "min": 0,
+            "n": 140,
+            "stdev": 0.8503000670831636
+          },
+          "weighted_unmet_minimum": {
+            "max": 207,
+            "mean": 40.542857142857144,
+            "min": 0,
+            "n": 140,
+            "stdev": 41.935046956755706
+          },
+          "weighted_unmet_reduction_vs_fcfs": {
+            "max": 85,
+            "mean": 9.592857142857143,
+            "min": -24,
+            "n": 140,
+            "stdev": 20.196144055088276
+          },
+          "weighted_unmet_reduction_vs_recorded": {
+            "max": 36,
+            "mean": 0.3357142857142857,
+            "min": -27,
+            "n": 140,
+            "stdev": 4.2335576297106945
+          }
+        },
+        "minimum_by_priority": {
+          "1": {
+            "met": 37,
+            "total": 148
+          },
+          "2": {
+            "met": 58,
+            "total": 128
+          },
+          "3": {
+            "met": 88,
+            "total": 144
+          }
+        },
+        "outcomes": {
+          "ESCALATED": 126,
+          "RECOVERED": 14
+        },
+        "solver_statuses": {
+          "FEASIBLE": 140
+        },
+        "vs_recorded": {
+          "better": 8,
+          "mean_reduction": 0.3357142857142857,
+          "nonzero_pairs": 127,
+          "relative_reduction": 0.008212475974139438,
+          "ties": 129,
+          "worse": 3,
+          "zero_baseline_total_reduction": 0,
+          "zero_pairs": 13
+        }
+      },
+      "priority_targeting": {
+        "attempts": 280,
+        "instances": 140,
+        "invalid_plans": 0,
+        "latency_seconds": {
+          "policy_seconds": {
+            "median": 0.011356541000168363,
+            "p95": 0.01878251300058764
+          },
+          "simulation_seconds": {
+            "median": 0.0005643545005113992,
+            "p95": 0.0010910729997704038
+          },
+          "solver_seconds": {
+            "median": 0.010196698500294588,
+            "p95": 0.01783804600017902
+          }
+        },
+        "metrics": {
+          "average_delivery_delay_minutes": {
+            "max": 2510.769230769231,
+            "mean": 654.8126634688432,
+            "min": 0.0,
+            "n": 140,
+            "stdev": 632.711930252282
+          },
+          "benefit_per_contact": {
+            "max": 31.0,
+            "mean": 3.025,
+            "min": -9.0,
+            "n": 140,
+            "stdev": 5.79449399984897
+          },
+          "constraint_violations": {
+            "max": 0,
+            "mean": 0,
+            "min": 0,
+            "n": 140,
+            "stdev": 0.0
+          },
+          "contact_cost": {
+            "max": 2,
+            "mean": 2,
+            "min": 2,
+            "n": 140,
+            "stdev": 0.0
+          },
+          "contacts": {
+            "max": 2,
+            "mean": 2,
+            "min": 2,
+            "n": 140,
+            "stdev": 0.0
+          },
+          "customer_count": {
+            "max": 3,
+            "mean": 3,
+            "min": 3,
+            "n": 140,
+            "stdev": 0.0
+          },
+          "customer_minima_satisfied": {
+            "max": 3,
+            "mean": 1.4857142857142858,
+            "min": 0,
+            "n": 140,
+            "stdev": 1.0789261479142402
+          },
+          "historical_on_time_unknown_units": {
+            "max": 0,
+            "mean": 0,
+            "min": 0,
+            "n": 140,
+            "stdev": 0.0
+          },
+          "hypothetical_revised_on_time_unit_fill": {
+            "max": 1.0,
+            "mean": 0.6255344355009992,
+            "min": 0.0,
+            "n": 140,
+            "stdev": 0.2755682100893338
+          },
+          "hypothetical_revised_on_time_units": {
+            "max": 114,
+            "mean": 47.707142857142856,
+            "min": 0,
+            "n": 140,
+            "stdev": 24.76446083419066
+          },
+          "ordered_units": {
+            "max": 114,
+            "mean": 75.36428571428571,
+            "min": 37,
+            "n": 140,
+            "stdev": 17.428716334292222
+          },
+          "original_on_time_unit_fill": {
+            "max": 1.0,
+            "mean": 0.45853512751689807,
+            "min": 0.0,
+            "n": 140,
+            "stdev": 0.27028286971127524
+          },
+          "original_on_time_units": {
+            "max": 112,
+            "mean": 35.07142857142857,
+            "min": 0,
+            "n": 140,
+            "stdev": 23.070588219989677
+          },
+          "policy_seconds": {
+            "max": 0.04725679199964361,
+            "mean": 0.012272351557131904,
+            "min": 0.004845554999519663,
+            "n": 140,
+            "stdev": 0.005605876468516271
+          },
+          "recovery_cost": {
+            "max": 124,
+            "mean": 66.18571428571428,
+            "min": 14,
+            "n": 140,
+            "stdev": 26.321524520080985
+          },
+          "relative_reduction_vs_fcfs": {
+            "max": 1.0,
+            "mean": 0.3558575419656352,
+            "min": -1.5714285714285714,
+            "n": 120,
+            "stdev": 0.4273393848358816
+          },
+          "relative_reduction_vs_recorded": {
+            "max": 1.0,
+            "mean": 0.276037906373563,
+            "min": -0.2,
+            "n": 127,
+            "stdev": 0.3876819377488254
+          },
+          "remaining_unfulfilled_demand": {
+            "max": 64,
+            "mean": 16.15,
+            "min": 0,
+            "n": 140,
+            "stdev": 19.05290566516599
+          },
+          "simulation_seconds": {
+            "max": 0.0024051870004768716,
+            "mean": 0.0006239864928504955,
+            "min": 0.0003294770003776648,
+            "n": 140,
+            "stdev": 0.0002683733912306364
+          },
+          "solver_seconds": {
+            "max": 0.04570541900011449,
+            "mean": 0.011220643528622532,
+            "min": 0.004183966999335098,
+            "n": 140,
+            "stdev": 0.005478672210716831
+          },
+          "split_shipments": {
+            "max": 3,
+            "mean": 0.8214285714285714,
+            "min": 0,
+            "n": 140,
+            "stdev": 0.9656075596139839
+          },
+          "weighted_unmet_minimum": {
+            "max": 207,
+            "mean": 34.82857142857143,
+            "min": 0,
+            "n": 140,
+            "stdev": 41.8655915412889
+          },
+          "weighted_unmet_reduction_vs_fcfs": {
+            "max": 87,
+            "mean": 15.307142857142857,
+            "min": -33,
+            "n": 140,
+            "stdev": 22.526142409137314
+          },
+          "weighted_unmet_reduction_vs_recorded": {
+            "max": 62,
+            "mean": 6.05,
+            "min": -18,
+            "n": 140,
+            "stdev": 11.58898799969794
+          }
+        },
+        "minimum_by_priority": {
+          "1": {
+            "met": 55,
+            "total": 148
+          },
+          "2": {
+            "met": 62,
+            "total": 128
+          },
+          "3": {
+            "met": 91,
+            "total": 144
+          }
+        },
+        "net_reduction": 567,
+        "outcomes": {
+          "ESCALATED": 119,
+          "RECOVERED": 21
+        },
+        "refused": 119,
+        "solver_statuses": {
+          "OPTIMAL": 140
+        },
+        "vs_recorded": {
+          "better": 54,
+          "mean_reduction": 6.05,
+          "nonzero_pairs": 127,
+          "relative_reduction": 0.15236763934999126,
+          "ties": 83,
+          "worse": 3,
+          "zero_baseline_total_reduction": -25,
+          "zero_pairs": 13
+        }
+      },
+      "random_targeting": {
+        "attempts": 280,
+        "instances": 140,
+        "invalid_plans": 0,
+        "latency_seconds": {
+          "policy_seconds": {
+            "median": 0.01136813950006399,
+            "p95": 0.02050869300001068
+          },
+          "simulation_seconds": {
+            "median": 0.0005260330003693525,
+            "p95": 0.0008758659996601637
+          },
+          "solver_seconds": {
+            "median": 0.01047258549988328,
+            "p95": 0.018822557000021334
+          }
+        },
+        "metrics": {
+          "average_delivery_delay_minutes": {
+            "max": 2510.769230769231,
+            "mean": 656.8749620724951,
+            "min": 0.0,
+            "n": 140,
+            "stdev": 630.0489794329551
+          },
+          "benefit_per_contact": {
+            "max": 31.0,
+            "mean": 2.107142857142857,
+            "min": -15.0,
+            "n": 140,
+            "stdev": 5.46409896973146
+          },
+          "constraint_violations": {
+            "max": 0,
+            "mean": 0,
+            "min": 0,
+            "n": 140,
+            "stdev": 0.0
+          },
+          "contact_cost": {
+            "max": 2,
+            "mean": 2,
+            "min": 2,
+            "n": 140,
+            "stdev": 0.0
+          },
+          "contacts": {
+            "max": 2,
+            "mean": 2,
+            "min": 2,
+            "n": 140,
+            "stdev": 0.0
+          },
+          "customer_count": {
+            "max": 3,
+            "mean": 3,
+            "min": 3,
+            "n": 140,
+            "stdev": 0.0
+          },
+          "customer_minima_satisfied": {
+            "max": 3,
+            "mean": 1.3857142857142857,
+            "min": 0,
+            "n": 140,
+            "stdev": 0.9898464115040004
+          },
+          "historical_on_time_unknown_units": {
+            "max": 0,
+            "mean": 0,
+            "min": 0,
+            "n": 140,
+            "stdev": 0.0
+          },
+          "hypothetical_revised_on_time_unit_fill": {
+            "max": 1.0,
+            "mean": 0.620303714183941,
+            "min": 0.0,
+            "n": 140,
+            "stdev": 0.27196159953331783
+          },
+          "hypothetical_revised_on_time_units": {
+            "max": 112,
+            "mean": 47.25714285714286,
+            "min": 0,
+            "n": 140,
+            "stdev": 24.396244274352508
+          },
+          "ordered_units": {
+            "max": 114,
+            "mean": 75.36428571428571,
+            "min": 37,
+            "n": 140,
+            "stdev": 17.428716334292222
+          },
+          "original_on_time_unit_fill": {
+            "max": 1.0,
+            "mean": 0.45773680818916695,
+            "min": 0.0,
+            "n": 140,
+            "stdev": 0.26959550592536446
+          },
+          "original_on_time_units": {
+            "max": 112,
+            "mean": 34.97142857142857,
+            "min": 0,
+            "n": 140,
+            "stdev": 22.922834173169168
+          },
+          "policy_seconds": {
+            "max": 0.13518545900024037,
+            "mean": 0.013234787485745463,
+            "min": 0.005024770999625616,
+            "n": 140,
+            "stdev": 0.011625560596020343
+          },
+          "recovery_cost": {
+            "max": 122,
+            "mean": 66.04285714285714,
+            "min": 14,
+            "n": 140,
+            "stdev": 26.403969243974185
+          },
+          "relative_reduction_vs_fcfs": {
+            "max": 1.0,
+            "mean": 0.2775063104786856,
+            "min": -1.5714285714285714,
+            "n": 120,
+            "stdev": 0.3895613150373268
+          },
+          "relative_reduction_vs_recorded": {
+            "max": 1.0,
+            "mean": 0.16115758383577422,
+            "min": -3.3333333333333335,
+            "n": 127,
+            "stdev": 0.4597771304046825
+          },
+          "remaining_unfulfilled_demand": {
+            "max": 64,
+            "mean": 16.15,
+            "min": 0,
+            "n": 140,
+            "stdev": 19.05290566516599
+          },
+          "simulation_seconds": {
+            "max": 0.001858808000179124,
+            "mean": 0.0005724690500366185,
+            "min": 0.00032021399965742603,
+            "n": 140,
+            "stdev": 0.00020771313341999754
+          },
+          "solver_seconds": {
+            "max": 0.13359765099994547,
+            "mean": 0.012146048935645533,
+            "min": 0.0042603609999787295,
+            "n": 140,
+            "stdev": 0.011484179053675143
+          },
+          "split_shipments": {
+            "max": 3,
+            "mean": 0.7928571428571428,
+            "min": 0,
+            "n": 140,
+            "stdev": 0.9141461947118319
+          },
+          "weighted_unmet_minimum": {
+            "max": 207,
+            "mean": 36.66428571428571,
+            "min": 0,
+            "n": 140,
+            "stdev": 41.765606272948304
+          },
+          "weighted_unmet_reduction_vs_fcfs": {
+            "max": 87,
+            "mean": 13.471428571428572,
+            "min": -33,
+            "n": 140,
+            "stdev": 22.018317976871263
+          },
+          "weighted_unmet_reduction_vs_recorded": {
+            "max": 62,
+            "mean": 4.214285714285714,
+            "min": -30,
+            "n": 140,
+            "stdev": 10.92819793946292
+          }
+        },
+        "minimum_by_priority": {
+          "1": {
+            "met": 44,
+            "total": 148
+          },
+          "2": {
+            "met": 62,
+            "total": 128
+          },
+          "3": {
+            "met": 88,
+            "total": 144
+          }
+        },
+        "net_reduction": 310,
+        "outcomes": {
+          "ESCALATED": 124,
+          "RECOVERED": 16
+        },
+        "refused": 115,
+        "solver_statuses": {
+          "OPTIMAL": 140
+        },
+        "vs_recorded": {
+          "better": 40,
+          "mean_reduction": 4.214285714285714,
+          "nonzero_pairs": 127,
+          "relative_reduction": 0.10309278350515463,
+          "ties": 98,
+          "worse": 2,
+          "zero_baseline_total_reduction": 0,
+          "zero_pairs": 13
+        }
+      },
+      "recorded_optimizer": {
+        "instances": 140,
+        "invalid_plans": 0,
+        "latency_seconds": {
+          "policy_seconds": {
+            "median": 0.011064080500091222,
+            "p95": 0.01828363900040131
+          },
+          "simulation_seconds": {
+            "median": 0.00047610400042685797,
+            "p95": 0.0008544829997845227
+          },
+          "solver_seconds": {
+            "median": 0.010488628999610228,
+            "p95": 0.01758014799997909
+          }
+        },
+        "metrics": {
+          "average_delivery_delay_minutes": {
+            "max": 2510.769230769231,
+            "mean": 661.8397116086733,
+            "min": 0.0,
+            "n": 140,
+            "stdev": 629.2073466444307
+          },
+          "constraint_violations": {
+            "max": 0,
+            "mean": 0,
+            "min": 0,
+            "n": 140,
+            "stdev": 0.0
+          },
+          "contact_cost": {
+            "max": 0,
+            "mean": 0,
+            "min": 0,
+            "n": 140,
+            "stdev": 0.0
+          },
+          "contacts": {
+            "max": 0,
+            "mean": 0,
+            "min": 0,
+            "n": 140,
+            "stdev": 0.0
+          },
+          "customer_count": {
+            "max": 3,
+            "mean": 3,
+            "min": 3,
+            "n": 140,
+            "stdev": 0.0
+          },
+          "customer_minima_satisfied": {
+            "max": 3,
+            "mean": 1.2857142857142858,
+            "min": 0,
+            "n": 140,
+            "stdev": 0.9046365827992894
+          },
+          "historical_on_time_unknown_units": {
+            "max": 0,
+            "mean": 0,
+            "min": 0,
+            "n": 140,
+            "stdev": 0.0
+          },
+          "hypothetical_revised_on_time_unit_fill": {
+            "max": 1.0,
+            "mean": 0.6009648807034269,
+            "min": 0.0,
+            "n": 140,
+            "stdev": 0.2656088693352648
+          },
+          "hypothetical_revised_on_time_units": {
+            "max": 112,
+            "mean": 45.80714285714286,
+            "min": 0,
+            "n": 140,
+            "stdev": 23.87673596637872
+          },
+          "ordered_units": {
+            "max": 114,
+            "mean": 75.36428571428571,
+            "min": 37,
+            "n": 140,
+            "stdev": 17.428716334292222
+          },
+          "original_on_time_unit_fill": {
+            "max": 1.0,
+            "mean": 0.45540920279985303,
+            "min": 0.0,
+            "n": 140,
+            "stdev": 0.2698524179677792
+          },
+          "original_on_time_units": {
+            "max": 112,
+            "mean": 34.76428571428571,
+            "min": 0,
+            "n": 140,
+            "stdev": 22.88811629092571
+          },
+          "policy_seconds": {
+            "max": 0.03705295300005673,
+            "mean": 0.011822331685717863,
+            "min": 0.004718967999906454,
+            "n": 140,
+            "stdev": 0.004756019523328726
+          },
+          "recovery_cost": {
+            "max": 122,
+            "mean": 65.54285714285714,
+            "min": 14,
+            "n": 140,
+            "stdev": 26.532829106753077
+          },
+          "relative_reduction_vs_fcfs": {
+            "max": 0.9242424242424242,
+            "mean": 0.08995969818666048,
+            "min": -3.0,
+            "n": 120,
+            "stdev": 0.52360702519499
+          },
+          "relative_reduction_vs_recorded": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "n": 127,
+            "stdev": 0.0
+          },
+          "remaining_unfulfilled_demand": {
+            "max": 64,
+            "mean": 16.15,
+            "min": 0,
+            "n": 140,
+            "stdev": 19.05290566516599
+          },
+          "simulation_seconds": {
+            "max": 0.001809395000236691,
+            "mean": 0.0005420473714041561,
+            "min": 0.0003516099995977129,
+            "n": 140,
+            "stdev": 0.00020396154576736653
+          },
+          "solver_seconds": {
+            "max": 0.036178990999360394,
+            "mean": 0.011250520735705193,
+            "min": 0.004376663000584813,
+            "n": 140,
+            "stdev": 0.004662209912227316
+          },
+          "split_shipments": {
+            "max": 3,
+            "mean": 0.6428571428571429,
+            "min": 0,
+            "n": 140,
+            "stdev": 0.8286945721298957
+          },
+          "weighted_unmet_minimum": {
+            "max": 207,
+            "mean": 40.878571428571426,
+            "min": 0,
+            "n": 140,
+            "stdev": 41.56294157353276
+          },
+          "weighted_unmet_reduction_vs_fcfs": {
+            "max": 85,
+            "mean": 9.257142857142858,
+            "min": -33,
+            "n": 140,
+            "stdev": 20.61115212298271
+          },
+          "weighted_unmet_reduction_vs_recorded": {
+            "max": 0,
+            "mean": 0,
+            "min": 0,
+            "n": 140,
+            "stdev": 0.0
+          }
+        },
+        "minimum_by_priority": {
+          "1": {
+            "met": 37,
+            "total": 148
+          },
+          "2": {
+            "met": 57,
+            "total": 128
+          },
+          "3": {
+            "met": 86,
+            "total": 144
+          }
+        },
+        "outcomes": {
+          "ESCALATED": 127,
+          "RECOVERED": 13
+        },
+        "solver_statuses": {
+          "OPTIMAL": 140
+        },
+        "vs_recorded": {
+          "better": 0,
+          "mean_reduction": 0,
+          "nonzero_pairs": 127,
+          "relative_reduction": 0.0,
+          "ties": 140,
+          "worse": 0,
+          "zero_baseline_total_reduction": 0,
+          "zero_pairs": 13
+        }
+      }
+    }
+  },
+  "external_inference_calls": 0,
+  "failures": [],
+  "human_time_reduction": null,
+  "live_model_accuracy": null,
+  "live_voice_latency": null,
+  "mode": "offline",
+  "ortools": "9.15.6755",
+  "passed": true,
+  "python": "3.12.14",
+  "repeat_verified": 140,
+  "simpy": "4.1.2",
+  "synthetic": true,
+  "text_replay": {
+    "action_matches": 36,
+    "applicable_quantities": 18,
+    "by_language": {
+      "en": {
+        "action_matches": 13,
+        "applicable_quantities": 3,
+        "exact": 13,
+        "quantity_matches": 3,
+        "records": 13
+      },
+      "gu": {
+        "action_matches": 6,
+        "applicable_quantities": 4,
+        "exact": 6,
+        "quantity_matches": 4,
+        "records": 6
+      },
+      "gu-en": {
+        "action_matches": 3,
+        "applicable_quantities": 2,
+        "exact": 3,
+        "quantity_matches": 2,
+        "records": 3
+      },
+      "hi": {
+        "action_matches": 6,
+        "applicable_quantities": 3,
+        "exact": 6,
+        "quantity_matches": 3,
+        "records": 6
+      },
+      "hinglish": {
+        "action_matches": 4,
+        "applicable_quantities": 2,
+        "exact": 4,
+        "quantity_matches": 2,
+        "records": 4
+      },
+      "mr": {
+        "action_matches": 4,
+        "applicable_quantities": 4,
+        "exact": 4,
+        "quantity_matches": 4,
+        "records": 4
+      }
+    },
+    "exact": 36,
+    "failures": [],
+    "passed": true,
+    "quantity_matches": 18,
+    "records": 36
+  },
+  "version": "0.7.0",
+  "workflow": {
+    "attempted": 7,
+    "cases": [
+      {
+        "case": "normal",
+        "elapsed_seconds": 0.6228326680002283,
+        "passed": true,
+        "state": "MONITORING",
+        "verified_revisions": 3,
+        "violations": []
+      },
+      {
+        "case": "revoked-before-commit",
+        "elapsed_seconds": 0.43670882700007496,
+        "passed": true,
+        "state": "STALE",
+        "verified_revisions": 0,
+        "violations": []
+      },
+      {
+        "case": "cancelled-before-commit",
+        "elapsed_seconds": 0.36794166900017444,
+        "passed": true,
+        "state": "STALE",
+        "verified_revisions": 0,
+        "violations": []
+      },
+      {
+        "case": "timeout-after",
+        "elapsed_seconds": 0.5142761919996701,
+        "passed": true,
+        "state": "MONITORING",
+        "verified_revisions": 3,
+        "violations": []
+      },
+      {
+        "case": "permanent",
+        "elapsed_seconds": 0.4614316850002069,
+        "passed": true,
+        "state": "ESCALATED",
+        "verified_revisions": 3,
+        "violations": []
+      },
+      {
+        "case": "transient",
+        "elapsed_seconds": 1.5053129720008656,
+        "passed": true,
+        "state": "MONITORING",
+        "verified_revisions": 3,
+        "violations": []
+      },
+      {
+        "case": "replan",
+        "elapsed_seconds": 0.48834056299983786,
+        "passed": true,
+        "state": "STALE",
+        "verified_revisions": 0,
+        "violations": []
+      }
+    ],
+    "latency_seconds": {
+      "median": 0.48834056299983786,
+      "p95": 1.5053129720008656
+    },
+    "passed": true,
+    "successful_tasks": 7
+  }
+}

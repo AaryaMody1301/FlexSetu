@@ -2,7 +2,7 @@ name: FlexSetu PostgreSQL and planning tests
 
 on:
   push:
-    branches: [main, phase-1-data-foundation, phase-2-optimization-digital-twin, phase-3-gemini-voice-intelligence, phase-4-consent-approval-recovery, phase-5-enterprise-integration-preparation, phase-6-recovery-workspace]
+    branches: [main, phase-1-data-foundation, phase-2-optimization-digital-twin, phase-3-gemini-voice-intelligence, phase-4-consent-approval-recovery, phase-5-enterprise-integration-preparation, phase-6-recovery-workspace, phase-7-benchmark-failure-suite]
   pull_request:
   workflow_dispatch:
 
@@ -54,7 +54,12 @@ jobs:
           npm ci --ignore-scripts --no-audit
           npm run build
       - name: Test with real PostgreSQL (no skips allowed for missing DB)
-        run: uv run --frozen --extra dev --extra live python -m pytest --require-postgres
+        run: uv run --frozen --extra dev --extra live python -m pytest --require-postgres --critical-report "$RUNNER_TEMP/critical.json"
+      - name: Verify paired decisions, synthetic workflow evidence and offline text replay
+        run: |
+          uv run --frozen --extra dev --extra live python -m flexsetu qualify --output "$RUNNER_TEMP/phase7"
+          diff -q docs/data/phase7-critical.json "$RUNNER_TEMP/critical.json"
+          diff -q docs/data/phase7-runs.csv "$RUNNER_TEMP/phase7/runs.csv"
       - name: Check lock, packaging and whitespace
         run: |
           uv lock --check

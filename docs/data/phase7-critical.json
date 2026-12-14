@@ -1,0 +1,110 @@
+{
+  "passed": true,
+  "tests": {
+    "benchmark::infeasible_plan_is_reported_without_claiming_an_executed_simulation": {
+      "observed": 1,
+      "passed": 1,
+      "required": 1
+    },
+    "consent::concurrent_identical_confirmations_capture_once": {
+      "observed": 1,
+      "passed": 1,
+      "required": 1
+    },
+    "consent::wrong_customer_or_role_cannot_prepare": {
+      "observed": 3,
+      "passed": 3,
+      "required": 3
+    },
+    "enterprise_identity::cannot_expand_an_existing_binding_with_a_new_incident": {
+      "observed": 1,
+      "passed": 1,
+      "required": 1
+    },
+    "negotiation::refusal_blocks_more_contacts_to_same_customer": {
+      "observed": 1,
+      "passed": 1,
+      "required": 1
+    },
+    "optimizer::invalid_output_fails_closed_and_supply_is_not_double_counted": {
+      "observed": 1,
+      "passed": 1,
+      "required": 1
+    },
+    "outbox::TestPostgresOutbox::permanent_rejection_escalates_without_blind_compensation": {
+      "observed": 1,
+      "passed": 1,
+      "required": 1
+    },
+    "outbox::TestPostgresOutbox::timeout_after_acceptance_requires_lookup_and_never_resends": {
+      "observed": 1,
+      "passed": 1,
+      "required": 1
+    },
+    "voice_protocol::frozen_multilingual_corpus_matches_safe_replay_labels_without_model_claim": {
+      "observed": 1,
+      "passed": 1,
+      "required": 1
+    },
+    "voice_protocol::unsupported_ordering_negatives_and_digits_require_clarification": {
+      "observed": 12,
+      "passed": 12,
+      "required": 12
+    },
+    "voice_provider::request_queue_is_bounded_and_sdk_failures_are_sanitized": {
+      "observed": 1,
+      "passed": 1,
+      "required": 1
+    },
+    "voice_security::disconnect_drops_pending_proposal_and_continuation_is_single_use": {
+      "observed": 1,
+      "passed": 1,
+      "required": 1
+    },
+    "voice_security::prompt_injection_has_no_authority": {
+      "observed": 4,
+      "passed": 4,
+      "required": 4
+    },
+    "voice_security::real_postgres_records_are_unchanged_by_confirmed_voice_session": {
+      "observed": 1,
+      "passed": 1,
+      "required": 1
+    },
+    "workflow::competing_exact_commit_retries_execute_once": {
+      "observed": 1,
+      "passed": 1,
+      "required": 1
+    },
+    "workflow::distinct_recoveries_compete_for_shared_stock_and_future_supply": {
+      "observed": 2,
+      "passed": 2,
+      "required": 2
+    },
+    "workflow::failure_after_stock_update_rolls_back_revisions_claims_and_outbox": {
+      "observed": 1,
+      "passed": 1,
+      "required": 1
+    },
+    "workflow::revoked_approving_manager_invalidates_pending_approval": {
+      "observed": 1,
+      "passed": 1,
+      "required": 1
+    },
+    "workflow::stale_inputs_fail_closed_without_partial_commit": {
+      "observed": 6,
+      "passed": 6,
+      "required": 6
+    },
+    "workflow_demo::missing_commit_evidence_fails_qualification": {
+      "observed": 1,
+      "passed": 1,
+      "required": 1
+    },
+    "workflow_demo::packaged_stale_evidence_workflows_never_commit": {
+      "observed": 3,
+      "passed": 3,
+      "required": 3
+    }
+  }
+}
