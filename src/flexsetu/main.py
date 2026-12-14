@@ -63,12 +63,13 @@ def create_app(database: Database | None = None) -> FastAPI:
 
     @app.get("/healthz")
     def health() -> dict[str, str]:
-        return {"status": "ok", "service": "flexsetu", "phase": "6", "mode": app.state.mode}
+        return {"status": "ok", "service": "flexsetu", "phase": "7", "mode": app.state.mode}
 
     @app.get("/v1/capabilities")
     def capabilities() -> dict:
         return {
-            "phase": 6,
+            "phase": 7,
+            "offline_qualification_cli_implemented": True,
             "mode": app.state.mode,
             "database_configured": app.state.database is not None,
             "data_foundation_implemented": True,
@@ -114,7 +115,7 @@ def create_app(database: Database | None = None) -> FastAPI:
             migration = conn.execute("SELECT name FROM schema_migrations ORDER BY name DESC LIMIT 1").fetchone()
             if migration is None or migration["name"] != "006_enterprise_scope.sql":
                 raise HTTPException(503, "Database migrations are not current.")
-        return {"status": "ready", "database": "postgresql", "phase": 6}
+        return {"status": "ready", "database": "postgresql", "phase": 7}
 
     @app.get("/v1/incidents")
     def incidents(db: DB, limit: Limit = 50, offset: Offset = 0) -> dict:
