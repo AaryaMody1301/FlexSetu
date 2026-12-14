@@ -26,6 +26,7 @@ def test_normal_packaged_workflow_demo_preserves_other_schemas(postgres_url, see
         "weighted_unmet_minimum": 0, "remaining_unfulfilled_demand": 0,
     }
     assert result["durable_evidence"]["on_hand_units_held"] == 60
+    assert result["durable_evidence"]["verified_revisions"] == 3
     assert result["durable_evidence"]["future_units_claimed"] == 40
     assert result["durable_evidence"]["outbox_state"] == "DELIVERED"
     assert result["durable_evidence"]["simulated_erp_acceptances"] == 1
@@ -78,3 +79,21 @@ def test_demo_rejects_non_test_or_remote_database_without_connecting(url, monkey
     monkeypatch.setattr(Database, "connect", fail_connect)
     with pytest.raises(ValueError):
         run_workflow_demo(url)
+
+
+@pytest.mark.postgres
+def test_missing_commit_evidence_fails_qualification(postgres_url, monkeypatch):
+    from flexsetu import workflow
+
+    audit = workflow._audit
+
+    def omit_check_time(conn, actor, event, subject, payload):
+        if event == "RECOVERY_COMMITTED":
+            payload = {k: v for k, v in payload.items() if k != "authorization_checked_at"}
+        audit(conn, actor, event, subject, payload)
+
+    monkeypatch.setattr(workflow, "_audit", omit_check_time)
+    result = run_workflow_demo(postgres_url)
+    assert not result["expected_outcome_observed"]
+    assert result["durable_evidence"]["verified_revisions"] == 0
+    assert result["constraint_violations"] == ["REVISION_AUTHORIZATION_MISMATCH"]

@@ -124,6 +124,31 @@ def _run_case(db: Database, case: str) -> dict:
         inbox_count = conn.execute("SELECT count(*) AS n FROM simulated_erp_inbox").fetchone()["n"]
         state = conn.execute("SELECT state FROM workflow_runs WHERE plan_hash=%s", (phash,)).fetchone()["state"]
         event_count = conn.execute("SELECT count(*) AS n FROM audit_events").fetchone()["n"]
+        # Reconstruct the exact approval chain independently of the commit response.
+        verified = conn.execute("""
+            SELECT count(DISTINCT r.order_id) AS n
+            FROM order_revisions r
+            JOIN consent_metadata m ON m.order_id=r.order_id AND m.plan_hash=%s
+                AND m.consent_id=r.terms->>'consent_id'
+            JOIN consents c ON c.id=m.consent_id AND c.order_id=r.order_id
+                AND c.order_version=r.version-1 AND c.terms=r.terms->'terms'
+                AND c.state='CONFIRMED' AND c.revoked_at IS NULL
+            JOIN consent_challenges h ON h.id=m.challenge_id AND h.terms=c.terms
+                AND h.plan_hash=m.plan_hash AND h.order_id=c.order_id
+                AND h.principal_id=m.principal_id AND h.customer_id=c.customer_id
+                AND h.base_revision=c.order_version AND h.terms_hash=m.terms_hash
+            JOIN workflow_plans p ON p.plan_hash=m.plan_hash
+            JOIN workflow_approvals a ON a.plan_hash=p.plan_hash
+                AND a.consents->>r.order_id=m.consent_id
+            JOIN local_principals u ON u.id=a.manager AND u.role='manager' AND u.active
+            JOIN audit_events e ON e.subject_id=p.plan_hash AND e.actor=a.manager
+                AND e.event_type='RECOVERY_COMMITTED' AND e.payload->>'approval_id'=a.id
+            WHERE r.terms->>'plan_hash'=p.plan_hash AND c.captured_at<=a.created_at
+                AND (e.payload->>'authorization_checked_at')::timestamptz >= a.created_at
+                AND (e.payload->>'authorization_checked_at')::timestamptz
+                    < least(c.expires_at,a.expires_at,p.expires_at)
+                AND NOT EXISTS (SELECT FROM consent_revocations WHERE consent_id=c.id)
+        """, (phash,)).fetchone()["n"]
     immediate = defaultdict(int)
     for allocation in plan["allocations"]:
         if allocation["arrival_bucket"] == 0:
@@ -145,6 +170,8 @@ def _run_case(db: Database, case: str) -> dict:
                       "cancelled-before-commit": "STALE", "timeout-after": "MONITORING",
                       "permanent": "ESCALATED", "transient": "MONITORING", "replan": "STALE"}[case]
     expected_committed = case not in {"revoked-before-commit", "cancelled-before-commit", "replan"}
+    if verified != (len(originals) if expected_committed else 0) or revision_count != len(originals)+verified:
+        violations.append("REVISION_AUTHORIZATION_MISMATCH")
     expected_outbox = "FAILED" if case == "permanent" else "DELIVERED"
     observed = (state == expected_state and committed.get("committed") is expected_committed
                 and not violations and originals == final_orders
@@ -167,6 +194,7 @@ def _run_case(db: Database, case: str) -> dict:
         "planning_buckets": [bucket.isoformat() for bucket in buckets],
         "durable_evidence": {"on_hand_units_held": held, "future_units_claimed": future_claims,
                              "consent_records": consent_count, "revision_records": revision_count,
+                             "verified_revisions": verified,
                              "outbox_state": outbox["state"] if outbox else None,
                              "dispatch_attempts": outbox["attempts"] if outbox else 0,
                              "simulated_erp_acceptances": inbox_count, "audit_events": event_count},
