@@ -125,3 +125,12 @@ publishes both results together. Hash navigation keeps the scenario in memory.
 Voice is a separate navigation with explicit start. The file review component
 never sends file data to FastAPI. The authenticated local CLI bridges between
 PostgreSQL and the review file. See [Phase 6](phase-6.md).
+
+## Phase 7 · Offline qualification
+
+The CLI composes existing planning, simulation, replay and disposable workflow
+runners in one process. It independently reconstructs permitted preferences,
+checks allocations and arrival accounting, and compares paired decisions twice.
+The pytest runner separately checks the critical matrix. CI compares both
+compact deterministic artifacts against their published versions. No extra
+service, HTTP route or runtime dependency is required. See [Phase 7](phase-7.md).

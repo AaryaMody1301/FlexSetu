@@ -154,3 +154,16 @@ same manager credential, a matching HMAC-SHA256 seal over the canonical packet
 and the existing Phase 4 approval checks. The CLI invocation expresses approval.
 Review files are neither credentials nor executable plans. There is no HTTP
 upload or approval operation. Customer demo preferences remain hypothetical.
+
+## Phase 7 · Qualification evidence
+
+`qualify` accepts a new output directory and requires offline mode and an
+explicit local test database. Read [the report schema and exit codes](phase-7.md).
+In paired comparisons, `evaluation_truth` is the initial synthetic label set.
+The last in-horizon requirement change for an order supersedes its scoring
+label in event order. The solver never receives those future changes.
+
+New `RECOVERY_COMMITTED` audit payloads include the exact approval ID and the
+database-clock timestamp `authorization_checked_at` used for the final
+pre-write expiry check. Idempotent responses retain their previous shape.
+No backfill, new role or permission is involved.

@@ -3,6 +3,16 @@
 **Voice-driven, consent-aware supply chain recovery.**  
 Build with Google Gemini · PS 02: Voice-Driven Agentic Workflow Automation
 
+## Phase 7 · Offline qualification · v0.7.0
+
+[Run the benchmark and failure suite](docs/phase-7.md) with a local test database.
+In 140 paired synthetic scenarios FlexSetu reduced weighted unmet minimum
+by **12.21%** against the recorded-information optimizer on nonzero baseline
+cases. The research target was 20%. Priority-only targeting had lower average
+loss than FlexSetu. [Results, individual cases and limitations](docs/phase-7-verification.md)
+include escalations, database evidence and offline text replay.
+Live conversation acceptance remains partial and hosted Enterprise is disabled.
+
 ## Phase 6 · Recovery workspace · v0.6.0
 
 Compare simulated deliveries, change shortage assumptions, inspect the event
@@ -146,12 +156,12 @@ authorize split delivery or revise commitments.
 ## Install
 
 Use Python 3.12 (verified here); the package supports Python 3.11–3.13. Clone the
-repository and check out Phase 6 (the Phase 5 preparation PR is merged into main):
+repository and check out the Phase 7 branch.
 
 ```bash
 git clone https://github.com/AaryaMody1301/FlexSetu.git
 cd FlexSetu
-git checkout phase-6-recovery-workspace
+git checkout phase-7-benchmark-failure-suite
 python -m pip install uv==0.13.9
 uv sync --frozen --extra dev
 ```
