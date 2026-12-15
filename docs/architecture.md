@@ -134,3 +134,12 @@ checks allocations and arrival accounting, and compares paired decisions twice.
 The pytest runner separately checks the critical matrix. CI compares both
 compact deterministic artifacts against their published versions. No extra
 service, HTTP route or runtime dependency is required. See [Phase 7](phase-7.md).
+
+## Phase 8 · Offline distribution
+
+The [local kit](phase-8.md) packages the existing server, static React bundle,
+voice lab and deterministic engines as one Python wheel. The showcase CLI
+composes scripted conversations, validates session evidence and replays two
+policies under matching assumptions. Optional loopback serving uses the same
+FastAPI app with no application database. The release scripts run outside
+the service. They never call GitHub release APIs or deploy infrastructure.

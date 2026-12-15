@@ -155,3 +155,15 @@ without external inference, key material, production data or hosted services.
 Report files go to a fresh local directory. CI records critical test names
 and counts without argument values or exception text. The verbose JSONL stays
 local. Audit checks cover observed cases only. Additional expenditure ₹0.
+
+## Phase 8 · Local distribution
+
+Use trusted source and verify the outer ZIP hash before extraction. The
+enclosed file manifest detects accidental changes. It is unsigned and cannot
+establish the publisher's identity or protect a modified installed environment.
+The first install uses a fresh local directory, a hash-checked package list
+and binary wheels. The controller binds to loopback only, rejects live mode
+and refuses to serve with an application database setting. WebSocket session
+paths are omitted from normal showcase server logs. The kit includes synthetic
+evidence only. CI checks the kit without uploading it. No live requests,
+sponsored resources, production release or paid service. Additional cost ₹0.
