@@ -67,7 +67,8 @@ def test_launcher_never_exposes_database_or_live_mode(monkeypatch, capsys):
     monkeypatch.setattr(flexsetu.workspace, "installed", lambda: True)
     assert main(["showcase", "--serve"]) == 0
     assert calls == [dict(host="127.0.0.1", port=8765, ws_max_size=16384, ws_max_queue=16,
-                          access_log=False, proxy_headers=False)]
+                          access_log=False, proxy_headers=False, log_level="warning")]
     output = capsys.readouterr()
     assert "secret-example" not in output.err + output.out
+    assert "Unset FLEXSETU_DATABASE_URL" in output.err and "Workspace missing" in output.err
     assert "40 unfilled" in output.out and "3/3 minimums" in output.out

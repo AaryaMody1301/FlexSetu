@@ -1,6 +1,7 @@
 """Short, offline walkthrough of the synthetic incident using the packaged engines."""
 import json
 import os
+import sys
 
 from flexsetu import __version__
 from flexsetu.config import validate_mode
@@ -89,8 +90,12 @@ def display(report):
 def run(args):
     from flexsetu.workspace import installed
 
-    if args.serve and (os.getenv("FLEXSETU_DATABASE_URL") or not installed()):
-        raise ValueError("Use an offline workspace build without an application database")
+    if args.serve and os.getenv("FLEXSETU_DATABASE_URL"):
+        print("Unset FLEXSETU_DATABASE_URL before serving the offline showcase.", file=sys.stderr)
+        return 2
+    if args.serve and not installed():
+        print("Workspace missing. Build the frontend or install the judge kit.", file=sys.stderr)
+        return 2
     report = walkthrough()
     if args.json:
         print(json.dumps(report, sort_keys=True, allow_nan=False))
@@ -101,5 +106,6 @@ def run(args):
 
         print("Open http://127.0.0.1:8765/ or /voice. Stop with Ctrl+C.", flush=True)
         uvicorn.run("flexsetu.main:app", host="127.0.0.1", port=8765,
-                    ws_max_size=16384, ws_max_queue=16, proxy_headers=False, access_log=False)
+                    ws_max_size=16384, ws_max_queue=16, proxy_headers=False, access_log=False,
+                    log_level="warning")
     return 0
