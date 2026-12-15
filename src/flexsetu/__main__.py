@@ -58,6 +58,10 @@ def calculation(args):
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="FlexSetu local synthetic-data operations.")
     commands = parser.add_subparsers(dest="command", required=True)
+    showcase = commands.add_parser("showcase", help="Replay the offline shortage, cancellation and refusal.")
+    view = showcase.add_mutually_exclusive_group()
+    view.add_argument("--json", action="store_true", help="Print the deterministic walkthrough report.")
+    view.add_argument("--serve", action="store_true", help="Also serve the packaged workspace on loopback.")
     qualify = commands.add_parser("qualify", help="Run the offline Phase 7 corpus in a test DB.")
     qualify.add_argument("--output", type=Path, required=True)
     from flexsetu.workflow_cli import add_commands
@@ -100,6 +104,9 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         validate_mode()
+        if args.command == "showcase":
+            from flexsetu.showcase import run
+            return run(args)
         if args.command == "qualify":
             from flexsetu.qualification import qualify as run_qualification
             result = run_qualification(os.getenv("FLEXSETU_TEST_DATABASE_URL", ""), args.output)
