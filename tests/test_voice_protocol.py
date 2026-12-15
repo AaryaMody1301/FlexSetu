@@ -341,3 +341,15 @@ def test_frozen_multilingual_corpus_matches_safe_replay_labels_without_model_cla
         observed={"action":action}
         if action=="candidate":observed["value"]=c.candidate.value
         assert observed==case["expected"],case["id"]
+
+
+@pytest.mark.parametrize("text", [
+    "30 tomorrow, 10 today", "Kal 30, aaj 10", "कल ३०, आज १०", "કાલે ૩૦ આજે ૧૦",
+    "उद्या 30 आज 10", "Twenty tomorrow and the rest today",
+    "Not 10, 30 tomorrow", "Do not send 10 today and 30 tomorrow",
+    "Send 20 today or charge ₹100", "Send −10 units today", "Send ² today", "Send 100001 today",
+])
+def test_unsupported_ordering_negatives_and_digits_require_clarification(text):
+    c = conversation()
+    c.submit_answer(parse_offline_text(text, c))
+    assert c.state == "CLARIFICATION_REQUIRED" and not c.scenario.hypothetical

@@ -10,9 +10,10 @@ def test_health_and_capabilities(monkeypatch):
     with TestClient(create_app()) as client:
         response = client.get("/healthz")
         assert response.status_code == 200
-        assert response.json() == {"status": "ok", "service": "flexsetu", "phase": "6", "mode": "offline"}
+        assert response.json() == {"status": "ok", "service": "flexsetu", "phase": "7", "mode": "offline"}
         data = client.get("/v1/capabilities").json()
-        assert data["phase"] == 6
+        assert data["phase"] == 7
+        assert data["offline_qualification_cli_implemented"] is True
         assert data["data_foundation_implemented"] is True
         assert data["database_configured"] is False
         assert data["external_provider_calls_enabled"] is False

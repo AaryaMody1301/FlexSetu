@@ -75,3 +75,11 @@ identical inbound realization. Report both original on-time fill and minimums
 met. Test cancellation, delay, full stock and no supply, expiry, customer changes,
 keyboard focus and the database state before and after CLI approval. See
 [Phase 6 verification](phase-6-verification.md) for results and limitations.
+
+## Phase 7 · Paired safety and outcome measurement
+
+The [frozen study design](phase-7-protocol.md) separates critical failures,
+task outcomes, offline replay agreement and exploratory business metrics.
+[Results](phase-7-verification.md) include all pairs, zero denominators and
+regressions. Compare reproduced decisions and per-seed scores independently
+of timing noise. Preserve the earlier benchmark as historical evidence.

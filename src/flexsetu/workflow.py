@@ -284,6 +284,10 @@ def commit_recovery(db, token, request: CommitRequest | dict):
             _record_request(conn, actor["id"], request.idempotency_key, "COMMIT", content, result)
             return result
         result = _commit_rows(conn, actor["id"], stored, plan, approval)
+        _audit(conn, actor["id"], "RECOVERY_COMMITTED", phash, {
+            **result, "approval_id": approval["id"],
+            "authorization_checked_at": execution_at.isoformat(),
+        })
         _record_request(conn, actor["id"], request.idempotency_key, "COMMIT", content, result)
         return result
 
@@ -351,7 +355,6 @@ def _commit_rows(conn, actor, stored, plan, approval):
               "local_commit_only": True, "erp_accepted": False, "delivered_units": 0,
               "on_hand_units_held": sum(inventory_add.values()), "future_units_claimed": sum(future.values()),
               "unfulfilled": plan.unfulfilled}
-    _audit(conn, actor, "RECOVERY_COMMITTED", phash, result)
     return result
 
 

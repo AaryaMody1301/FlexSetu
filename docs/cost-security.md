@@ -145,3 +145,13 @@ The CLI rejects altered contents, wrong plan hash and mismatched manager, and
 revalidates current authority on approval. The reviewed flag alone is forgeable
 and grants nothing. Direct authenticated Phase 4 operations remain available.
 No paid services, external inference or Enterprise activation. Additional cost ₹0.
+
+## Phase 7 · Evidence boundary
+
+Qualification requires offline mode and the dedicated loopback test URL.
+Seven scripts create and drop their own test schemas. Only local synthetic
+actors exercise authenticated writes. The fixed 140 paired trials run twice,
+without external inference, key material, production data or hosted services.
+Report files go to a fresh local directory. CI records critical test names
+and counts without argument values or exception text. The verbose JSONL stays
+local. Audit checks cover observed cases only. Additional expenditure ₹0.
