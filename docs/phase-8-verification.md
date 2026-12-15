@@ -12,7 +12,7 @@ passed. The initial working tree was clean.
 | Local check | Observed result |
 |---|---|
 | Merged baseline | 843 passed in 87.60 seconds |
-| Phase 8 suite | 854 passed in 108.47 seconds, 0 failures, 0 skips, 184 PostgreSQL tests |
+| Phase 8 suite before archive normalization | 854 passed in 108.47 seconds, 0 failures, 0 skips, 184 PostgreSQL tests |
 | Critical safety matrix | All 45 designated cases passed and matched the Phase 7 evidence |
 | Frozen study replay | 140/140 repeated trials, 7/7 database workflows and 36/36 text records matched. All 980 CSV rows and the non-timing decision digest matched the published study |
 | Console replay | Both plans filled 60% on time. Minimums met were 2/3 and 3/3. The cancellation left 40 unfilled. Refusal escalated without confirmation |
@@ -65,3 +65,22 @@ The earlier Phase 7 metrics describe a synthetic corpus. The live conversation
 and hosted Enterprise gaps remain open. No new API key, external inference,
 real customer data, real ERP transaction, public deployment, organizer entry,
 production release or personal expenditure was involved.
+
+
+### Wheel permissions
+
+The first CI build passed but its ZIP checksum differed from the local one.
+Rebuilding under a 022 creation mask reproduced the CI digest. Comparing every
+wheel member against the 077 build found identical bytes and different Unix
+permission metadata. The kit builder now gives its non-executable wheel entries
+a consistent mode without changing permissions on the checkout or the user's
+files. All five release tests passed locally after the fix. The extra test
+compares both modes and checks the file contents. The complete run and ZIP
+hash for the final revision are recorded in [PR #9](https://github.com/AaryaMody1301/FlexSetu/pull/9).
+To reproduce on Linux, run the two builds above with different masks.
+
+```bash
+(umask 077 && python scripts/release.py --output artifacts/private)
+(umask 022 && python scripts/release.py --output artifacts/standard)
+cmp artifacts/private/FlexSetu-0.8.0-local.zip artifacts/standard/FlexSetu-0.8.0-local.zip
+```

@@ -27,6 +27,17 @@ def archive(folder, target):
             bundle.writestr(info, file.read_bytes(), compress_type=ZIP_DEFLATED, compresslevel=9)
 
 
+def copy_wheel(source, target):
+    # Setuptools copies the builder's file modes into wheel metadata. All
+    # FlexSetu resources are non-executable. Keep bytes and RECORD intact.
+    with ZipFile(source) as original, ZipFile(target, "x") as wheel:
+        for item in original.infolist():
+            data = original.read(item)
+            item.create_system = 3
+            item.external_attr = 0o100644 << 16
+            wheel.writestr(item, data)
+
+
 def build(output):
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     env = {**os.environ, "SOURCE_DATE_EPOCH": EPOCH, "PYTHONHASHSEED": "0",
@@ -57,7 +68,7 @@ def build(output):
         (work / "build.txt").write_text("setuptools==84.2.1\n", encoding="ascii")
         run("uv", "build", "--wheel", "--no-sources", "-b", str(work / "build.txt"), "-o", str(work / "dist"))
         wheel = kit / f"flexsetu-{version}-py3-none-any.whl"
-        shutil.copyfile(work / "dist" / wheel.name, wheel)
+        copy_wheel(work / "dist" / wheel.name, wheel)
         with ZipFile(wheel) as package:
             if package.testzip() is not None:
                 raise ValueError("Damaged wheel")

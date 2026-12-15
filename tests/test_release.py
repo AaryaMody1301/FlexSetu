@@ -2,11 +2,11 @@
 import csv
 import json
 from pathlib import Path
-from zipfile import ZipFile
+from zipfile import ZipFile, ZipInfo
 
 import pytest
 
-from scripts.release import archive, digest
+from scripts.release import archive, copy_wheel, digest
 from submission.start import environment, verify
 
 
@@ -71,3 +71,20 @@ def test_pitch_reports_actual_baseline_and_stronger_comparator():
     for data in (baseline, candidate, losses("priority_targeting")):
         assert f"{sum(data.values()):,}" in deck
     assert "offline" in deck.lower() and "Enterprise hosting is disabled" in deck
+
+
+def test_wheel_hash_is_independent_of_builder_permissions(tmp_path):
+    outputs = []
+    for mode in (0o100600, 0o100644):
+        source = tmp_path / f"{mode}.whl"
+        item = ZipInfo("flexsetu/demo.py")
+        item.external_attr = mode << 16
+        with ZipFile(source, "x") as raw:
+            raw.writestr(item, b"fixture")
+        target = tmp_path / f"kit-{mode}.whl"
+        copy_wheel(source, target)
+        with ZipFile(target) as wheel:
+            assert wheel.read(item.filename) == b"fixture"
+            assert wheel.getinfo(item.filename).external_attr >> 16 == 0o100644
+        outputs.append(digest(target))
+    assert outputs[0] == outputs[1]
