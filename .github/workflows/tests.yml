@@ -2,7 +2,7 @@ name: FlexSetu PostgreSQL and planning tests
 
 on:
   push:
-    branches: [main, phase-1-data-foundation, phase-2-optimization-digital-twin, phase-3-gemini-voice-intelligence, phase-4-consent-approval-recovery, phase-5-enterprise-integration-preparation, phase-6-recovery-workspace, phase-7-benchmark-failure-suite]
+    branches: [main, phase-1-data-foundation, phase-2-optimization-digital-twin, phase-3-gemini-voice-intelligence, phase-4-consent-approval-recovery, phase-5-enterprise-integration-preparation, phase-6-recovery-workspace, phase-7-benchmark-failure-suite, phase-8-local-release-submission]
   pull_request:
   workflow_dispatch:
 
@@ -70,3 +70,11 @@ jobs:
           npm --prefix frontend test
           node tests/browser/audio-unit.mjs
           FLEXSETU_PLAYWRIGHT_MODULE="$PWD/frontend/node_modules/playwright/index.mjs" FLEXSETU_TEST_PYTHON="$PWD/.venv/bin/python" node tests/browser/voice-browser.mjs
+      - name: Verify local kit from committed sources and export the offline deck
+        run: |
+          python scripts/release.py --output "$RUNNER_TEMP/kit"
+          (cd "$RUNNER_TEMP/kit" && sha256sum --check *.sha256)
+          python -m zipfile -e "$RUNNER_TEMP"/kit/*.zip "$RUNNER_TEMP/extracted"
+          python "$RUNNER_TEMP/extracted/start.py" --verify
+          python "$RUNNER_TEMP/extracted/start.py" --check
+          node frontend/pitch.mjs "$RUNNER_TEMP/FlexSetu.pdf"
