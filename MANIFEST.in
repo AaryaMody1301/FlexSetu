@@ -4,3 +4,5 @@ recursive-include fixtures *.json
 recursive-include tests *.py *.mjs *.md
 
 include frontend/*.tsx frontend/*.ts frontend/*.mjs frontend/*.py frontend/*.html frontend/*.css frontend/*.json
+include scripts/release.py
+recursive-include submission *.md *.py *.html

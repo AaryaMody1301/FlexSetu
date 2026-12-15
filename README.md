@@ -3,6 +3,37 @@
 **Voice-driven, consent-aware supply chain recovery.**  
 Build with Google Gemini · PS 02: Voice-Driven Agentic Workflow Automation
 
+## Phase 8 · Try FlexSetu locally · v0.8.0
+
+A distributor has 60 bearings for 100 units due today. Can two conversations
+keep three customers above their minimums? Run the synthetic incident, compare
+modeled arrivals and cancel the truck. The offline walkthrough requires no
+credentials, database, microphone or live Gemini calls.
+
+From the checkout with uv and Python 3.12 in the default offline mode
+
+```bash
+uv run --frozen python -m flexsetu showcase
+```
+
+To serve the interface, use Node.js 22+ and npm. Leave
+`FLEXSETU_DATABASE_URL` unset.
+
+```bash
+npm --prefix frontend ci --ignore-scripts --no-audit
+npm --prefix frontend run build
+uv run --frozen python -m flexsetu showcase --serve
+```
+
+Open [the workspace](http://127.0.0.1:8765/) and follow the
+[two-minute demo](submission/walkthrough.md). The offline conversation lab
+accepts typed answers. A scripted confirmation has no authority to approve
+orders. Full Gemini Live acceptance remains partial and Enterprise hosting
+is disabled. Additional personal spend is ₹0.
+
+[Build the local ZIP](docs/phase-8.md) · [Verification](docs/phase-8-verification.md) ·
+[Submission materials](submission/README.md) · [Measured results](docs/phase-7-verification.md)
+
 ## Phase 7 · Offline qualification · v0.7.0
 
 [Run the benchmark and failure suite](docs/phase-7.md) with a local test database.
@@ -156,12 +187,12 @@ authorize split delivery or revise commitments.
 ## Install
 
 Use Python 3.12 (verified here); the package supports Python 3.11–3.13. Clone the
-repository and check out the Phase 7 branch.
+repository and check out the Phase 8 branch.
 
 ```bash
 git clone https://github.com/AaryaMody1301/FlexSetu.git
 cd FlexSetu
-git checkout phase-7-benchmark-failure-suite
+git checkout phase-8-local-release-submission
 python -m pip install uv==0.13.9
 uv sync --frozen --extra dev
 ```

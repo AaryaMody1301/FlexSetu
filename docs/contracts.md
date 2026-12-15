@@ -167,3 +167,12 @@ New `RECOVERY_COMMITTED` audit payloads include the exact approval ID and the
 database-clock timestamp `authorization_checked_at` used for the final
 pre-write expiry check. Idempotent responses retain their previous shape.
 No backfill, new role or permission is involved.
+
+## Phase 8 · Offline showcase
+
+`showcase --json` emits one deterministic synthetic incident record. The
+`fcfs`, `proposal` and `truck_cancelled` objects report first-bucket arrivals,
+minimums met, original fill, remaining unfilled units, outcome and solver
+status. Cancellation reuses the proposal. `refusal` describes a separate
+session. `authenticated_consent` and `authorized_for_execution` are false.
+A failed check prevents the report. `--serve` and `--json` are mutually exclusive.

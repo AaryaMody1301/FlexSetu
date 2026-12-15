@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>FlexSetu · Build with Google Gemini · PS 02</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#191c31;--purple:#543edf;--mint:#60e6bb;--pale:#edebff;--green:#087054;--grey:#515a76}
+body{margin:0;background:#101127;font-family:Inter,Arial,sans-serif;color:var(--ink)}
+html{scroll-snap-type:y mandatory}
+section{height:100vh;display:grid;place-items:center;scroll-snap-align:start}
+article{width:min(100vw,177.77777778vh);aspect-ratio:16/9;container-type:inline-size;background:#fbfbff;overflow:hidden}
+main{position:relative;height:100%;padding:4cqw 5.6cqw 3cqw;display:flex;flex-direction:column}
+header,footer{display:flex;align-items:center;justify-content:space-between;font-size:1.15cqw;letter-spacing:.11em;font-weight:bold;text-transform:uppercase}
+header{margin-bottom:3.7cqw;color:var(--purple)}
+header b{display:flex;align-items:center;gap:.85cqw;font-size:1.55cqw;letter-spacing:-.04em;text-transform:none;color:var(--ink)}
+header b:before{content:'';display:inline-block;width:1.6cqw;height:1.6cqw;background:currentColor;clip-path:polygon(0 0,100% 0,100% 24%,25% 24%,25% 39%,80% 39%,80% 63%,25% 63%,25% 100%,0 100%)}
+footer{margin-top:auto;font-size:1.02cqw;color:var(--grey)}
+h1,h2,h3,p{margin:0}
+h1,h2{letter-spacing:-.055em;line-height:1.05}
+h1{font-size:8.2cqw} h2{font-size:4.55cqw} h3{font-size:2.2cqw;letter-spacing:-.035em}
+p{color:var(--grey);font-size:1.8cqw;line-height:1.43}
+em{color:var(--purple);font-style:normal}
+.dark{background:var(--ink);color:white}
+.dark header,.dark em{color:var(--mint)}
+.dark p,.dark footer{color:#d4d7ec}
+.dark header b{color:white}
+.violet{background:#4935cb}
+.hero{display:grid;grid-template-columns:54% 46%;align-items:center;flex:1;padding-bottom:3cqw}
+.hero h2{font-size:3.05cqw;letter-spacing:-.035em;line-height:1.18;margin:1.7cqw 0 2.15cqw}
+.hero p{max-width:43cqw}
+.hero svg{width:100%;height:auto}
+.small{font-size:1.5cqw}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:4.4cqw;margin-top:3.6cqw}
+.quote{font-size:3.1cqw;line-height:1.21;font-weight:700;letter-spacing:-.04em}
+.callout{background:var(--pale);padding:2.2cqw 2.6cqw;border-radius:1.5cqw}
+.callout p{font-size:1.65cqw;margin-top:1.1cqw}
+.stat{font-size:6.6cqw;font-weight:bold;letter-spacing:-.07em;line-height:1.05}
+.kicker{font-weight:bold;text-transform:uppercase;letter-spacing:.1em;font-size:1.2cqw;color:var(--purple)}
+.dark .kicker{color:var(--mint)}
+.row{display:grid;grid-template-columns:5cqw 1fr;align-items:start;margin:0 0 2cqw}
+.row b{width:3.5cqw;height:3.5cqw;border-radius:50%;background:var(--purple);color:white;display:grid;place-items:center;font-size:1.7cqw}
+.row p{font-size:1.55cqw;margin-top:.35cqw}
+.table{margin:3cqw 0 2.5cqw}
+.line{display:grid;grid-template-columns:20cqw 1fr 15cqw 13cqw;align-items:center;padding:1.8cqw 0;border-bottom:1px solid #d6d9e9;font-size:2cqw;font-weight:bold}
+.line>div:nth-last-child(-n+2){text-align:right}
+.line:first-child{padding:0 0 1.35cqw;color:var(--grey);font-size:1.35cqw}
+.bar{display:flex;border-radius:.7cqw;overflow:hidden;color:white}
+.bar span{padding:1.55cqw 0;text-align:center;background:var(--purple);font-size:1.65cqw}
+.bar span+span{background:#34278d}
+.bar span+span+span{background:var(--green)}
+.flow{display:flex;align-items:stretch;margin:3.6cqw 0 2.5cqw;gap:1.45cqw}
+.flow div{flex:1;padding:2cqw 1.65cqw;border-top:.36cqw solid var(--mint);background:#ffffff0d}
+.flow p{font-size:1.55cqw;margin-top:1cqw}
+.flow h3{font-size:2cqw;margin-top:2cqw}
+.rule{border-top:1px solid #d6d9e9;padding-top:1.5cqw}
+.numbers{display:flex;gap:3cqw;margin:3.7cqw 0}
+.numbers>div{flex:1}
+.numbers p{font-size:1.65cqw}
+a{color:inherit;text-decoration:underline;text-underline-offset:.22em}
+@page{size:1280px 720px;margin:0}
+@media print{html{scroll-snap-type:none}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+section{display:block;height:720px;break-after:page}section:last-child{break-after:auto}article{width:1280px;height:720px}}
+</style>
+</head>
+<body>
+<section><article class="dark"><main>
+<header><b>FlexSetu</b><span>Build with Google Gemini &nbsp; / &nbsp; PS 02</span></header>
+<div class="hero"><div>
+<h1>Flex<em>Setu</em></h1>
+<h2>100 bearings due today.<br>Only 60 on the shelf.</h2>
+<p>Which customers could accept a split delivery and still keep working?</p></div>
+<svg viewBox="0 0 480 420" role="img" aria-label="A voice waveform splits into three delivery routes for 20, 10 and 30 units">
+<g stroke="#9389ff" stroke-width="5" fill="none"><path d="M215 210 C310 210 245 66 360 66 M215 210H360 M215 210 C310 210 245 354 360 354"/></g>
+<g stroke="#60e6bb" stroke-width="12" stroke-linecap="round">
+<path d="M25 195v30m20-53v76m20-114v152m20-185v218m20-159v100m20-134v168m20-121v74m20-95v116m20-79v42"/></g>
+<g fill="#60e6bb"><circle cx="220" cy="210" r="11"/><circle cx="395" cy="66" r="55"/><circle cx="395" cy="210" r="55"/><circle cx="395" cy="354" r="55"/></g>
+<g font-size="40" fill="#191c31" font-weight="700" text-anchor="middle"><text x="395" y="80">20</text><text x="395" y="224">10</text><text x="395" y="368">30</text></g>
+</svg></div>
+<footer><span>Voice-driven agentic workflow automation</span><span>01 / 07</span></footer>
+</main></article></section>
+<section><article><main>
+<header><b>FlexSetu</b><span>The incident &nbsp; / &nbsp; Synthetic distributor</span></header>
+<h2>A full order can wait.<br><em>A minimum might not.</em></h2>
+<div class="split">
+<div><p>Three customers ordered 40, 30 and 30 units. Tomorrow’s truck should bring the remaining 40.</p>
+<p style="margin-top:1.7cqw">If the warehouse processes orders in sequence, A gets 40 and B gets 20. Customer C gets nothing.</p></div>
+<div class="callout"><div class="kicker">The missing information</div>
+<div class="quote" style="margin-top:1.4cqw">“How many units do you need today?”</div>
+<p>Ask before proposing a different schedule. A refusal leaves the original terms in place.</p></div></div>
+<footer><span>One warehouse &nbsp; / &nbsp; One SKU &nbsp; / &nbsp; Three customers</span><span>02 / 07</span></footer>
+</main></article></section>
+<section><article><main>
+<header><b>FlexSetu</b><span>The conversation &nbsp; / &nbsp; Offline replay</span></header>
+<h2>Ask, read back, <em>then replan.</em></h2>
+<div class="split"><div>
+<div class="callout"><div class="kicker">Customer A &nbsp; / &nbsp; Scripted answer</div>
+<div class="quote" style="margin-top:1.5cqw">“Send twenty today and the remaining twenty tomorrow.”</div></div>
+<p style="margin-top:1.6cqw" class="small">The optional Gemini Live adapter uses Google ADK for speech and structured tool calls. The offline demo uses typed answers.</p></div>
+<div>
+<div class="row"><b>1</b><div><h3>Choose the question</h3><p>Re-solve plausible answers and rank expected shortfall reduction after contact cost.</p></div></div>
+<div class="row"><b>2</b><div><h3>Check the exact terms</h3><p>Read back quantities and dates. Ask for clarification when the split is ambiguous.</p></div></div>
+<div class="row"><b>3</b><div><h3>Update only the session</h3><p>A confirms 20 today. B confirms 10. C still needs all 30. No order has changed.</p></div></div>
+</div></div>
+<footer><span>Session confirmations grant no execution authority</span><span>03 / 07</span></footer>
+</main></article></section>
+<section><article><main>
+<header><b>FlexSetu</b><span>Decision &nbsp; / &nbsp; Modeled arrivals</span></header>
+<h2>Same stock. <em>One more minimum met.</em></h2>
+<div class="table">
+<div class="line"><div>Policy</div><div>Today’s 60 units</div><div>Minimums</div><div>On time</div></div>
+<div class="line"><div>First come</div><div class="bar"><span style="width:66.667%">A · 40</span><span style="width:33.333%">B · 20</span></div><div>2 / 3</div><div>60%</div></div>
+<div class="line"><div>FlexSetu</div><div class="bar"><span style="width:33.333%">A · 20</span><span style="width:16.667%">B · 10</span><span style="width:50%">C · 30</span></div><div style="color:var(--green)">3 / 3</div><div>60%</div></div>
+</div>
+<p>Both plans leave 40 units for tomorrow. FlexSetu allocates those 40 to A and B, so C can receive its full order today. Original on-time fill stays at 60%.</p>
+<footer><span>Illustrative fixture &nbsp; / &nbsp; Independently validated CP-SAT proposal</span><span>04 / 07</span></footer>
+</main></article></section>
+<section><article class="dark"><main>
+<header><b>FlexSetu</b><span>System design &nbsp; / &nbsp; Human control</span></header>
+<h2>What if the truck <em>never arrives?</em></h2>
+<div class="flow">
+<div><span class="kicker">01 &nbsp; / &nbsp; Propose</span><h3>OR-Tools</h3><p>Allocate by order, stock lot and time. Recheck every proposed shipment.</p></div>
+<div><span class="kicker">02 &nbsp; / &nbsp; Stress test</span><h3>SimPy</h3><p>Cancel tomorrow’s truck. Count arrivals only. Escalate all 40 missing units.</p></div>
+<div><span class="kicker">03 &nbsp; / &nbsp; Authorize</span><h3>People</h3><p>A separate workflow requires exact customer consent and manager approval.</p></div>
+<div><span class="kicker">04 &nbsp; / &nbsp; Commit</span><h3>PostgreSQL</h3><p>Check freshness under lock. Store revisions and holds together. Reconcile ERP timeouts.</p></div>
+</div>
+<p>Voice tools cannot approve or commit. The local ERP is simulated.</p>
+<footer><span>Stale evidence stops the transaction</span><span>05 / 07</span></footer>
+</main></article></section>
+<section><article><main>
+<header><b>FlexSetu</b><span>Evidence &nbsp; / &nbsp; Phase 7 paired study</span></header>
+<h2>Where did better information help?</h2>
+<div class="numbers">
+<div><div class="stat"><em>12.21%</em></div><p>less weighted unmet minimum on 127 positive baseline pairs</p></div>
+<div><div class="stat">48 / 140</div><p>improved cases versus recorded information, with 92 ties</p></div>
+<div><div class="stat">20 / 140</div><p>full recoveries under FlexSetu, with 120 escalations</p></div>
+</div>
+<div class="rule"><p>Loss fell from 5,723 to 5,024 weighted units, below our 20% reduction target. Priority-only targeting did better at 4,876. All 13 zero-baseline cases tied.</p>
+<p class="small" style="margin-top:1.25cqw">Seven policies · 980 synthetic results · No observed constraint violations · No field savings inferred</p></div>
+<footer><span>Source &nbsp; / &nbsp; Paired CSV and summary in the judge kit</span><span>06 / 07</span></footer>
+</main></article></section>
+<section><article class="dark violet"><main>
+<header><b>FlexSetu</b><span>Build with Google Gemini &nbsp; / &nbsp; PS 02</span></header>
+<h2>Try the shortage.<br><em>Then cancel the truck.</em></h2>
+<div class="split">
+<div><h3>In the local demo</h3><p style="margin-top:1cqw">Run the kit, compare both plans, and open the voice lab for the text replay. Change the truck to cancelled and inspect the timeline.</p></div>
+<div><h3>What remains open</h3><p style="margin-top:1cqw">Live probes showed speech input, typed extraction and audio output. Full live completion remains partial. Enterprise hosting is disabled.</p></div>
+</div>
+<footer><a href="https://github.com/AaryaMody1301/FlexSetu">github.com/AaryaMody1301/FlexSetu</a><span>07 / 07</span></footer>
+</main></article></section>
+</body></html>

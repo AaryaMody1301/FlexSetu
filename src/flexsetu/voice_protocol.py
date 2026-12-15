@@ -84,6 +84,11 @@ class NormalizedTerms(Contract):
     authenticated_production_consent: Literal[False] = False
     authorized_for_execution: Literal[False] = False
 
+    @property
+    def digest(self) -> str:
+        payload = json.dumps(self.model_dump(mode="json"), sort_keys=True, separators=(",", ":"))
+        return sha256(payload.encode()).hexdigest()
+
 
 class Readback(Contract):
     terms: NormalizedTerms
@@ -373,7 +378,7 @@ class Conversation:
             minimum_due_at=scenario.buckets[preference.min_bucket],remainder=self.order.remaining-preference.minimum,
             remainder_due_at=scenario.buckets[latest],split_allowed=preference.split_allowed,
             alternative_warehouses=preference.alternative_warehouses,substitute_skus=preference.substitute_skus)
-        digest=sha256(json.dumps(terms.model_dump(mode="json"),sort_keys=True,separators=(",",":")).encode()).hexdigest()
+        digest=terms.digest
         local=ZoneInfo("Asia/Kolkata")
         minimum=terms.minimum_due_at.astimezone(local).isoformat()
         remainder=terms.remainder_due_at.astimezone(local).isoformat()
